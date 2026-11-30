@@ -10,6 +10,9 @@ Sets: weeks/<week>/<folder>/upload.csv + readable.csv (Proj ranks the top 20; me
 weeks/<week>/paper/<set>.csv (sets rebuilt on paper later: 9 Ids + Proj). The entered set is graded as it was
 entered (149 to week 10, entry_20 from week 11).
 Writes docs/paper_results.csv (one row per week x set x full/top20) and docs/paper_results.md (summary tables).
+Also loads each new week for the ownership model (Doug, Nov 30): a week with an export but no results_players.csv is
+converted (src/convert_results.py; user = [contest] user in defaults.toml) and its field_size filled in week.toml.
+The next model run trains projected ownership on it. --rebuild <week> loads that week again.
 The export is read once per week and cached in data/<week>/raw/ (field_points.npy, player_points.csv)."""
 import argparse
 import csv
@@ -20,6 +23,7 @@ import re
 import numpy as np
 import pandas as pd
 
+from convert_results import convert
 from dfs import config
 
 ROOT = config.ROOT
@@ -67,6 +71,43 @@ def field(w, rebuild=False):
         pd.DataFrame({'Id': pl.Player.str.extract(r'\((\d+-\d+)\)$')[0], 'FPTS': pl.FPTS.astype(float)}).to_csv(pp, index=False)
     pl = pd.read_csv(pp)
     return np.load(fp), dict(zip(pl.Id, pl.FPTS))
+
+
+def check_slate(w, player_col, fd_path):
+    """Stop if the export's players are not this week's FanDuel list (export saved in the wrong week's folder)."""
+    ids = pd.Series(player_col).dropna().str.extract(r'\((\d+-\d+)\)$')[0]
+    share = ids.isin(set(pd.read_csv(fd_path, dtype=str).Id)).mean() if len(ids) else 0.0
+    if share < 0.5:
+        raise SystemExit(f'{w}: only {share:.0%} of the export\'s players are on data/{w}/fd_players.csv. Is the export in '
+                         'the right week\'s raw/ folder? Nothing was loaded.')
+
+
+def set_field_size(path, n):
+    """Fill `field_size = 0` in week.toml (a number already there is left alone). Returns True if it was filled."""
+    with open(path, encoding='utf-8', newline='') as f:
+        s = f.read()
+    out, k = re.subn(r'(?m)^field_size = 0\b[^\r\n]*', f'field_size = {n}             # All Entries export', s)
+    if k:
+        with open(path, 'w', encoding='utf-8', newline='') as f:
+            f.write(out)
+    return bool(k)
+
+
+def load_results(w, reload=False):
+    """Load a week's export for the ownership model if it is not loaded yet (or reload)."""
+    week = config.current_week(w)
+    if os.path.exists(week.results_players) and not reload:
+        return False
+    path = export(w)
+    check_slate(w, pd.read_csv(path, encoding='utf-8-sig', usecols=['Player'], low_memory=False).Player, week.fd_players)
+    ent, players, mine, _ = convert(week, path, config.load_config(week)['contest']['user'])
+    train = os.path.join(week.out, 'ownership_train.csv')
+    if os.path.exists(train):   # built from the earlier results; the next model run rebuilds it
+        os.remove(train)
+    set_field_size(os.path.join(week.config_dir, 'week.toml'), len(ent))
+    print(f'{w}: results loaded for projected ownership ({len(ent):,} entries, {len(players)} players, '
+          f'{len(mine)} of yours)')
+    return True
 
 
 def prizes(w):
@@ -140,6 +181,7 @@ def main():
     a = ap.parse_args()
     rows = []
     for w in weeks():
+        load_results(w, reload=(w == a.rebuild))
         fld, act = field(w, rebuild=(w == a.rebuild))
         pr, table = prizes(w)
         ent, ent_file = entered(w)

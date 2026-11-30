@@ -6,8 +6,8 @@ Run everything from the model folder (PowerShell or Git Bash):
 cd "D:\FanDuel-DFS\dfs-model-starter\FanDuel-DFS Model\dfs-model"
 ```
 
-`<week>` = `2026-w13` (set up in `config/2026-w13/week.toml`; later weeks need their own file first: ask Claude, or copy
-the last week's `week.toml`, change the week numbers in its header and clear your calls). **Entry = 20 lineups ($1): the
+`<week>` = `2026-w13` to `2026-w18` (all set up in `config/<week>/week.toml`: trades carried, your calls empty). A new trade
+entry must be added to every later week's `week.toml` too. **Entry = 20 lineups ($1): the
 20 highest-projected lineups of `median70_v2_low2`** (median-70 v2 with at most 2 players projected under 5% owned; Doug, Nov
 30). Every other set is built and graded on paper. The commands and the entry file path are the same as in weeks 11-12.
 
@@ -116,7 +116,10 @@ python src/weekly.py --week <week> --stage sunday --keep-list --no-fetch
    ```
 
    It updates `docs/paper_results.md` (net by week for every set, full and top 20, plus the entered row) and
-   `docs/paper_results.csv`. The ENTERED row is your 20 as entered: won, net, cashed, best.
+   `docs/paper_results.csv`. The ENTERED row is your 20 as entered: won, net, cashed, best. It also **loads the week's
+   export for projected ownership** (which drives the entry's low-owned cap) and fills `field_size` in `week.toml`: look for
+   `<week>: results loaded for projected ownership`. Run it before the next Friday update. If it says the export is in the
+   wrong folder, move it and rerun. If you replace an export: `python src/paper_results.py --rebuild <week>`.
 3. Note the winnings and anything odd (inactives, late swaps) for the week-18 summary.
 
 ## What stays fixed (weeks 13-18)

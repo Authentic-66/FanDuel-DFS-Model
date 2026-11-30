@@ -310,6 +310,9 @@ bring_back = 1
 
 # The entered lineups (src/weekly.py): the n highest-projected lineups of this build -> weeks/<week>/entry_20/.
 # Weeks 13-18 (Doug, Nov 30): median-70 v2 with the low-owned cap. Weeks 11-12 pin flex_shadow.
+[contest]
+user = "gst1999"            # FanDuel name in the All Entries export (src/paper_results.py)
+
 [entry]
 build = "median70_v2_low2"
 n = 20

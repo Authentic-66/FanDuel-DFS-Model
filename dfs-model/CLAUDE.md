@@ -870,14 +870,14 @@ optional) + at most 2 players (DST included) projected under 5% owned. `[optimiz
 --low-own-cap`), `[entry]` build / n in defaults.toml (weeks 11-12 pin flex_shadow), `weekly.py` builds and checks it, entry path unchanged
 (`weeks/<week>/entry_20/upload.csv`). Plain median70_v2 and every other set still built and graded on paper
 (`paper_results.py`). No other rule changes through week 18 (bug fixes only). If the capped build stalls: week.toml `[optimizer.low_own] max = 3`.
-Weeks 11-12 results loaded (`results_*.csv`, field_size), so projected ownership trains on weeks 4-12. **Own_proj is only as current as the
-loaded results: after each slate also run `convert_results.py --week <w> <export> --user gst1999` (Claude, with the week's review) and set
-field_size.** Week 13 config: `config/2026-w13/week.toml` (week 12's copy, trades carried, calls empty). Weeks 14-18: copy it the same way.
+Weeks 11-12 results loaded (`results_*.csv`, field_size), so projected ownership trains on weeks 4-12. **Automated (Nov 30):
+`paper_results.py` loads each new week's export itself** (convert_results.convert, field_size filled, stops if the export is in the wrong
+week's folder; `--rebuild <week>` reloads), so Doug needs no session. **Configs for weeks 13-18 all exist** (trades carried, calls
+empty; a new trade must be added to every later week's file).
 After week 18: v2 vs flex shadow on paper.
-**Next session (when Doug drops the week-13 export, Mon Dec 7 or later):** (1) convert_results + field_size for week 13; (2) check his entries =
+**Next session (when Doug drops the week-13 export, Mon Dec 7 or later):** (1) loaded by paper_results.py (check results_*.csv and field_size); (2) check his entries =
 `entry_20/upload.csv` by lineup, split winnings between the 20 and the free entry, update the running total (-$11.37) and
-`docs/my_own_lineups.md`; (3) `paper_results.py`, report v2_low2 vs plain v2 vs flex shadow; (4) `config/2026-w14/week.toml` (copy week 13's, new
-header, calls empty); (5) commit week-13 inputs and outputs when he says so. Expect big weekly swings (cash 0-95%): do not propose changes off one week.
+`docs/my_own_lineups.md`; (3) `paper_results.py`, report v2_low2 vs plain v2 vs flex shadow; (4) commit week-13 inputs and outputs when he says so. Expect big weekly swings (cash 0-95%): do not propose changes off one week.
 Week-13 Friday watch: Kendre Miller DAL / NO team mismatch warning (trade entry only if Doug says traded); teams with no starting QB.
 
 ## Weeks 11-12 result + after-week-12 tests (Mon Nov 30): docs/weeks11_12_summary.md
