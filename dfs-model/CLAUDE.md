@@ -874,6 +874,11 @@ Weeks 11-12 results loaded (`results_*.csv`, field_size), so projected ownership
 loaded results: after each slate also run `convert_results.py --week <w> <export> --user gst1999` (Claude, with the week's review) and set
 field_size.** Week 13 config: `config/2026-w13/week.toml` (week 12's copy, trades carried, calls empty). Weeks 14-18: copy it the same way.
 After week 18: v2 vs flex shadow on paper.
+**Next session (when Doug drops the week-13 export, Mon Dec 7 or later):** (1) convert_results + field_size for week 13; (2) check his entries =
+`entry_20/upload.csv` by lineup, split winnings between the 20 and the free entry, update the running total (-$11.37) and
+`docs/my_own_lineups.md`; (3) `paper_results.py`, report v2_low2 vs plain v2 vs flex shadow; (4) `config/2026-w14/week.toml` (copy week 13's, new
+header, calls empty); (5) commit week-13 inputs and outputs when he says so. Expect big weekly swings (cash 0-95%): do not propose changes off one week.
+Week-13 Friday watch: Kendre Miller DAL / NO team mismatch warning (trade entry only if Doug says traded); teams with no starting QB.
 
 ## Weeks 11-12 result + after-week-12 tests (Mon Nov 30): docs/weeks11_12_summary.md
 Week 11 $0.67 (-$0.33), week 12 $2.83 (+$1.83, all on the 20): **running total -$11.37**. All 8-week top 20s negative without week 12; v2
@@ -959,7 +964,7 @@ average all six weeks (5-10): construction, not projections. Reds net +$0.35. **
 0.74 under: does NOT fire, promotion stays ON.** Week 11: Doug enters 20 lineups; top-20 study (weeks 5-10): every
 build lost; flex shadow -$0.28, cap 45 -$0.41, model -$0.54 (noise). Doug decided Nov 16: see 'WEEKS 11-12' above. Tables + scripts in weeks/2026-w10/ (review_scripts/). field_size set in week.toml.
 
-## Week 9 run checklist (2026-w09) — START HERE when FanDuel releases the week-9 player list
+## Week 9 run checklist (2026-w09), DONE
 **State Mon Nov 9: step 6 (review) DONE, docs/week9_review.md; week-10 build tests DONE (review section 7). NEXT =
 Doug's week-10 build call, then week-10 prep (copy week 9's week.toml; remove the Harrison trade entry; DEN RB check).**
 **Doug, Nov 9: thinking it over; back Thursday afternoon Nov 12 (near weekly session limits). Open for him then:
