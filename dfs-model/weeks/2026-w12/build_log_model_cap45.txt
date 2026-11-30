@@ -1,0 +1,56 @@
+exposure cap 45 for this run (config: 25)
+stack allocation: SF cannot be stacked again; 5 lineup(s) reallocated
+stack allocation: IND cannot be stacked again; 4 lineup(s) reallocated
+stack allocation: LAC cannot be stacked again; 2 lineup(s) reallocated
+salary floor $59,500: 0 lineup(s) used cap relief (up to 47), 3 solve(s) without the floor
+Empty DataFrame
+Columns: [Player, Lineups, Review]
+Index: []
+Stack
+JAC    25
+CIN    22
+HOU    19
+WAS    15
+MIN    13
+NYJ    11
+NYG    11
+SEA     8
+BAL     7
+NE      6
+NO      5
+ARI     3
+ATL     2
+TEN     2
+MIA     1
+            Player  Lineups
+Jaxon Smith-Njigba       45
+   Jonathan Taylor       45
+    Bijan Robinson       45
+     Ja'Marr Chase       45
+      Nico Collins       43
+       Zay Flowers       40
+      Tony Pollard       38
+      Cam Skattebo       33
+
+Stacks vs field (CHALK = QB projected >= 10% owned; Leverage < 1 = we are chalkier than the field):
+Team  Our_share_pct  Field_QB_own                           Top_receivers  Receiver_own Chalk  Leverage
+ CIN           12.9         25.12      Ja'Marr Chase 27%, Mike Gesicki 6%          32.4 CHALK      0.51
+ JAC           14.9         15.13    Jakobi Meyers 7%, Brenton Strange 6%          13.0 CHALK      0.98
+ HOU           11.3         13.90          Nico Collins 17%, Tank Dell 5%          21.3 CHALK      0.81
+ MIN            8.2          7.43 Justin Jefferson 10%, T.J. Hockenson 5%          15.4            1.10
+ WAS            8.8          7.15   Stefon Diggs 10%, Antonio Williams 5%          14.8            1.23
+  NO            3.1          5.07       Chris Olave 13%, Devaughn Vele 4%          16.2            0.61
+ BAL            4.6          4.47        Zay Flowers 12%, Mark Andrews 2%          14.2            1.03
+ NYJ            7.2          3.88  Garrett Wilson 11%, Adonai Mitchell 4%          15.4            1.86
+ SEA            5.2          3.63    Jaxon Smith-Njigba 39%, AJ Barner 2%          41.0            1.43
+ NYG            7.2          2.60     Malik Nabers 14%, Isaiah Likely 13%          26.9            2.77
+ ATL            1.5          2.28      Drake London 9%, Kyle Pitts Sr. 2%          11.4            0.66
+ TEN            1.0          2.03       Carnell Tate 6%, Elic Ayomanor 2%           7.4            0.49
+ ARI            2.1          1.82      Trey McBride 13%, Reggie Virgil 2%          14.8            1.15
+  NE            4.1          1.39     DeMario Douglas 4%, Mack Hollins 4%           8.4            2.95
+ MIA            0.5          0.80   Caleb Douglas 4%, Malik Washington 3%           6.2            0.62
+  SF            3.6           NaN   George Kittle 9%, Deebo Samuel Sr. 4%          12.3             NaN
+ IND            2.6           NaN    Tyler Warren 5%, Laquon Treadwell 2%           7.4             NaN
+ LAC            1.0           NaN   Ladd McConkey 3%, Quentin Johnston 2%           4.9             NaN
+
+Mean lineup projected ownership: 106%

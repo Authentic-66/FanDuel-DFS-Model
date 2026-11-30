@@ -1,0 +1,26 @@
+events 116 wr1 out 78
+WR1 out rank 1 n 78 vol 5.4 gain/ov 0.246 model 0.071 | proj cur 8.86 none 7.96 act 9.92 bias cur -1.07
+WR1 out rank 2 n 78 vol 3.5 gain/ov 0.277 model 0.069 | proj cur 5.59 none 4.80 act 6.03 bias cur -0.44
+WR1 out rank 3 n 148 vol 1.5 gain/ov 0.213 model 0.105 | proj cur 3.30 none 2.07 act 3.16 bias cur +0.15
+  rank1 by season: 2021: n 14 gain 0.15 bias +0.83; 2022: n 12 gain 0.11 bias -2.57; 2023: n 15 gain 0.17 bias -2.22; 2024: n 17 gain 0.25 bias +0.61; 2025: n 20 gain 0.33 bias -2.05
+lesser WR out rank 1 n 38 vol 8.7 gain/ov 0.114 model 0.071 | proj cur 13.99 none 13.27 act 13.29 bias cur +0.71
+lesser WR out rank 2 n 38 vol 5.2 gain/ov 0.208 model 0.068 | proj cur 8.36 none 7.66 act 7.72 bias cur +0.64
+lesser WR out rank 3 n 84 vol 1.8 gain/ov 0.283 model 0.095 | proj cur 3.48 none 2.53 act 3.63 bias cur -0.16
+  rank1 by season: 2021: n 11 gain 0.15 bias +1.62; 2022: n 9 gain 0.04 bias +3.35; 2023: n 9 gain -0.26 bias +1.61; 2024: n 5 gain 0.25 bias -4.12; 2025: n 4 gain 0.50 bias -3.76
+full fits targets {(False, 1): np.float64(0.114), (False, 2): np.float64(0.208), (False, 3): np.float64(0.62), (True, 1): np.float64(0.246), (True, 2): np.float64(0.277), (True, 3): np.float64(0.42)}
+points {(False, 1): np.float64(0.079), (False, 2): np.float64(0.065), (False, 3): np.float64(0.246), (True, 1): np.float64(0.146), (True, 2): np.float64(0.126), (True, 3): np.float64(0.211)}
+variant                                    rmse all     bias | WR1-out r1 rmse/bias/seasons better | WR1-out all rmse | r3 bias
+none                                          6.032    -1.33 | 7.521 -2.09 2/5 | 5.535 | -1.11
+current                                       5.890    -0.37 | 7.347 -1.21 0/5 | 5.351 | +0.11
+exempt rank1 (any WR out)                     5.880    -0.12 | 7.285 -0.14 3/5 | 5.329 | +0.11
+exempt rank1 (WR1 out only)                   5.876    -0.18 | 7.285 -0.14 3/5 | 5.329 | +0.11
+rank1 0.21 (WR1 out only)                     5.888    -0.07 | 7.337 +0.48 3/5 | 5.348 | +0.11
+refit targets LOSO (all ranks)                6.071    +1.21 | 7.374 +0.71 3/5 | 5.498 | +1.33
+refit points LOSO (all ranks)                 5.961    -0.08 | 7.336 -0.30 3/5 | 5.386 | +0.06
+refit targets LOSO (WR1 out, rank1 only)      5.896    -0.02 | 7.374 +0.71 3/5 | 5.361 | +0.11
+exempt rank1 (any WR out) mean sq err gain 0.90 se 1.75
+exempt rank1 (WR1 out only) mean sq err gain 0.90 se 1.75
+rank1 0.21 (WR1 out only) mean sq err gain 0.03 se 2.81
+refit targets LOSO (all ranks) mean sq err gain -0.76 se 3.35
+refit points LOSO (all ranks) mean sq err gain 0.01 se 1.41
+refit targets LOSO (WR1 out, rank1 only) mean sq err gain -0.76 se 3.35

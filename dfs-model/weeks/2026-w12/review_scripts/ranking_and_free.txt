@@ -1,0 +1,133 @@
+top20 net per 20 lineups
+w                  5     6    7     8     9    10    11    12   net  ex12  5-10  exbest   cash    sd
+set                                                                                                 
+median70_v3     0.84 -0.20 -1.0 -0.00 -1.00 -0.60  1.04  9.58  8.66 -0.92 -1.96   -0.92  46.88  3.52
+median70_plain  0.42 -0.00 -1.0  0.02 -1.00 -0.03  0.73  5.60  4.74 -0.86 -1.59   -0.86  46.88  2.11
+median70_v1     0.74  0.02 -1.0  0.21 -0.70 -0.48  0.83  4.75  4.37 -0.38 -1.21   -0.38  49.38  1.82
+median70_v2     0.46  0.30 -1.0  0.60 -0.70 -0.30  0.25  2.85  2.46 -0.39 -0.64   -0.39  51.88  1.18
+flex_shadow     0.02 -0.48 -0.5  0.08 -0.04  0.64 -0.33  1.83  1.22 -0.61 -0.28   -0.61  45.62  0.77
+model_cap45    -0.20 -0.60 -0.4  0.11 -0.28  0.96 -0.33  1.93  1.19 -0.74 -0.41   -0.74  45.62  0.86
+model          -0.30 -0.50 -0.2  0.03 -0.50  0.93 -0.23  0.95  0.18 -0.77 -0.54   -0.77  46.25  0.59
+field per $1: {5: 0.22, 6: 0.22, 7: 0.27, 8: 0.24, 9: 0.33, 10: 0.16, 11: 0.18, 12: 0.23} 1.87
+median70_plain net-flex +3.52 ex12 -0.25 mean +0.44 se 0.53 weeks up 4/8 | cash diff +1.2 up 4/8 down 3 | avg pts diff +0.3 up 5/8
+median70_v1    net-flex +3.15 ex12 +0.23 mean +0.39 se 0.45 weeks up 5/8 | cash diff +3.8 up 4/8 down 4 | avg pts diff +1.7 up 5/8
+median70_v2    net-flex +1.24 ex12 +0.22 mean +0.16 se 0.26 weeks up 5/8 | cash diff +6.2 up 5/8 down 3 | avg pts diff +1.7 up 5/8
+median70_v3    net-flex +7.44 ex12 -0.31 mean +0.93 se 1.02 weeks up 4/8 | cash diff +1.2 up 4/8 down 3 | avg pts diff +2.2 up 4/8
+model          net-flex -1.04 ex12 -0.16 mean -0.13 se 0.14 weeks up 3/8 | cash diff +0.6 up 3/8 down 2 | avg pts diff -2.2 up 4/8
+model_cap45    net-flex -0.03 ex12 -0.13 mean -0.00 se 0.07 weeks up 4/8 | cash diff +0.0 up 3/8 down 3 | avg pts diff -1.4 up 3/8
+w                 5     6     7     8     9     10    11    12
+set                                                           
+flex_shadow     50.0  25.0  25.0  45.0  40.0  65.0  30.0  85.0
+median70_plain  70.0  50.0   0.0  50.0   0.0  40.0  80.0  85.0
+median70_v1     85.0  50.0   0.0  55.0  15.0  25.0  85.0  80.0
+median70_v2     70.0  65.0   0.0  75.0  15.0  35.0  60.0  95.0
+median70_v3     90.0  40.0   0.0  50.0   0.0  20.0  90.0  85.0
+model           35.0  25.0  40.0  45.0  25.0  80.0  35.0  85.0
+model_cap45     40.0  20.0  30.0  50.0  35.0  75.0  30.0  85.0
+weekly rank mean {'median70_v1': 3.38, 'median70_v2': 3.5, 'model_cap45': 4.06, 'median70_v3': 4.12, 'flex_shadow': 4.19, 'median70_plain': 4.25, 'model': 4.5}
+full net per 20 lineups
+w                  5     6     7     8     9    10    11    12   net  ex12  5-10  exbest   cash    sd
+set                                                                                                  
+median70_v3    -0.13  0.10 -0.89  0.10 -0.62 -0.03 -0.47  2.46  0.50 -1.95 -1.48   -1.95  38.66  1.03
+median70_v2     0.05  0.21 -0.85 -0.03 -0.28 -0.49 -0.58  2.46  0.50 -1.97 -1.39   -1.97  42.00  1.03
+median70_v1    -0.18  0.13 -0.64 -0.23 -0.26 -0.33 -0.68  2.01 -0.17 -2.17 -1.50   -2.17  37.76  0.86
+median70_plain -0.16  0.04 -0.67 -0.20 -0.47 -0.35 -0.68  1.96 -0.52 -2.48 -1.81   -2.48  36.16  0.86
+model_cap45    -0.47 -0.13 -0.08 -0.33 -0.11 -0.38 -0.72  0.42 -1.79 -2.22 -1.49   -2.22  33.80  0.34
+model          -0.60 -0.22  0.08 -0.39 -0.01 -0.53 -0.71 -0.04 -2.43 -2.39 -1.67   -2.50  30.67  0.30
+flex_shadow    -0.58 -0.31  0.04 -0.36 -0.21 -0.54 -0.73  0.05 -2.63 -2.68 -1.95   -2.68  30.09  0.28
+field per $1: {5: 0.22, 6: 0.22, 7: 0.27, 8: 0.24, 9: 0.33, 10: 0.16, 11: 0.18, 12: 0.23} 1.87
+median70_plain net-flex +2.11 ex12 +0.20 mean +0.26 se 0.27 weeks up 6/8 | cash diff +6.1 up 6/8 down 2 | avg pts diff +8.0 up 6/8
+median70_v1    net-flex +2.47 ex12 +0.51 mean +0.31 se 0.27 weeks up 6/8 | cash diff +7.7 up 6/8 down 1 | avg pts diff +8.4 up 6/8
+median70_v2    net-flex +3.13 ex12 +0.72 mean +0.39 se 0.33 weeks up 6/8 | cash diff +11.9 up 6/8 down 2 | avg pts diff +9.7 up 6/8
+median70_v3    net-flex +3.14 ex12 +0.73 mean +0.39 se 0.34 weeks up 6/8 | cash diff +8.6 up 6/8 down 2 | avg pts diff +11.0 up 6/8
+model          net-flex +0.21 ex12 +0.30 mean +0.03 se 0.03 weeks up 5/8 | cash diff +0.6 up 5/8 down 2 | avg pts diff -0.2 up 4/8
+model_cap45    net-flex +0.84 ex12 +0.46 mean +0.11 se 0.05 weeks up 7/8 | cash diff +3.7 up 6/8 down 2 | avg pts diff +3.1 up 7/8
+w                 5     6     7     8     9     10    11    12
+set                                                           
+flex_shadow     21.0  34.0  49.0  29.0  35.0  19.0  13.0  41.0
+median70_plain  38.0  51.0  16.0  34.0  24.0  30.0  15.0  81.0
+median70_v1     37.0  49.0  18.0  37.0  35.0  31.0  15.0  81.0
+median70_v2     49.0  59.0   7.0  48.0  35.0  25.0  21.0  92.0
+median70_v3     41.0  54.0   5.0  43.0  19.0  43.0  25.0  79.0
+model           19.0  37.0  50.0  25.0  39.0  21.0  14.0  41.0
+model_cap45     25.0  41.0  41.0  27.0  41.0  25.0  13.0  55.0
+weekly rank mean {'median70_v2': 2.88, 'median70_v3': 3.0, 'median70_v1': 3.31, 'median70_plain': 3.94, 'model_cap45': 4.38, 'model': 5.0, 'flex_shadow': 5.5}
+t20
+                   sump   pct   low  maxexp  players   dist
+set                                                        
+fdr_blend        124.67  0.66  2.10    0.75    57.50  20.00
+fdr_projections  119.00  0.41  3.02    0.70    58.50  20.00
+field            122.42  0.50  2.39     NaN      NaN    NaN
+flex_shadow      132.89  0.87  1.56    0.79    51.12  20.00
+median70_injcap  130.34  0.96  1.15    0.92    31.67  20.00
+median70_plain   139.00  0.99  1.31    0.99    30.62  20.00
+median70_v1      139.40  0.99  1.20    0.98    30.38  20.00
+median70_v2      141.07  1.00  0.98    1.00    27.00  20.00
+median70_v3      139.73  0.99  1.34    0.99    23.25  10.62
+model            132.18  0.85  1.68    0.74    51.88  20.00
+model_cap45      132.68  0.87  1.59    0.78    53.38  20.00
+nodraw           136.85  0.95  1.44    0.85    35.14  20.00
+pool             128.66  0.84  1.71    0.68    51.50  20.00
+w                   5      6      7      8      9      10     11     12
+set                                                                    
+fdr_blend          NaN    NaN    NaN    NaN  125.0  124.3    NaN    NaN
+fdr_projections    NaN    NaN    NaN    NaN  119.2  118.8    NaN    NaN
+field            134.4  127.9  119.7  121.3  120.8  120.2  120.4  114.7
+flex_shadow      151.8  143.9  131.7  128.8  130.2  129.4  125.8  121.5
+median70_injcap    NaN    NaN    NaN    NaN    NaN  132.9  132.8  125.3
+median70_plain   160.3  151.7  136.8  133.3  135.1  136.3  132.9  125.7
+median70_v1      161.5  151.8  136.0  133.6  136.9  136.7  132.9  125.7
+median70_v2      161.6  152.5  138.1  135.8  139.2  138.2  134.7  128.4
+median70_v3      161.5  152.8  138.2  133.5  135.5  136.7  133.7  126.0
+model            150.6  144.5  129.9  127.7  129.2  128.2  126.0  121.4
+model_cap45      151.4  144.6  130.1  128.4  129.8  129.5  126.1  121.6
+nodraw           157.1  150.0    NaN  131.8  132.0  131.0  131.6  124.4
+pool               NaN    NaN  131.6  128.0  126.8  128.2    NaN    NaN
+full
+                   sump   pct   low  maxexp  players   dist
+set                                                        
+fdr_blend        117.16  0.32  2.94    0.18   113.00  150.0
+fdr_projections  115.20  0.24  3.17    0.17   110.00  150.0
+flex_shadow      118.71  0.32  2.67    0.18   109.38  150.0
+median70_injcap  123.71  0.72  1.72    0.70    89.00  150.0
+median70_plain   131.30  0.85  2.08    0.70    90.75  150.0
+median70_v1      132.12  0.87  1.97    0.70    89.00  150.0
+median70_v2      135.41  0.96  1.48    0.70    67.12  150.0
+median70_v3      134.71  0.94  1.70    0.88    70.12  105.0
+model            118.23  0.30  2.70    0.18   109.62  150.0
+model_cap45      122.16  0.46  2.53    0.30   110.50  150.0
+nodraw           120.22  0.38  2.48    0.18   102.29  150.0
+pool             120.03  0.44  2.47    0.21    98.00  150.0
+w                   5      6      7      8      9      10     11     12
+set                                                                    
+fdr_blend          NaN    NaN    NaN    NaN  118.1  116.3    NaN    NaN
+fdr_projections    NaN    NaN    NaN    NaN  116.3  114.1    NaN    NaN
+flex_shadow      123.5  123.1  120.3  120.5  120.5  117.7  114.5  109.5
+median70_injcap    NaN    NaN    NaN    NaN    NaN  126.9  124.4  119.9
+median70_plain   146.3  138.8  129.6  128.0  130.4  129.9  125.9  121.5
+median70_v1      147.6  140.0  130.0  129.0  132.0  131.4  125.8  121.3
+median70_v2      151.4  143.9  133.0  131.7  135.0  133.9  130.1  124.3
+median70_v3      152.6  143.2  132.8  130.3  132.9  132.8  129.1  123.9
+model            123.0  122.1  120.4  120.0  119.8  116.5  114.4  109.6
+model_cap45      131.0  127.6  122.8  121.1  122.2  120.6  117.0  114.9
+nodraw           126.0  123.9    NaN  122.9  121.6  119.2  117.1  110.8
+pool               NaN    NaN  122.2  120.1  119.9  117.9    NaN    NaN
+2026-w05 3743406714 171.92 rank 35308 top 6% won 0.12 None | proj 141.6 sal 59900 | flex t20 avg 136.3 beats 20 /20; entered avg 108.5 beats 147 149 cashed t20 10 field 130.5 line 134.72
+     QB Jared Goff (135023-38435), RB Jahmyr Gibbs (135023-129368), RB Jaylen Warren (135023-112057), WR Romeo Doubs (135023-94370), WR Matthew Golden (135023-166916), WR Michael Wilson (135023-89612), TE Tucker Kraft (135023-160303), RB Aaron Jones Sr. (135023-40442), D Minnesota Vikings (135023-12540)
+w6 unmatched 4
+2026-w06 3748939278 117.48 rank 201233 top 35% won 0.1 None | proj 128.6 sal 60000 | flex t20 avg 101.3 beats 19 /20; entered avg 104.1 beats 111 149 cashed t20 5 field 110.3 line 112.08
+2026-w06 3748900991 108.1 rank 315183 top 55% won 0.0 None | proj 117.7 sal 59500 | flex t20 avg 101.3 beats 15 /20; entered avg 104.1 beats 87 149 cashed t20 5 field 110.3 line 112.08
+2026-w06 3748900976 101.56 rank 385054 top 67% won 0.0 None | proj 127.4 sal 59900 | flex t20 avg 101.3 beats 11 /20; entered avg 104.1 beats 63 149 cashed t20 5 field 110.3 line 112.08
+2026-w06 3748900967 78.08 rank 542535 top 95% won 0.0 None | proj 121.9 sal 59900 | flex t20 avg 101.3 beats 1 /20; entered avg 104.1 beats 13 149 cashed t20 5 field 110.3 line 112.08
+2026-w07 3753716495 110.12 rank 187031 top 34% won 0.1 None | proj 125.2 sal 59800 | flex t20 avg 91.9 beats 19 /20; entered avg 101.1 beats 99 149 cashed t20 5 field 102.8 line 102.06
+     QB C.J. Stroud (135562-129471), RB Jahmyr Gibbs (135562-129368), RB Kyren Williams (135562-104433), WR Konata Mumpfield (135562-154000), WR Tee Higgins (135562-89981), WR Matthew Golden (135562-166916), TE George Kittle (135562-39793), TE Isaiah Likely (135562-87260), D Cincinnati Bengals (135562-12528)
+2026-w08 3758582198 111.7 rank 334401 top 59% won 0.0 None | proj 113.4 sal 60000 | flex t20 avg 119.4 beats 11 /20; entered avg 106.4 beats 93 149 cashed t20 9 field 119.6 line 120.8
+     QB Dak Prescott (135859-31716), RB Derrick Henry (135859-39280), RB Rhamondre Stevenson (135859-111540), WR CeeDee Lamb (135859-86631), WR Tee Higgins (135859-89981), WR Joshua Palmer (135859-87418), TE Mike Gesicki (135859-56265), WR Omar Cooper Jr. (135859-172715), D New England Patriots (135859-12541)
+2026-w09 3762551281 128.7 rank 124634 top 24% won 0.1 0.1 | proj 123.3 sal 59300 | flex t20 avg 110.9 beats 15 /20; entered avg 103.6 beats 134 149 cashed t20 8 field 113.1 line 112.6
+     QB Jared Goff (136184-38435), RB Jahmyr Gibbs (136184-129368), RB Tyler Allgeier (136184-90428), WR DeMario Douglas (136184-111876), WR Matthew Golden (136184-166916), WR CeeDee Lamb (136184-86631), TE Isaiah Likely (136184-87260), RB Kaelon Black (136184-167881), D New Orleans Saints (136184-12542)
+2026-w10 3767370153 141.28 rank 290225 top 56% won 0.0 0.0 | proj 117.2 sal 59900 | flex t20 avg 165.1 beats 5 /20; entered avg 124.2 beats 102 149 cashed t20 13 field 146.4 line 154.18
+     QB Trevor Lawrence (136490-89951), RB James Cook III (136490-91626), RB Jonathan Taylor (136490-89675), WR Parker Washington (136490-137516), WR Keenan Allen (136490-29253), WR Denzel Boston (136490-167110), TE Tyler Warren (136490-137530), RB Chuba Hubbard (136490-87467), D Jacksonville Jaguars (136490-12554)
+2026-w11 3771169147 130.3 rank 307497 top 61% won 0.0 0.0 | proj 126.5 sal 59800 | flex t20 avg 131.6 beats 10 /20; entered avg 131.6 beats 10 20 cashed t20 6 field 139.0 line 144.0
+     QB Dak Prescott (136799-31716), RB James Cook III (136799-91626), RB D'Andre Swift (136799-91598), WR Luther Burden III (136799-166092), WR George Pickens (136799-110246), WR Devaughn Vele (136799-103511), TE Brenton Strange (136799-103587), RB Bucky Irving (136799-152664), D Kansas City Chiefs (136799-12536)
+2026-w12 3775953782 105.92 rank 313412 top 64% won 0.0 0.0 | proj 115.8 sal 59800 | flex t20 avg 138.1 beats 1 /20; entered avg 138.1 beats 1 20 cashed t20 17 field 114.6 line 117.44
+     QB Trevor Lawrence (137125-89951), RB Jacory Croskey-Merritt (137125-117178), RB Breece Hall (137125-103064), WR Ja'Marr Chase (137125-85701), WR Stefon Diggs (137125-25079), WR Marvin Harrison Jr. (137125-152651), TE T.J. Hockenson (137125-71706), WR Jaxon Smith-Njigba (137125-129458), D Seattle Seahawks (137125-12550)

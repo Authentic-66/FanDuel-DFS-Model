@@ -7,6 +7,9 @@ week's review (`docs/week<N>_review.md`); this tally starts with week 9. NBA kee
 | Week | Contest | Entry | Lineup | Salary | Our proj | Score | Rank | Won | Net |
 |---|---|---|---|---|---|---|---|---|---|
 | 9 (Nov 8) | Pooch Punt | free | Goff, Gibbs, Allgeier, DeMario Douglas, Golden, Lamb, Likely (TE), Kaelon Black (FLEX, RB), Saints DST | $59,300 | 123.7 | 128.7 | 124,634 of 524,339 | $0.10 | +$0.10 |
+| 10 (Nov 15) | Pooch Punt | free | Lawrence, Cook, Taylor, P. Washington, K. Allen, Boston, Warren (TE), Hubbard (FLEX), Jaguars DST | $59,900 | 117.2 | 141.3 | 290,225 of 515,200 | $0.00 | $0.00 |
+| 11 (Nov 22) | Pooch Punt | free | Prescott, Cook, Swift, Burden, Pickens, Vele, Strange (TE), Irving (FLEX), Chiefs DST | $59,800 | 126.5 | 130.3 | 307,497 of 508,053 | $0.00 | $0.00 |
+| 12 (Nov 29) | Pooch Punt | free | Lawrence, Croskey-Merritt, Hall, Chase, Diggs, Harrison, Hockenson (TE), Smith-Njigba (FLEX), Seahawks DST | $59,800 | 115.8 | 105.9 | 313,412 of 486,869 | $0.00 | $0.00 |
 
 DeMario Douglas = NE WR, $5,400 (Doug confirmed Nov 8; Caleb Douglas MIA was the other D. Douglas).
 
@@ -18,4 +21,6 @@ Week 9 result (graded Nov 9 from the All Entries export): 128.7 = Goff 6.3, Gibb
 (cash line 112.6). Beat the entered 149's average (103.6) by 25 points and the field median (113.0) by 16; 15 of the 149
 scored higher. Golden (26% owned, 5% of our 149) and Lamb carried it.
 
-**Running tally (own lineups, NFL):** 1 entry, cost $0.00 (free), won $0.10, net +$0.10.
+**Running tally (own lineups, NFL, weeks 9-12):** 4 entries, cost $0.00 (free), won $0.10, net +$0.10. With weeks 6-8 (117.5
+$0.10, 110.1 $0.10, 111.7 $0; from the week reviews): 7 entries, won $0.30, 3 cashed, average 120.8 = the field's average.
+Against the model's 20: docs/weeks11_12_summary.md section 3.

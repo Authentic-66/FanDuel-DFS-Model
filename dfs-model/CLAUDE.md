@@ -5,9 +5,8 @@ Doug's FanDuel NFL DFS model for the **Sunday main-slate "Pooch Punt"** GPP ($0.
 guaranteed overlay). Goal: maximize chance of top finishes, not average score. Built in a claude.ai chat Sept 30–Oct 4 2026
 (Phase 1); this repo is where Phase 2 happens. Doug also runs a Benter-style horse racing model (separate repo, Authentic-66)
 and thinks in those terms: fundamentals model + market/public overlay, calibration, backtesting.
-**Current state (Nov 19): weeks 11-12 frozen, 20-lineup entry, Doug runs Friday / Sunday himself: see the section
-'WEEKS 11-12' below and docs/commands.md. Week 11 Friday stage DONE after a trade-code fix (section 'Week 11 Friday run'). Nov 20: two FREEZE EXCEPTIONS (no QB + own RB in the
-flex shadow / median-70 v1; floor $59,500) and the Friday stage rerun: section 'Freeze exceptions (Nov 20)'.**
+**Current state (Nov 30): weeks 11-12 done (net +$1.50, total -$11.37); freeze over, nothing changed yet; Doug to approve the weeks 13-18
+plan: section 'Weeks 11-12 result + after-week-12 tests'. Doug runs Friday / Sunday himself (docs/commands.md).**
 
 ## Contest scoring (FanDuel, verified from contest rules screenshot)
 - Pass yd 0.04, pass TD 4, INT -1; rush/rec yd 0.1; rush/rec/return TD 6; reception 0.5 (half PPR); fumble lost -2; 2-pt 2.
@@ -865,7 +864,17 @@ Shadows built after the edit (same settings, checked: 150 each, no tagged / out 
 comparison (avg, top-10%, top-1%, best, cashed / won as if entered); free entry 3767370153 graded separately
 (docs/my_own_lineups.md if hand-built: ask Doug); promotion kill rule (weeks 9-10); Etienne / E. Johnson / Lloyd results.
 
-## WEEKS 11-12: FROZEN, 20-LINEUP ENTRY, DOUG RUNS IT (Doug, Nov 16) — START HERE
+## Weeks 11-12 result + after-week-12 tests (Mon Nov 30) — START HERE; docs/weeks11_12_summary.md
+Entered 20 (flex shadow top 20, exact): week 11 $0.67 (net -$0.33), week 12 $2.83 (net +$1.83, all on the 20, free entry $0): **running total
+-$11.37**. Freeze over, but **nothing changed: waiting for Doug's approval of section 5**: (1) weeks 13-18 enter median-70 **v2** top 20 instead of
+the flex shadow (best cash rate 51.9% vs 45.6%; money within one week's swing; nearly one bet); (2) v2 + max 2 players under 5% Own_proj (cash
+43.6 vs 42.0 full, never worse; hard cap builds every week in v1 / v2, not flex); (3) NO WR1-out fix (history bias -1.2 -> -0.1 but RMSE flat; live
+21 players raised to 8.1 scored 7.0), NO player floor (field +10 cash points but a proxy for projected total, ~0 on rebuilt top 20s);
+(4) stay at 20. All top 20s negative without week 12. Field finding: cash rate rises 30% -> 66-71% with our projected total (4.3M
+lineups, 6 of 8 weeks). Free entries weeks 6-12: 120.8 avg = field, vs flex 20 122.6: a draw. Queued items in 'Freeze exceptions' 4-5 are DONE.
+Not done: convert_results / field_size for weeks 11-12 (needed only if item 2 is approved), week 13 config.
+
+## WEEKS 11-12: FROZEN, 20-LINEUP ENTRY, DOUG RUNS IT (Doug, Nov 16)
 Decisions after the week-10 review (docs/week10_review.md):
 1. **149-lineup entries stopped. Weeks 11 and 12: 20 lineups ($1 a week) = the flex shadow's 20 highest-projected
    lineups** -> `weeks/<week>/entry_20/upload.csv` (written by `src/weekly.py`). No 149 / free-entry file.
