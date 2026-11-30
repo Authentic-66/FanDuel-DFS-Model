@@ -141,6 +141,18 @@ def no_qb_own_rb(opt):
     return mode == 'all' or (mode == 'rb_pieces' and bool(opt.get('rb_stack_pieces')))
 
 
+def low_owned(df, opt):
+    """[optimizer.low_own] (Doug, Nov 30; docs/weeks11_12_summary.md 4a): (df indices projected under `under` % owned,
+    most of them a lineup may hold), DSTs included. None when not enabled (every build but median70_v2_low2, the
+    weeks 13-18 entry)."""
+    lo = opt.get('low_own') or {}
+    if not lo.get('enabled'):
+        return None
+    if 'Own_proj' not in df:
+        raise ValueError('[optimizer.low_own] enabled but proj has no Own_proj (no earlier result weeks?)')
+    return list(df.index[df.Own_proj < lo['under']]), lo['max']
+
+
 def solve_lineup(df, obj, team, rule, cap, use, forced, prior_lineups, roster, opt, outside=None, te_flex=True):
     """One lineup (df indices) or None if infeasible. outside = (indices, max) for pool mode: at most max players
     from those indices (the non-pool fillers). te_flex = False: no TE in the FLEX (exactly the TE slot's count).
@@ -186,6 +198,9 @@ def solve_lineup(df, obj, team, rule, cap, use, forced, prior_lineups, roster, o
         P += pulp.lpSum(x[i] for i in lp) <= opt['max_overlap']
     if outside is not None:
         P += pulp.lpSum(x[i] for i in outside[0]) <= outside[1]
+    low = low_owned(df, opt)
+    if low is not None:
+        P += pulp.lpSum(x[i] for i in low[0]) <= low[1]
     lev = opt['leverage']
     if lev['enabled'] and lev['max_lineup_own']:
         P += pulp.lpSum(df.Own_proj[i] * x[i] for i in idx) <= lev['max_lineup_own']

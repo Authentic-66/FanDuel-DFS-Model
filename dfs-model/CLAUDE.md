@@ -5,8 +5,8 @@ Doug's FanDuel NFL DFS model for the **Sunday main-slate "Pooch Punt"** GPP ($0.
 guaranteed overlay). Goal: maximize chance of top finishes, not average score. Built in a claude.ai chat Sept 30–Oct 4 2026
 (Phase 1); this repo is where Phase 2 happens. Doug also runs a Benter-style horse racing model (separate repo, Authentic-66)
 and thinks in those terms: fundamentals model + market/public overlay, calibration, backtesting.
-**Current state (Nov 30): weeks 11-12 done (net +$1.50, total -$11.37); freeze over, nothing changed yet; Doug to approve the weeks 13-18
-plan: section 'Weeks 11-12 result + after-week-12 tests'. Doug runs Friday / Sunday himself (docs/commands.md).**
+**Current state (Nov 30): weeks 13-18 plan approved and built (entry = median70_v2_low2 top 20, $1): section 'WEEKS 13-18'. Total
+-$11.37. Doug runs Friday / Sunday himself (docs/commands.md). Week 13 is set up.**
 
 ## Contest scoring (FanDuel, verified from contest rules screenshot)
 - Pass yd 0.04, pass TD 4, INT -1; rush/rec yd 0.1; rush/rec/return TD 6; reception 0.5 (half PPR); fumble lost -2; 2-pt 2.
@@ -864,15 +864,22 @@ Shadows built after the edit (same settings, checked: 150 each, no tagged / out 
 comparison (avg, top-10%, top-1%, best, cashed / won as if entered); free entry 3767370153 graded separately
 (docs/my_own_lineups.md if hand-built: ask Doug); promotion kill rule (weeks 9-10); Etienne / E. Johnson / Lloyd results.
 
-## Weeks 11-12 result + after-week-12 tests (Mon Nov 30) — START HERE; docs/weeks11_12_summary.md
-Entered 20 (flex shadow top 20, exact): week 11 $0.67 (net -$0.33), week 12 $2.83 (net +$1.83, all on the 20, free entry $0): **running total
--$11.37**. Freeze over, but **nothing changed: waiting for Doug's approval of section 5**: (1) weeks 13-18 enter median-70 **v2** top 20 instead of
-the flex shadow (best cash rate 51.9% vs 45.6%; money within one week's swing; nearly one bet); (2) v2 + max 2 players under 5% Own_proj (cash
-43.6 vs 42.0 full, never worse; hard cap builds every week in v1 / v2, not flex); (3) NO WR1-out fix (history bias -1.2 -> -0.1 but RMSE flat; live
-21 players raised to 8.1 scored 7.0), NO player floor (field +10 cash points but a proxy for projected total, ~0 on rebuilt top 20s);
-(4) stay at 20. All top 20s negative without week 12. Field finding: cash rate rises 30% -> 66-71% with our projected total (4.3M
-lineups, 6 of 8 weeks). Free entries weeks 6-12: 120.8 avg = field, vs flex 20 122.6: a draw. Queued items in 'Freeze exceptions' 4-5 are DONE.
-Not done: convert_results / field_size for weeks 11-12 (needed only if item 2 is approved), week 13 config.
+## WEEKS 13-18 (Doug, Nov 30) — START HERE
+**Entry = 20 lineups ($1 a week): the 20 highest-projected lineups (by median) of `median70_v2_low2`** = median-70 v2 (QB + 1, bring-back
+optional) + at most 2 players (DST included) projected under 5% owned. `[optimizer.low_own]` (off; on by `optimize.py
+--low-own-cap`), `[entry]` build / n in defaults.toml (weeks 11-12 pin flex_shadow), `weekly.py` builds and checks it, entry path unchanged
+(`weeks/<week>/entry_20/upload.csv`). Plain median70_v2 and every other set still built and graded on paper
+(`paper_results.py`). No other rule changes through week 18 (bug fixes only). If the capped build stalls: week.toml `[optimizer.low_own] max = 3`.
+Weeks 11-12 results loaded (`results_*.csv`, field_size), so projected ownership trains on weeks 4-12. **Own_proj is only as current as the
+loaded results: after each slate also run `convert_results.py --week <w> <export> --user gst1999` (Claude, with the week's review) and set
+field_size.** Week 13 config: `config/2026-w13/week.toml` (week 12's copy, trades carried, calls empty). Weeks 14-18: copy it the same way.
+After week 18: v2 vs flex shadow on paper.
+
+## Weeks 11-12 result + after-week-12 tests (Mon Nov 30): docs/weeks11_12_summary.md
+Week 11 $0.67 (-$0.33), week 12 $2.83 (+$1.83, all on the 20): **running total -$11.37**. All 8-week top 20s negative without week 12; v2
+best cash (51.9% vs flex 45.6%), money within one week's swing. Tests: low-owned cap YES for v2 / v1 (adopted for v2); WR1-out fix NO (live 21
+players raised to 8.1 scored 7.0); player floor NO (proxy for projected total). Field cash rate rises 30% -> 66-71% with our projected total (4.3M
+lineups, 6 of 8 weeks). Free entries weeks 6-12 vs flex 20: a draw (120.8 vs 122.6). 'Freeze exceptions' items 4-5 are DONE.
 
 ## WEEKS 11-12: FROZEN, 20-LINEUP ENTRY, DOUG RUNS IT (Doug, Nov 16)
 Decisions after the week-10 review (docs/week10_review.md):

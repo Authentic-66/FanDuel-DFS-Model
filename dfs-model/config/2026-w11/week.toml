@@ -94,5 +94,8 @@ extra_receivers = []   # RBs who count as stack receivers for their QB (week 10:
 extra_sets = ["model_cap45", "flex_shadow", "nodraw", "median70", "median70_plain", "median70_v1", "median70_v2",
               "median70_v3"]
 
+[entry]
+build = "flex_shadow"           # as entered (default from week 13: median70_v2_low2)
+
 [contest]
-field_size = 0                  # from the All Entries export after the slate
+field_size = 508053             # All Entries export

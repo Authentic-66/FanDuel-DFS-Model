@@ -14,7 +14,8 @@ With --median70 (week 10 on, Doug Nov 12; docs/week9_review.md section 7): --var
 v3, the plain build's 150 ranked by projected (median) score, top 105 kept and the top 45 entered twice (->
 median70_v3/). --injury-cap N: players lifted by injured teammates (RoutingBump minus TradeBump 1+, or GuardRescue
 set: the elite rule's "not normal role" test; trade boosts are permanent and don't count) are capped at N lineups
-(Doug, Nov 12: 30% = 45).
+(Doug, Nov 12: 30% = 45). --low-own-cap: at most [optimizer.low_own] max players projected under `under` % owned per
+lineup (Doug, Nov 30: 2 under 5%; with --variant stack -> median70_v2_low2/, the weeks 13-18 entry build).
 --pool builds Doug's pool lineups from [pool] in week.toml instead (docs/pool_mode.md) and writes them to
 weeks/<week>/pool/ (or pool/<subdir>/), plus pool.csv: every listed player, his rank, status and lineups."""
 import os
@@ -38,6 +39,8 @@ week, cfg, args = config.cli(__doc__, [(('--subdir',), dict(default='', help='wr
                                        (('--injury-cap',), dict(type=int, default=0,
                                                                 help='with --median70: cap (lineups) for RoutingBump 1+ / '
                                                                      'GuardRescue players')),
+                                       (('--low-own-cap',), dict(action='store_true',
+                                                                 help='with --median70: [optimizer.low_own] on')),
                                        (('--exclude',), dict(default='',
                                                              help='"Name, Name": left out of this run only, like a red '
                                                                   '(combine_entry exposure rule, Doug Nov 6); needs --subdir'))])
@@ -61,8 +64,8 @@ if args.median70:
     cfg['optimizer'].update(mean_weight=1.0, exposure_cap=105, max_overlap=7)
     args.subdir = args.subdir or 'median70'
     print('median-70 shadow: objective = median sim score, cap 105, overlap 7; ->', args.subdir)
-if (args.variant or args.injury_cap) and not args.median70:
-    raise SystemExit('--variant / --injury-cap: only with --median70')
+if (args.variant or args.injury_cap or args.low_own_cap) and not args.median70:
+    raise SystemExit('--variant / --injury-cap / --low-own-cap: only with --median70')
 if args.variant:
     v = {'flex': 'v1', 'stack': 'v2', 'repeats': 'v3'}[args.variant]
     if args.subdir == 'median70':
@@ -72,6 +75,12 @@ if args.variant:
     elif args.variant == 'stack':
         cfg['optimizer']['stack'] = dict(cfg['optimizer']['stack'], receivers=1, bring_back=0)
     print(f'median-70 {v} ({args.variant}); ->', args.subdir)
+if args.low_own_cap:
+    lo = cfg['optimizer']['low_own']
+    lo['enabled'] = True
+    if args.subdir in ('median70', 'median70_v1', 'median70_v2', 'median70_v3'):
+        args.subdir += '_low2'   # fixed folder name, also when a week changes max
+    print(f"low-owned cap: at most {lo['max']} players projected under {lo['under']:g}% owned; ->", args.subdir)
 if args.flex_shadow:
     if args.pool:
         raise SystemExit('--flex-shadow is for the model build, not --pool')

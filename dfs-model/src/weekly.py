@@ -1,7 +1,7 @@
-"""Doug's Friday update and Sunday final in one command (Nov 16; weeks 11-12 routine, docs/commands.md).
+"""Doug's Friday update and Sunday final in one command (Nov 16; docs/commands.md).
 
-    python src/weekly.py --week 2026-w11 --stage friday     # data/2026-w11/fd_players_friday.csv
-    python src/weekly.py --week 2026-w11 --stage sunday     # data/2026-w11/fd_players_sunday.csv
+    python src/weekly.py --week 2026-w13 --stage friday     # data/2026-w13/fd_players_friday.csv
+    python src/weekly.py --week 2026-w13 --stage sunday     # data/2026-w13/fd_players_sunday.csv
 
 Steps (stops on any problem):
  1. FanDuel list: data/<week>/fd_players_<stage>.csv is diffed against the current fd_players.csv (players added /
@@ -12,10 +12,10 @@ Steps (stops on any problem):
     volume is routed to teammates); Q -> questionable (held out of lineups). Players FanDuel clears drop off.
  4. Lines: nflverse games.csv spread / total for the slate's games -> data/<week>/lines.csv, and stack weights
     round(2 x (implied - 16)), min 1 -> auto.toml [stacks.weights]. --keep-lines keeps the existing lines.csv.
- 5. model.py, then every set (frozen through week 12): model (main folder), model_cap45, flex_shadow, nodraw,
-    median70 (30% injury cap), median70_plain, median70_v1 / v2 / v3, and pool if [pool] lists exist.
- 6. Rule check of every set (slots, salary, out / Q / red players, duplicates; repeats only in v3).
- 7. ENTRY = the flex shadow's 20 highest-projected lineups -> weeks/<week>/entry_20/upload.csv (+ readable.csv,
+ 5. model.py, then every set: model (main folder), model_cap45, flex_shadow, nodraw,
+    median70 (30% injury cap), median70_plain, median70_v1 / v2 / v3, median70_v2_low2 (v2 + low-owned cap), and pool if [pool] lists exist.
+ 6. Rule check of every set (slots, salary, out / Q / red players, duplicates; repeats only in v3; low-owned cap).
+ 7. ENTRY = the 20 highest-projected lineups of the [entry] build (weeks 13-18: median70_v2_low2) -> weeks/<week>/entry_20/upload.csv (+ readable.csv,
     exposure.csv). Friday's is a preview. On Sunday an earlier Sunday entry is copied to entry_20_<HHMM>/ first.
 Late news after uploading: edit week.toml (see docs/commands.md), rerun --stage sunday --keep-list, then
 src/edit_entries.py writes FanDuel's edit-entries file."""
@@ -36,9 +36,10 @@ from dfs import config, data, optimize as opt
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAMES = 'https://github.com/nflverse/nfldata/raw/master/data/games.csv'
 IR_MIN_VOL = 3.0
-ENTRY_N, ENTRY_FROM, ENTRY_DIR = 20, 'flex_shadow', 'entry_20'
+ENTRY_DIR = 'entry_20'   # build and size: [entry] in defaults.toml (weeks 11-12 pin flex_shadow)
+LOW_OWN_SETS = {'median70_v2_low2'}
 RB_PIECE_SETS = {'flex_shadow', 'median70_v1'}   # rb_stack_pieces builds: [optimizer] no_qb_own_rb = "rb_pieces" applies
-SETS = [   # (folder, optimize.py args) -- frozen through week 12 (Doug, Nov 16)
+SETS = [   # (folder, optimize.py args)
     ('model_cap45', ['--subdir', 'model_cap45', '--cap', '45']),
     ('flex_shadow', ['--flex-shadow']),
     ('nodraw', ['--no-draw']),
@@ -47,6 +48,7 @@ SETS = [   # (folder, optimize.py args) -- frozen through week 12 (Doug, Nov 16)
     ('median70_v1', ['--median70', '--variant', 'flex']),
     ('median70_v2', ['--median70', '--variant', 'stack']),
     ('median70_v3', ['--median70', '--variant', 'repeats']),
+    ('median70_v2_low2', ['--median70', '--variant', 'stack', '--low-own-cap']),   # entry, weeks 13-18 (Doug, Nov 30)
 ]
 
 
@@ -144,17 +146,23 @@ def check_sets(week, cfg, folders):
                 own = [info.Nickname[i] for i in r if info.Position[i] == 'RB' and info.Team[i] == info.Team[q]]
                 if own:
                     bad.append(f'lineup {k}: QB {info.Nickname[q]} with his own RB {own}')
+        if f in LOW_OWN_SETS:
+            lo, own = cfg['optimizer']['low_own'], pd.read_csv(week.proj).set_index('Id').Own_proj
+            for k, r in enumerate(rows, 1):
+                n_low = int((own[list(r)] < lo['under']).sum())
+                if n_low > lo['max']:
+                    bad.append(f"lineup {k}: {n_low} players projected under {lo['under']:g}% owned (max {lo['max']})")
         print(f'  {f or "model"}: {len(rows)} lineups, {len(bad)} problems' + (f', {low} under ${floor:,}' if low else ''))
         if bad:
             probs[f] = bad[:5]
     return probs
 
 
-def entry(week, stage):
-    src = os.path.join(week.out, ENTRY_FROM)
+def entry(week, stage, build, n):
+    src = os.path.join(week.out, build)
     header, rows = opt.read_upload(os.path.join(src, 'upload.csv'))
     rd = pd.read_csv(os.path.join(src, 'readable.csv'))
-    top = rd.Proj.sort_values(ascending=False, kind='stable').index[:ENTRY_N]
+    top = rd.Proj.sort_values(ascending=False, kind='stable').index[:n]
     dest = os.path.join(week.out, ENTRY_DIR)
     mark = os.path.join(dest, 'stage.txt')
     if stage == 'sunday' and os.path.exists(mark) and open(mark).read().startswith('sunday'):
@@ -249,10 +257,11 @@ def main():
             print(f'PROBLEM in {f or "model"}:', *b, sep='\n  ')
         raise SystemExit('INVALID: do not upload; fix and rerun')
     # 7. entry
-    sel, names = entry(week, a.stage)
+    build = cfg['entry']['build']
+    sel, names = entry(week, a.stage, build, cfg['entry']['n'])
     print(f'\n=== ENTRY ({"PREVIEW, do not upload" if a.stage == "friday" else "upload this"}): '
           f'{os.path.join(week.out, ENTRY_DIR, "upload.csv")} ===')
-    print(f'{len(sel)} lineups from {ENTRY_FROM}, projection {sel.Proj.min()}-{sel.Proj.max()} (avg {sel.Proj.mean():.1f})')
+    print(f'{len(sel)} lineups from {build}, projection {sel.Proj.min()}-{sel.Proj.max()} (avg {sel.Proj.mean():.1f})')
     print('stacks:', sel.Stack.value_counts().to_dict())
     print('most used:', ', '.join(f'{n} {c}' for n, c in names.head(12).items()))
 

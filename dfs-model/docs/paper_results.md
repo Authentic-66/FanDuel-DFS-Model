@@ -1,6 +1,6 @@
 # Paper results (running table, weeks 5 onward)
 
-Written by `python src/paper_results.py`; one row per week x set in `docs/paper_results.csv`. Every set graded as if entered on its own (exact money). top20 = each build's 20 highest-projected lineups ($1.00 a week). Model frozen through week 12 (Doug, Nov 16).
+Written by `python src/paper_results.py`; one row per week x set in `docs/paper_results.csv`. Every set graded as if entered on its own (exact money). top20 = each build's 20 highest-projected lineups ($1.00 a week). Entered: flex shadow top 20 in weeks 11-12; median70_v2_low2 top 20 from week 13 (Doug, Nov 30).
 
 ## Top 20 per build: net $ by week
 

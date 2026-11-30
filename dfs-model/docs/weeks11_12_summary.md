@@ -1,7 +1,7 @@
 # Weeks 11-12 and the paper results, weeks 5-12 (Nov 30, 2026)
 
-Scripts and full test output: `weeks/2026-w12/review_scripts/`. **Nothing has been changed: section 5 waits for Doug's
-approval.** Money = exact ranks against every entry. Weeks 5-8 use week 9's prize table (their own was not saved); the
+Scripts and full test output: `weeks/2026-w12/review_scripts/`. **Doug approved section 5
+items 1-4 (v2 + low-owned cap) on Nov 30.** Money = exact ranks against every entry. Weeks 5-8 use week 9's prize table (their own was not saved); the
 week 11 and 12 exports list the same prize tiers as week 10's table, and the grader reproduces FanDuel's Won total both
 weeks.
 

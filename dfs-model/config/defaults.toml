@@ -289,6 +289,13 @@ flex_te_top_salary = 0       # N > 0: a TE may play the FLEX only if he is among
                              # (two TEs: at least one of them top N; reds still count in the ranking)
 rb_stack_pieces = false      # true: every pool RB counts as a stack piece (as if all were in [stacks] extra_receivers)
 
+# Low-owned cap (Doug, Nov 30; docs/weeks11_12_summary.md 4a): at most `max` players (DST included) projected under
+# `under` % owned (Own_proj) per lineup. OFF except in median70_v2_low2 (optimize.py --low-own-cap), the weeks 13-18 entry.
+[optimizer.low_own]
+enabled = false
+under = 5.0
+max = 2
+
 [optimizer.starters]         # depth kept per team when prefs.starters_only (QB = week's starter)
 RB = 1
 WR = 3
@@ -300,6 +307,12 @@ TE = 1
 [optimizer.stack]            # QB + receivers from his team + bring-back from opponent; teams overridable in week.toml
 receivers = 2
 bring_back = 1
+
+# The entered lineups (src/weekly.py): the n highest-projected lineups of this build -> weeks/<week>/entry_20/.
+# Weeks 13-18 (Doug, Nov 30): median-70 v2 with the low-owned cap. Weeks 11-12 pin flex_shadow.
+[entry]
+build = "median70_v2_low2"
+n = 20
 
 # --- Doug's pool mode (docs/pool_mode.md): `optimize.py --pool` builds 150 lineups from [pool] in week.toml ---
 # The lists (QB, RB, WR, TE, DST = names, optionally in rank order) go in week.toml; these are the settings.

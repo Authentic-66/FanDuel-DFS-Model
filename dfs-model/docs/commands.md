@@ -1,4 +1,4 @@
-# NFL cheat sheet (the commands Doug runs himself, weeks 11-12)
+# NFL cheat sheet (the commands Doug runs himself, weeks 13-18)
 
 Run everything from the model folder (PowerShell or Git Bash):
 
@@ -6,9 +6,10 @@ Run everything from the model folder (PowerShell or Git Bash):
 cd "D:\FanDuel-DFS\dfs-model-starter\FanDuel-DFS Model\dfs-model"
 ```
 
-`<week>` = `2026-w11` or `2026-w12` (both are already set up in `config/<week>/week.toml`). The model, rules and
-sets are **frozen through week 12** (Doug, Nov 16). **Entry = 20 lineups ($1): the flex shadow's 20
-highest-projected lineups.** Every other set is built and graded on paper.
+`<week>` = `2026-w13` (set up in `config/2026-w13/week.toml`; later weeks need their own file first: ask Claude, or copy
+the last week's `week.toml`, change the week numbers in its header and clear your calls). **Entry = 20 lineups ($1): the
+20 highest-projected lineups of `median70_v2_low2`** (median-70 v2 with at most 2 players projected under 5% owned; Doug, Nov
+30). Every other set is built and graded on paper. The commands and the entry file path are the same as in weeks 11-12.
 
 ## 1. Friday update (after FanDuel's Friday injury tags)
 
@@ -51,7 +52,9 @@ highest-projected lineups.** Every other set is built and graded on paper.
 - The model warnings (after `--- model.py ---`), especially **a team with no starting QB** or the wrong starter.
   Fix it in `week.toml` under `[status.starting_qb]` (e.g. `SEA = "Drew Lock"`, exact FanDuel name) and rerun with
   `--keep-list --no-fetch`. A team with no starting QB gets 0 stacks.
-- `--- rule check ---`: every set `0 problems`. "N under $59,000" is allowed (salary-floor fallback).
+- `--- rule check ---`: every set `0 problems`. "N under $59,500" is allowed (salary-floor fallback).
+- **If `median70_v2_low2` fails with "no stack team left"** (the cap left too few lineups): in `week.toml` add
+  `[optimizer.low_own]` with `max = 3` and rerun with `--keep-list --no-fetch` (it never happened in weeks 5-12).
 - If the run stops with `INVALID` or `FAILED`, don't upload anything. The message says which step. Lines not yet
   posted for a game: rerun later, or add `--keep-lines` to keep the existing `lines.csv`.
 
@@ -69,7 +72,8 @@ highest-projected lineups.** Every other set is built and graded on paper.
    with names are in `entry_20/readable.csv`, and player counts are in `entry_20/exposure.csv`.
 
 **Check in the Sunday output** (same as Friday, plus):
-- `=== ENTRY (upload this): ... ===`, `20 lineups from flex_shadow`, the stacks and the most-used players. If
+- `=== ENTRY (upload this): ... ===`, `20 lineups from median70_v2_low2`, the stacks and the most-used players (one or two players in all 20 is normal for this build; the projections shown are
+  medians). If
   it says `PREVIEW`, you ran `--stage friday`.
 - 4pm-game players FanDuel still tags Q stay out (inactives for late games come out after you upload). That's the
   standing pull-questionables rule.
@@ -113,14 +117,13 @@ python src/weekly.py --week <week> --stage sunday --keep-list --no-fetch
 
    It updates `docs/paper_results.md` (net by week for every set, full and top 20, plus the entered row) and
    `docs/paper_results.csv`. The ENTERED row is your 20 as entered: won, net, cashed, best.
-3. Note the winnings and anything odd (inactives, late swaps) for the week-12 summary.
+3. Note the winnings and anything odd (inactives, late swaps) for the week-18 summary.
 
-## What is frozen (weeks 11-12)
+## What stays fixed (weeks 13-18)
 
-No rule changes and no new tests (bug fixes only). The model, `config/defaults.toml` and the set list in
-`src/weekly.py` stay the same. Your weekly calls (news reds, caps, statuses, starting QBs, starter overrides, extra stack
-receivers) are inputs, not rule changes. The pool set stops: it needs a full pool review. After week 12: one-page
-summary of the paper results, then you decide whether to continue.
+No rule changes through week 18 (Doug, Nov 30; bug fixes only). Your weekly calls (news reds, caps, statuses, starting QBs,
+starter overrides, extra stack receivers) are inputs, not rule changes. The pool set stays stopped. After week 18: v2 is compared
+with the flex shadow on paper.
 
 ## Files
 
@@ -130,6 +133,6 @@ summary of the paper results, then you decide whether to continue.
 | Automatic statuses + stack weights (rewritten each run) | `config/<week>/auto.toml` |
 | Lines | `data/<week>/lines.csv` |
 | Entry (upload) | `weeks/<week>/entry_20/upload.csv` |
-| Every set | `weeks/<week>/` (model) and `model_cap45/`, `flex_shadow/`, `nodraw/`, `median70*/` |
+| Every set | `weeks/<week>/` (model) and `model_cap45/`, `flex_shadow/`, `nodraw/`, `median70*/` (entry build: `median70_v2_low2/`) |
 | Run logs | `weeks/<week>/model_log.txt`, `build_log_*.txt` |
 | Paper table | `docs/paper_results.md`, `docs/paper_results.csv` |

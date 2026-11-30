@@ -25,7 +25,8 @@ from dfs import config
 ROOT = config.ROOT
 SETS = [('model', ''), ('model_cap45', 'model_cap45'), ('flex_shadow', 'flex_shadow'), ('nodraw', 'nodraw'),
         ('median70_injcap', 'median70'), ('median70_plain', 'median70_plain'), ('median70_v1', 'median70_v1'),
-        ('median70_v2', 'median70_v2'), ('median70_v3', 'median70_v3'), ('pool', 'pool')]
+        ('median70_v2', 'median70_v2'), ('median70_v3', 'median70_v3'),
+        ('median70_v2_low2', 'median70_v2_low2'), ('pool', 'pool')]
 TOP = 20
 FEE = 0.05
 
@@ -155,7 +156,7 @@ def main():
     md = ['# Paper results (running table, weeks 5 onward)', '',
           'Written by `python src/paper_results.py`; one row per week x set in `docs/paper_results.csv`. Every set '
           'graded as if entered on its own (exact money). top20 = each build\'s 20 highest-projected lineups ($1.00 a '
-          'week). Model frozen through week 12 (Doug, Nov 16).', '']
+          'week). Entered: flex shadow top 20 in weeks 11-12; median70_v2_low2 top 20 from week 13 (Doug, Nov 30).', '']
     for scope, title in [('top20', 'Top 20 per build: net $ by week'), ('full', 'Full 150 per build: net $ by week')]:
         x = d[d.scope == scope]
         piv = x.pivot(index='set', columns='week', values='net')
