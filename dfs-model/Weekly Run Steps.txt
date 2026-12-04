@@ -1,0 +1,20 @@
+ Both automations are done, committed and pushed (d9470db), and all 154 tests pass. Your weekly routine no longer needs
+  a session.
+
+  1. Configs for weeks 14–18: each is the same as week 13, with your trade entries carried and your calls empty. I also
+     made the empty data/<week>/raw/ folders through week 18 on this machine. If you add a trade, put it in every later
+     week's week.toml too.
+  2. paper_results.py loads the export: for any week with an export that isn't loaded yet, it writes the results files
+     and fills in field_size. The next weekly.py run then uses that week for projected ownership.
+     - Wrong folder: it stops with a message if the export doesn't match that week's player list.
+     - Replaced export: run python src/paper_results.py --rebuild <week>.
+
+  I tested it on a scratch copy with week 12 unloaded. The files it wrote were identical to the hand-loaded ones, and a
+  second run loaded nothing again.
+
+  Your week now:
+  - Friday: python src/weekly.py --week 2026-w13 --stage friday
+  - Sunday: python src/weekly.py --week 2026-w13 --stage sunday, then upload weeks/2026-w13/entry_20/upload.csv
+  - Monday: put the export in data/2026-w13/raw/ and run python src/paper_results.py, before the next Friday run
+
+  docs/commands.md, CLAUDE.md and memory are all updated, so you can close the window.
