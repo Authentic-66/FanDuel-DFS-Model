@@ -50,9 +50,10 @@ Tate 0; uncapped Irving 20, Tate 17, Goff 16, LaPorta 16, Singletary 14. One wee
 **Bug: the "Sam Laporta" cap did nothing.** FanDuel spells him LaPorta; `optimize.exposure_limits` matches names
 exactly and ignores unknown ones silently. He was in 102 of 150 (14 of the entered 20) and scored 3.8.
 
-### Sunday runs that were built but not entered (cancelled / superseded)
-`weekly.py` kept each earlier Sunday entry_20. Which of them, if any, was uploaded and then cancelled cannot be told
-from the export (cancelled entries are not in it): all graded, Doug to say which he cancelled.
+### Sunday runs that were built but not entered (superseded)
+Doug (Dec 8): no whole run was cancelled. The cancelled lineups are the 4 entry_20 lineups he replaced with his own
+(section 1: the originals would have won $0.42 vs his $0.34). The earlier Sunday runs were never uploaded; graded for
+the record only.
 
 | Run | QBs | Avg | Cashed | Won | Net | Top 10% | Top 1% | Best |
 |---|---|---|---|---|---|---|---|---|
@@ -70,7 +71,11 @@ The first Sunday run used a FanDuel list with stale Q tags, and the default star
 starter (the default = most attempts in the team's latest game; FanDuel $6,700, FPPG 3.5, vs Purdy $8,300, 23.3). Doug fixed them with
 `[status] active = [...]` (Golden left in week.toml) and `[status.starting_qb] SF = "Brock Purdy"`. Purdy scored 32.3.
 
-Suggested guards (not built; bug-fix class under the freeze, Doug decides):
+Guards (Doug approved Dec 8; BUILT as bug fixes: `src/dfs/guards.py`, wired into `weekly.py`, tests/test_guards.py,
+docs/commands.md). On week 13's data: the LaPorta cap stops the run with "did you mean Sam LaPorta"; Mac Jones as SF
+starter is flagged over Purdy; the Friday list read on Sunday would have given "no NA tags" and "7 players projected
+10+ still Q (Burrow, Jacobs, Watson, Penix, Golden, Nabers, Tate)". The week-13 final also flags LAC (Uiagalelei
+started over Herbert, $6,800, no tag) and CLE / NO (no starter).
 1. **Unknown names in week.toml are an error**: `[prefs.player_cap]`, `red`, `[status]` lists, `starting_qb`,
    `starter_override` checked against the slate (case-insensitive suggestion on a miss). Would have caught "Sam Laporta".
 2. **Starting-QB sanity warning**: flag a team whose model starter is not its highest-salaried active QB on FanDuel, or
@@ -80,3 +85,11 @@ Suggested guards (not built; bug-fix class under the freeze, Doug decides):
    marks them NA).
 4. **Print the 20 to be uploaded with QB counts and capped players' exposure** at the end of `weekly.py --stage sunday`,
    so a run like 11:02 (13 Mac Jones lineups) is visible before upload.
+
+## 4. Interventions tally (from week 13)
+Doug (Dec 8): every weekly review reports his caps and hand edits vs without them, as a running tally:
+`src/interventions.py` (run by paper_results.py) -> `docs/interventions.md`. Week 13: caps -$0.16, hand edits -$0.08,
+total -$0.24 (full-150 caps -$11.90 on paper, not in the total). One week; no conclusion.
+
+## 5. Week 14
+Doug (Dec 8): one set only (median70_v2_low2 top 20, $1). No second set.

@@ -17,7 +17,9 @@ set: the elite rule's "not normal role" test; trade boosts are permanent and don
 (Doug, Nov 12: 30% = 45). --low-own-cap: at most [optimizer.low_own] max players projected under `under` % owned per
 lineup (Doug, Nov 30: 2 under 5%; with --variant stack -> median70_v2_low2/, the weeks 13-18 entry build).
 --pool builds Doug's pool lineups from [pool] in week.toml instead (docs/pool_mode.md) and writes them to
-weeks/<week>/pool/ (or pool/<subdir>/), plus pool.csv: every listed player, his rank, status and lineups."""
+weeks/<week>/pool/ (or pool/<subdir>/), plus pool.csv: every listed player, his rank, status and lineups.
+--no-player-caps: Doug's [prefs.player_cap] ignored for this run (needs --subdir; the weekly interventions tally,
+src/interventions.py, rebuilds the entry build without his caps)."""
 import os
 
 import numpy as np
@@ -41,9 +43,16 @@ week, cfg, args = config.cli(__doc__, [(('--subdir',), dict(default='', help='wr
                                                                      'GuardRescue players')),
                                        (('--low-own-cap',), dict(action='store_true',
                                                                  help='with --median70: [optimizer.low_own] on')),
+                                       (('--no-player-caps',), dict(action='store_true',
+                                                                    help="ignore week.toml [prefs.player_cap] (needs --subdir)")),
                                        (('--exclude',), dict(default='',
                                                              help='"Name, Name": left out of this run only, like a red '
                                                                   '(combine_entry exposure rule, Doug Nov 6); needs --subdir'))])
+if args.no_player_caps:
+    if not args.subdir:
+        raise SystemExit('--no-player-caps: give a --subdir so the graded folder is not overwritten')
+    print('player caps ignored for this run:', cfg['prefs']['player_cap'] or 'none set')
+    cfg['prefs']['player_cap'] = {}
 if args.exclude:
     if not args.subdir:
         raise SystemExit('--exclude: give a --subdir so the graded model folder is not overwritten')

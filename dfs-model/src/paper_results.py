@@ -13,7 +13,8 @@ Writes docs/paper_results.csv (one row per week x set x full/top20) and docs/pap
 Also loads each new week for the ownership model (Doug, Nov 30): a week with an export but no results_players.csv is
 converted (src/convert_results.py; user = [contest] user in defaults.toml) and its field_size filled in week.toml.
 The next model run trains projected ownership on it. --rebuild <week> loads that week again.
-The export is read once per week and cached in data/<week>/raw/ (field_points.npy, player_points.csv)."""
+The export is read once per week and cached in data/<week>/raw/ (field_points.npy, player_points.csv).
+Then src/interventions.py: Doug's caps and hand edits vs without them, weeks 13 on (docs/interventions.md)."""
 import argparse
 import csv
 import glob
@@ -217,6 +218,8 @@ def main():
     with open(os.path.join(ROOT, 'docs', 'paper_results.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(md))
     print('written docs/paper_results.csv and docs/paper_results.md')
+    import interventions   # Doug's caps / hand edits vs without them (Dec 8): docs/interventions.md
+    interventions.main()
 
 
 if __name__ == '__main__':

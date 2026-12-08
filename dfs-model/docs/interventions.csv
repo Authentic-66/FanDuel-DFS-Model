@@ -1,0 +1,5 @@
+week,item,lineups,avg_with,avg_without,won_with,won_without,net_with,net_without,gain,top10_with,top10_without,top1_with,top1_without,note
+2026-w13,caps (top 20),20,129.2,134.1,1.71,1.87,0.71,0.87,-0.16,4.0,4.0,0.0,0.0,"Devin Singletary 2, Jared Goff 5, Brock Purdy 5, Bucky Irving 8, D'Andre Swift 3, Carnell Tate 3, Sam Laporta 5, George Kittle 5"
+2026-w13,"caps (full 150, paper)",150,116.0,133.0,7.33,19.23,-0.17,11.73,-11.9,11.0,42.0,0.0,8.0,
+2026-w13,hand edits,4,135.5,135.8,0.34,0.42,0.14,0.22,-0.08,1.0,2.0,0.0,0.0,
+2026-w13,own lineups (not in the tally),1,127.9,,0.1,,,,,,,,,free / hand-built: docs/my_own_lineups.md

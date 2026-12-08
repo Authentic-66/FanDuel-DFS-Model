@@ -7,7 +7,8 @@ guaranteed overlay). Goal: maximize chance of top finishes, not average score. B
 and thinks in those terms: fundamentals model + market/public overlay, calibration, backtesting.
 **Current state (Dec 8): weeks 13-18 plan (entry = median70_v2_low2 top 20, $1): section 'WEEKS 13-18'. Week 13 graded
 (docs/week13_review.md): first 20 +$0.63 (4 hand edits), second set 20b -$0.06, free +$0.10. **Running total -$10.80.**
-Doug runs Friday / Sunday himself (docs/commands.md). Second set in week 14 = Doug's call.**
+Doug runs Friday / Sunday himself (docs/commands.md). **Week 14: one set only (v2_low2 top 20; Doug, Dec 8).** Sunday guards
+built Dec 8 (src/dfs/guards.py). Weekly review now includes docs/interventions.md (his caps + hand edits vs without).**
 
 ## Contest scoring (FanDuel, verified from contest rules screenshot)
 - Pass yd 0.04, pass TD 4, INT -1; rush/rec yd 0.1; rush/rec/return TD 6; reception 0.5 (half PPR); fumble lost -2; 2-pt 2.
@@ -82,6 +83,8 @@ Doug runs Friday / Sunday himself (docs/commands.md). Second set in week 14 = Do
 - `dfs/pool.py` (`optimize.py --pool`) — Doug's pool mode: 150 lineups from `[pool]` only, at most 1 filler per lineup
   (role-guard test, never the QB), pool players' cap raised 25 -> 40 when 25 is infeasible; writes `weeks/<week>/pool/`
   (model files untouched); `analyze_results.py` grades it vs the model and the entries (`pool/grade.csv`).
+- `dfs/guards.py` — weekly.py Sunday guards (Dec 8): unknown week.toml names (error), starting-QB / stale-tag checks,
+  entry summary. `interventions.py` — Doug's caps / hand edits vs without them (docs/interventions.md).
 - `fetch_stats.py` — nflverse stats for the week's season and the prior one.
 - `diff_players.py <old> <new>` — two FanDuel player lists for the same slate: players added / removed, injury-tag and
   salary changes (week-8 checklist: re-download Friday and Sunday morning and diff against the previous file).
@@ -886,9 +889,19 @@ whether a second set continues in week 14 is Doug's call (not in the weeks 13-18
 originals) + entry_20b (all 20) + hand-built free entry. Won $2.67 on $2.00: first 20 +$0.63, 20b -$0.06, free +$0.10;
 model sets +$0.57, **running total -$10.80**. Caps (`[prefs.player_cap]`, 8 players): top 20 -$0.16 vs uncapped, full
 150 -$11.90 (uncapped 133.0 avg, 8 top-1%: Purdy 32.3 / Tate 30.7); uncapped sets in `weeks/2026-w13/paper/*_nocaps.csv`.
-**Bug found: "Sam Laporta" cap silently ignored (FanDuel: LaPorta; exposure_limits matches exactly).** Earlier Sunday
-runs graded (11:22 would have been +$3.03); which run Doug cancelled is not in the export. Guards proposed, not built
-(unknown-name error, starting-QB salary / last-week check, stale-tag warning, upload summary): review s3.
+**Bug found: "Sam Laporta" cap silently ignored (FanDuel: LaPorta; exposure_limits matches exactly).** Doug (Dec 8): the
+"cancelled" lineups = the 4 entry_20 lineups he replaced (no whole run uploaded; earlier Sunday runs graded for the
+record, 11:22 would have been +$3.03). **Built Dec 8 (Doug: bug fixes under the freeze):** `src/dfs/guards.py` in
+weekly.py: (1) a week.toml name not on the slate stops the run before model.py (closest spelling shown; [shadow] /
+[pool] warn only); (2) starting-QB check: starter not the team's highest-salaried QB still on the list (not O/D/IR/NA)
+or not last week's starter, or no starter; (3) Sunday stale tags: list saved before 10:30, no NA tags, or 3+ players
+projected 10+ still Q; (4) end-of-run entry summary (QBs, stacks, caps -> lineups in 150 / 20, his calls, >50%
+players) + the checks repeated. **Interventions tally** `src/interventions.py` (run by paper_results.py; weeks 13 on):
+caps = entry build rebuilt once with `optimize.py ... --no-player-caps` (new flag, needs --subdir) ->
+`weeks/<w>/paper/<build>_nocaps.csv`, top 20 graded vs entry_20 (full 150 paper only); hand edits = kept entries
+sharing 5+ players with an un-kept entry_20 lineup vs those originals; cancelled = fee saved minus forgone winnings;
+own lineups excluded -> docs/interventions.md (week 13: caps -$0.16, edits -$0.08). Report it in every weekly review.
+Tests tests/test_guards.py, test_interventions.py; 164 OK.
 Week-13 Friday watch: Kendre Miller DAL / NO team mismatch warning (trade entry only if Doug says traded); teams with no starting QB.
 
 ## Weeks 11-12 result + after-week-12 tests (Mon Nov 30): docs/weeks11_12_summary.md

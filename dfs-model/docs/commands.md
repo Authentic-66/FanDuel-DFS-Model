@@ -78,6 +78,19 @@ entry must be added to every later week's `week.toml` too. **Entry = 20 lineups 
 - 4pm-game players FanDuel still tags Q stay out (inactives for late games come out after you upload). That's the
   standing pull-questionables rule.
 
+**Guards (Dec 8, after week 13's Mac Jones / stale-Q morning):**
+- A name in `week.toml` that isn't on FanDuel's list **stops the run before model.py**, with the closest spelling
+  (week 13: `"Sam Laporta"` = LaPorta; that cap was silently ignored). Fix the spelling and rerun. Names in
+  `[shadow]` / `[pool]` only warn.
+- `CHECK:` lines after model.py, repeated at the end under `=== N CHECK(S) BEFORE UPLOAD ===`:
+  - a team whose starting QB isn't its highest-salaried QB still on the list, or isn't last week's starter (week 13:
+    Mac Jones $6,700 over Purdy $8,300). If the other QB starts: `[status.starting_qb] TEAM = "Name"`.
+  - a team with no starting QB (0 stacks).
+  - Sunday only: the list saved before 10:30, no `NA` tags on it (inactives not posted yet), or 3+ players projected
+    10+ still Q (stale tags: re-download, or clear the active ones with `[status] active`).
+- The end of the output also shows the 20: QBs, stacks, **your caps (cap -> lineups in the 150 / in the 20)**, your
+  `active` and starting-QB calls, and anyone in more than half of the 20. Read it before uploading.
+
 ### Late news (clear or cap a player)
 
 Edit `config/<week>/week.toml`, in the DOUG'S CALLS part at the top or the `[prefs]` blocks:
@@ -120,6 +133,10 @@ python src/weekly.py --week <week> --stage sunday --keep-list --no-fetch
    export for projected ownership** (which drives the entry's low-owned cap) and fills `field_size` in `week.toml`: look for
    `<week>: results loaded for projected ownership`. Run it before the next Friday update. If it says the export is in the
    wrong folder, move it and rerun. If you replace an export: `python src/paper_results.py --rebuild <week>`.
+   It then writes **`docs/interventions.md`**: your caps and hand edits vs without them, every week from 13, with a
+   running total. Caps: the entry build is rebuilt once without your `[prefs.player_cap]` (about a minute; kept as
+   `weeks/<week>/paper/median70_v2_low2_nocaps.csv`). Hand edits: your kept entries vs the `entry_20` lineups they
+   replaced (cancelled lineups count too: fee saved minus what they would have won). Your own free entry is left out.
 3. Note the winnings and anything odd (inactives, late swaps) for the week-18 summary.
 
 ## What stays fixed (weeks 13-18)
@@ -139,3 +156,4 @@ with the flex shadow on paper.
 | Every set | `weeks/<week>/` (model) and `model_cap45/`, `flex_shadow/`, `nodraw/`, `median70*/` (entry build: `median70_v2_low2/`) |
 | Run logs | `weeks/<week>/model_log.txt`, `build_log_*.txt` |
 | Paper table | `docs/paper_results.md`, `docs/paper_results.csv` |
+| Your interventions (caps, hand edits) | `docs/interventions.md`, `docs/interventions.csv` |

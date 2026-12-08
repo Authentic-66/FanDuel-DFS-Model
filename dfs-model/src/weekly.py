@@ -17,6 +17,8 @@ Steps (stops on any problem):
  6. Rule check of every set (slots, salary, out / Q / red players, duplicates; repeats only in v3; low-owned cap).
  7. ENTRY = the 20 highest-projected lineups of the [entry] build (weeks 13-18: median70_v2_low2) -> weeks/<week>/entry_20/upload.csv (+ readable.csv,
     exposure.csv). Friday's is a preview. On Sunday an earlier Sunday entry is copied to entry_20_<HHMM>/ first.
+Guards (Doug, Dec 8; src/dfs/guards.py): a name in week.toml that is not on the slate stops the run (before model.py);
+starting-QB and (Sunday) stale-tag warnings print after model.py and again at the end with a summary of the entry.
 Late news after uploading: edit week.toml (see docs/commands.md), rerun --stage sunday --keep-list, then
 src/edit_entries.py writes FanDuel's edit-entries file."""
 import argparse
@@ -31,7 +33,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
-from dfs import config, data, optimize as opt
+from dfs import config, data, guards, optimize as opt
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAMES = 'https://github.com/nflverse/nfldata/raw/master/data/games.csv'
@@ -205,6 +207,14 @@ def main():
             print(run(['diff_players.py', week.fd_players, new]))
         shutil.copyfile(new, week.fd_players)
         print(f'fd_players.csv <- {os.path.basename(new)}')
+    # guard 1: every name Doug typed in week.toml is on the slate (week 13: "Sam Laporta" cap silently ignored)
+    raw = pd.read_csv(week.fd_players, dtype=str, keep_default_na=False)
+    errors, name_warn = guards.unknown_names(config._read_toml(os.path.join(week.config_dir, 'week.toml')), raw.Nickname)
+    for line in name_warn:
+        print('WARNING (record only):', line)
+    if errors:
+        print(*errors, sep='\n')
+        raise SystemExit('week.toml has names that are not on the slate (above): fix the spelling and rerun')
     # 2. stats
     if not a.no_fetch:
         run(['fetch_stats.py', '--week', week.name])
@@ -237,6 +247,14 @@ def main():
     txt = run(['model.py', '--week', week.name], mlog)
     warn = [l for l in txt.splitlines() if any(k in l.lower() for k in ('warn', 'no starting qb', 'starter', 'mismatch'))]
     print('\n'.join(warn[:25]) or 'no warnings', f'\n(full log: {mlog})')
+    # guards 2-3: starting QBs, stale Sunday tags
+    proj = pd.read_csv(week.proj)
+    prev = os.path.join(week.root, 'weeks', f'{week.name[:-2]}{week.number - 1:02d}', 'proj.csv')
+    alerts = guards.qb_warnings(proj, raw, pd.read_csv(prev) if os.path.exists(prev) else None)
+    if a.stage == 'sunday':
+        alerts += guards.tag_warnings(week.fd_players if a.keep_list else new, raw, proj, cfg['status']['questionable'])
+    for line in alerts:
+        print('CHECK:', line)
     jobs = [('', [])] + SETS + ([('pool', ['--pool'])] if any(cfg.get('pool', {}).get(p) for p in
                                                              ('QB', 'RB', 'WR', 'TE', 'DST')) else [])
     print(f'\n--- building {len(jobs)} sets (a few minutes) ---')
@@ -262,8 +280,15 @@ def main():
     print(f'\n=== ENTRY ({"PREVIEW, do not upload" if a.stage == "friday" else "upload this"}): '
           f'{os.path.join(week.out, ENTRY_DIR, "upload.csv")} ===')
     print(f'{len(sel)} lineups from {build}, projection {sel.Proj.min()}-{sel.Proj.max()} (avg {sel.Proj.mean():.1f})')
-    print('stacks:', sel.Stack.value_counts().to_dict())
     print('most used:', ', '.join(f'{n} {c}' for n, c in names.head(12).items()))
+    # guard 4: what is about to be uploaded, and the checks again
+    full = os.path.join(week.out, build, 'exposure.csv')
+    for line in guards.entry_summary(sel, cfg, pd.read_csv(full) if os.path.exists(full) else None):
+        print(line)
+    if alerts:
+        print(f'\n=== {len(alerts)} CHECK(S) BEFORE UPLOAD ===', *alerts, sep='\n  ')
+    else:
+        print('\nno starting-QB or tag checks raised')
 
 
 if __name__ == '__main__':
