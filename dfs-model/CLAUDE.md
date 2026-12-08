@@ -879,11 +879,15 @@ Weeks 11-12 results loaded (`results_*.csv`, field_size), so projected ownership
 week's folder; `--rebuild <week>` reloads), so Doug needs no session. **Configs for weeks 13-18 all exist** (trades carried, calls
 empty; a new trade must be added to every later week's file).
 After week 18: v2 vs flex shadow on paper.
-**Next session (when Doug drops the week-13 export, Mon Dec 7 or later):** (1) loaded by paper_results.py (check results_*.csv and field_size); (2) check his entries =
-`entry_20/upload.csv` (the 11:31 file, confirmed) AND `entry_20b/upload.csv` (second entry set) by lineup; grade the second set SEPARATELY (score, cash,
-top 10% / 1%, best, money; its own line), split winnings between the two sets and the free entry (ask Doug if the export can't tell them apart),
-whether a second set continues in week 14 is Doug's call (not in the weeks 13-18 plan); split winnings between the 20 and the free entry, update the running total (-$11.37) and
-`docs/my_own_lineups.md`; (3) `paper_results.py`, report v2_low2 vs plain v2 vs flex shadow; (4) commit week-13 inputs and outputs when he says so. Expect big weekly swings (cash 0-95%): do not propose changes off one week.
+**Next session (when Doug drops the week-14 export, Mon Dec 14 or later):** (1) `paper_results.py` loads it (check
+results_*.csv, field_size) and writes docs/paper_results.md AND docs/interventions.md (rebuilds the entry build without his
+caps once, ~1 min); (2) reconcile his kept entries from the export (Won column per entry) against `entry_20/upload.csv`:
+as built / his hand edits / cancelled / his own free entry; report each group's cost, won, net and the week total; ONE set
+in week 14 (no entry_20b); (3) report the interventions tally (caps + hand edits vs without, running total) and v2_low2 vs
+plain v2 vs flex shadow; (4) update the running total (-$10.80 after week 13) and `docs/my_own_lineups.md`; (5) commit
+when he says so. Note any Sunday guard CHECK lines he hit (weekly.py output). Expect big weekly swings: do not propose
+changes off one week.
+**Week 13 pickup (DONE Dec 8):** entries checked against entry_20 + entry_20b, second set graded separately; see the result below.
 **Week 13 SECOND ENTRY SET (Doug, Sun Dec 6 11:36, $1 more):** `weeks/2026-w13/entry_20b/upload.csv` = flex shadow's top 20 by Proj, Goff <= 10 (not binding: 5), no duplicate of entry_20 (none skipped); checks 0 problems. Grade it on Monday SEPARATELY as "second entry set" (own line in the running total). Doug confirmed (11:45) the uploaded first 20 = the 11:31 `entry_20/upload.csv` (row 1 Purdy / Irving / Jacobs, 133.7 = best lineup of all sets). Note: entry_20/readable.csv + stage.txt are from 11:22 but upload.csv is the 11:31 run (= low2 top 20 now; readable write likely blocked by Excel).
 **Week 13 result (Dec 8, docs/week13_review.md):** 41 entries = 16 entry_20 as built + 4 Doug hand edits (-$0.08 vs the
 originals) + entry_20b (all 20) + hand-built free entry. Won $2.67 on $2.00: first 20 +$0.63, 20b -$0.06, free +$0.10;
