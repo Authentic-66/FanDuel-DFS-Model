@@ -10,9 +10,10 @@
 [status]
 out = []            # ruled out on news before FanDuel tags him (exact FanDuel name)
 questionable = []   # hold out of lineups on news
-active = []         # FanDuel still shows O / IR / Q but he plays (back from IR): clears the tag
+active = ["Matthew Golden"]         # FanDuel still shows O / IR / Q but he plays (back from IR): clears the tag
 
 [status.starting_qb]
+SF = "Brock Purdy"
 # TEAM = "Exact FanDuel name" when the starter is not last game's QB (new starter, QB back from injury)
 
 # Traded players carried from week 10 (first_week_factor dropped: no longer their first game).
@@ -67,6 +68,14 @@ red = [
 
 [prefs.player_cap]
 # >>> SHEET (written by src/review_sheet.py apply; or "Name" = N by hand: late-news cap, e.g. first game back)
+"Devin Singletary" = 2
+"Jared Goff" = 5
+"Brock Purdy" = 5
+"Bucky Irving" = 8
+"D'Andre Swift" = 3
+"Carnell Tate" = 3
+"Sam Laporta" = 5
+"George Kittle" = 5
 # <<< SHEET
 
 [shadow]
@@ -93,4 +102,4 @@ extra_sets = ["model_cap45", "flex_shadow", "nodraw", "median70", "median70_plai
               "median70_v3", "median70_v2_low2"]
 
 [contest]
-field_size = 0                  # from the All Entries export after the slate
+field_size = 495053             # All Entries export

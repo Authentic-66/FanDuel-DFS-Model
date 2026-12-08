@@ -1,0 +1,91 @@
+# WRITTEN BY src/weekly.py --stage sunday (2026-12-06 11:26); do not edit: it is
+# rewritten every run. Your own calls go in week.toml (they add to / override this file).
+[status]
+out = [
+  "Tee Higgins",  # FanDuel NA = inactive
+  "Parker Washington",  # FanDuel NA = inactive
+  "Tyler Shough",  # FanDuel NA = inactive
+  "Deshaun Watson",  # FanDuel IR, 6.3 targets + carries a game
+  "Bhayshul Tuten",  # FanDuel NA = inactive
+  "Cam Skattebo",  # FanDuel NA = inactive
+  "Carson Beck",  # FanDuel O
+  "Jack Strand",  # FanDuel NA = inactive
+  "Deebo Samuel Sr.",  # FanDuel NA = inactive
+  "Case Keenum",  # FanDuel NA = inactive
+  "Athan Kaliakmanis",  # FanDuel NA = inactive
+  "Taylen Green",  # FanDuel NA = inactive
+  "Easton Stick",  # FanDuel NA = inactive
+  "Jaxson Dart",  # FanDuel IR, 11.0 targets + carries a game
+  "Jake Browning",  # FanDuel NA = inactive
+  "Malik Willis",  # FanDuel IR, 4.8 targets + carries a game
+  "Drake Maye",  # FanDuel O
+  "Kurtis Rourke",  # FanDuel NA = inactive
+  "Jalen Hurts",  # FanDuel IR, 4.6 targets + carries a game
+  "Jeremiyah Love",  # FanDuel IR, 15.0 targets + carries a game
+  "Malik Washington",  # FanDuel IR, 6.4 targets + carries a game
+  "Antonio Williams",  # FanDuel NA = inactive
+  "Bam Knight",  # FanDuel O
+  "Colston Loveland",  # FanDuel NA = inactive
+  "Kenny Gainwell",  # FanDuel IR, 8.8 targets + carries a game
+  "Dontayvion Wicks",  # FanDuel IR, 5.3 targets + carries a game
+  "Chimere Dike",  # FanDuel IR, 3.1 targets + carries a game
+  "Dallas Goedert",  # FanDuel O
+  "Jahan Dotson",  # FanDuel NA = inactive
+  "MarShawn Lloyd",  # FanDuel NA = inactive
+  "Brenton Strange",  # FanDuel NA = inactive
+  "Kimani Vidal",  # FanDuel NA = inactive
+  "Tank Bigsby",  # FanDuel IR, 8.0 targets + carries a game
+  "Theo Johnson",  # FanDuel NA = inactive
+  "Luke McCaffrey",  # FanDuel NA = inactive
+  "Derius Davis",  # FanDuel NA = inactive
+  "Jared Wayne",  # FanDuel O
+  "Malachi Corley",  # FanDuel NA = inactive
+  "TreVeyon Henderson",  # FanDuel IR, 9.8 targets + carries a game
+  "Wan'Dale Robinson",  # FanDuel IR, 6.1 targets + carries a game
+  "Tyrone Tracy Jr.",  # FanDuel IR, 3.7 targets + carries a game
+  "A.J. Brown",  # FanDuel IR, 6.5 targets + carries a game
+  "Brenen Thompson",  # FanDuel IR, 3.0 targets + carries a game
+  "Jeremy McNichols",  # FanDuel IR, 5.5 targets + carries a game
+  "Jayden Reed",  # FanDuel IR, 4.0 targets + carries a game
+  "Kendrick Bourne",  # FanDuel IR, 5.4 targets + carries a game
+  "Brian Robinson Jr.",  # FanDuel IR, 9.8 targets + carries a game
+  "Robert Henry Jr.",  # FanDuel NA = inactive
+  "Michael Wilson",  # FanDuel IR, 10.1 targets + carries a game
+  "De'Von Achane",  # FanDuel IR, 15.3 targets + carries a game
+  "Jimmy Horn Jr.",  # FanDuel NA = inactive
+  "Tyjae Spears",  # FanDuel IR, 5.7 targets + carries a game
+  "Terry McLaurin",  # FanDuel IR, 5.4 targets + carries a game
+  "Erick All Jr.",  # FanDuel IR, 3.0 targets + carries a game
+]
+questionable = [
+  "DeVonta Smith",
+  "Jordan Addison",
+  "RJ Harvey",
+  "Romeo Doubs",
+  "Myles Price",
+  "Feleipe Franks",
+]
+
+[stacks.weights]
+DET = 29
+SF = 23
+DEN = 21
+BUF = 21
+MIN = 20
+GB = 19
+ATL = 16
+TB = 16
+CIN = 15
+CHI = 14
+WAS = 14
+PHI = 10
+NYG = 9
+JAC = 8
+TEN = 7
+NO = 6
+CAR = 6
+LAC = 4
+NE = 4
+ARI = 3
+CLE = 1
+MIA = 1

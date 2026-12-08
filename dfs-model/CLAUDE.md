@@ -5,8 +5,9 @@ Doug's FanDuel NFL DFS model for the **Sunday main-slate "Pooch Punt"** GPP ($0.
 guaranteed overlay). Goal: maximize chance of top finishes, not average score. Built in a claude.ai chat Sept 30–Oct 4 2026
 (Phase 1); this repo is where Phase 2 happens. Doug also runs a Benter-style horse racing model (separate repo, Authentic-66)
 and thinks in those terms: fundamentals model + market/public overlay, calibration, backtesting.
-**Current state (Nov 30): weeks 13-18 plan approved and built (entry = median70_v2_low2 top 20, $1): section 'WEEKS 13-18'. Total
--$11.37. Doug runs Friday / Sunday himself (docs/commands.md). Week 13 is set up.**
+**Current state (Dec 8): weeks 13-18 plan (entry = median70_v2_low2 top 20, $1): section 'WEEKS 13-18'. Week 13 graded
+(docs/week13_review.md): first 20 +$0.63 (4 hand edits), second set 20b -$0.06, free +$0.10. **Running total -$10.80.**
+Doug runs Friday / Sunday himself (docs/commands.md). Second set in week 14 = Doug's call.**
 
 ## Contest scoring (FanDuel, verified from contest rules screenshot)
 - Pass yd 0.04, pass TD 4, INT -1; rush/rec yd 0.1; rush/rec/return TD 6; reception 0.5 (half PPR); fumble lost -2; 2-pt 2.
@@ -876,8 +877,18 @@ week's folder; `--rebuild <week>` reloads), so Doug needs no session. **Configs 
 empty; a new trade must be added to every later week's file).
 After week 18: v2 vs flex shadow on paper.
 **Next session (when Doug drops the week-13 export, Mon Dec 7 or later):** (1) loaded by paper_results.py (check results_*.csv and field_size); (2) check his entries =
-`entry_20/upload.csv` by lineup, split winnings between the 20 and the free entry, update the running total (-$11.37) and
+`entry_20/upload.csv` (the 11:31 file, confirmed) AND `entry_20b/upload.csv` (second entry set) by lineup; grade the second set SEPARATELY (score, cash,
+top 10% / 1%, best, money; its own line), split winnings between the two sets and the free entry (ask Doug if the export can't tell them apart),
+whether a second set continues in week 14 is Doug's call (not in the weeks 13-18 plan); split winnings between the 20 and the free entry, update the running total (-$11.37) and
 `docs/my_own_lineups.md`; (3) `paper_results.py`, report v2_low2 vs plain v2 vs flex shadow; (4) commit week-13 inputs and outputs when he says so. Expect big weekly swings (cash 0-95%): do not propose changes off one week.
+**Week 13 SECOND ENTRY SET (Doug, Sun Dec 6 11:36, $1 more):** `weeks/2026-w13/entry_20b/upload.csv` = flex shadow's top 20 by Proj, Goff <= 10 (not binding: 5), no duplicate of entry_20 (none skipped); checks 0 problems. Grade it on Monday SEPARATELY as "second entry set" (own line in the running total). Doug confirmed (11:45) the uploaded first 20 = the 11:31 `entry_20/upload.csv` (row 1 Purdy / Irving / Jacobs, 133.7 = best lineup of all sets). Note: entry_20/readable.csv + stage.txt are from 11:22 but upload.csv is the 11:31 run (= low2 top 20 now; readable write likely blocked by Excel).
+**Week 13 result (Dec 8, docs/week13_review.md):** 41 entries = 16 entry_20 as built + 4 Doug hand edits (-$0.08 vs the
+originals) + entry_20b (all 20) + hand-built free entry. Won $2.67 on $2.00: first 20 +$0.63, 20b -$0.06, free +$0.10;
+model sets +$0.57, **running total -$10.80**. Caps (`[prefs.player_cap]`, 8 players): top 20 -$0.16 vs uncapped, full
+150 -$11.90 (uncapped 133.0 avg, 8 top-1%: Purdy 32.3 / Tate 30.7); uncapped sets in `weeks/2026-w13/paper/*_nocaps.csv`.
+**Bug found: "Sam Laporta" cap silently ignored (FanDuel: LaPorta; exposure_limits matches exactly).** Earlier Sunday
+runs graded (11:22 would have been +$3.03); which run Doug cancelled is not in the export. Guards proposed, not built
+(unknown-name error, starting-QB salary / last-week check, stale-tag warning, upload summary): review s3.
 Week-13 Friday watch: Kendre Miller DAL / NO team mismatch warning (trade entry only if Doug says traded); teams with no starting QB.
 
 ## Weeks 11-12 result + after-week-12 tests (Mon Nov 30): docs/weeks11_12_summary.md

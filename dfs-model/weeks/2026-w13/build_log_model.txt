@@ -1,0 +1,65 @@
+stack allocation: SF cannot be stacked again; 8 lineup(s) reallocated
+stack allocation: DET cannot be stacked again; 12 lineup(s) reallocated
+stack allocation: NO cannot be stacked again; 3 lineup(s) reallocated
+stack allocation: CLE cannot be stacked again; 1 lineup(s) reallocated
+salary floor $59,500: 5 lineup(s) used cap relief (up to 27), 4 solve(s) without the floor
+Empty DataFrame
+Columns: [Player, Lineups, Review]
+Index: []
+Stack
+DEN    16
+BUF    15
+MIN    14
+GB     13
+ATL    11
+TB     11
+CIN    10
+CHI     9
+WAS     9
+PHI     7
+NYG     6
+SF      5
+DET     5
+JAC     5
+TEN     4
+CAR     3
+ARI     2
+LAC     2
+NE      2
+MIA     1
+             Player  Lineups
+       Jahmyr Gibbs       27
+     James Cook III       27
+Christian McCaffrey       27
+     Denver Broncos       27
+       Drake London       27
+     Bijan Robinson       26
+        Josh Jacobs       26
+      Chuba Hubbard       26
+
+Stacks vs field (CHALK = QB projected >= 10% owned; Leverage < 1 = we are chalkier than the field):
+Team  Our_share_pct  Field_QB_own                              Top_receivers  Receiver_own Chalk  Leverage
+ DET           10.9         12.71 Amon-Ra St. Brown 21%, Jameson Williams 9%          29.9 CHALK      0.86
+  SF            8.6         12.34           George Kittle 14%, Mike Evans 5%          19.7 CHALK      0.70
+ CIN            5.6         12.03         Ja'Marr Chase 21%, Mike Gesicki 3%          24.3 CHALK      0.47
+ BUF            7.9         11.19             DJ Moore 6%, Dalton Kincaid 4%          10.3 CHALK      0.71
+  GB            7.1          7.16   Christian Watson 19%, Matthew Golden 13%          32.2            0.99
+ MIN            7.5          6.13     Justin Jefferson 9%, T.J. Hockenson 5%          14.4            1.22
+ CHI            5.2          5.13       Luther Burden III 7%, Rome Odunze 5%          12.9            1.01
+ JAC            3.0          4.46      Jakobi Meyers 4%, Brian Thomas Jr. 2%           5.7            0.67
+ WAS            5.2          4.14          Stefon Diggs 10%, Chig Okonkwo 3%          12.6            1.26
+ DEN            7.9          3.95            Jaylen Waddle 4%, Pat Bryant 3%           6.9            2.00
+ PHI            3.7          3.83           Makai Lemon 3%, Darius Cooper 2%           4.4            0.97
+ CAR            2.2          3.38       Tetairoa McMillan 7%, Jalen Coker 4%          11.7            0.65
+ ATL            6.0          2.73        Drake London 12%, Kyle Pitts Sr. 3%          14.8            2.20
+ TEN            2.6          2.07          Carnell Tate 8%, Elic Ayomanor 2%           9.8            1.26
+  TB            6.0          2.02       Emeka Egbuka 5%, Chris Godwin Jr. 2%           7.3            2.97
+ NYG            3.4          1.43          Malik Nabers 9%, Isaiah Likely 7%          15.9            2.38
+ LAC            1.5          0.99           Ladd McConkey 3%, Tre' Harris 2%           4.1            1.52
+  NE            1.5          0.85        Mack Hollins 3%, DeMario Douglas 2%           5.1            1.76
+ ARI            1.1          0.56  Trey McBride 11%, Harrison Wallace III 1%          11.9            1.96
+ MIA            0.4          0.31          Caleb Douglas 2%, Greg Dulcich 1%           2.6            0.80
+  NO            2.2           NaN          Chris Olave 12%, Devaughn Vele 3%          14.6             NaN
+ CLE            0.4           NaN     Harold Fannin Jr. 3%, Denzel Boston 3%           5.7             NaN
+
+Mean lineup projected ownership: 79%
