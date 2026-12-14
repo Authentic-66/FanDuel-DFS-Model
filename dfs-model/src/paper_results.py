@@ -34,6 +34,31 @@ SETS = [('model', ''), ('model_cap45', 'model_cap45'), ('flex_shadow', 'flex_sha
         ('median70_v2_low2', 'median70_v2_low2'), ('pool', 'pool')]
 TOP = 20
 FEE = 0.05
+TOP_INJ_CAP = 6   # injcap_top20cap (Doug, Dec 14; paper only): each injury-promoted player in at most 6 of the top 20
+
+
+def top20_injcap(w, lps, proj):
+    """injcap_top20cap: median70_injcap's lineups taken by Proj (highest first), skipping a lineup that would put any
+    injury-promoted player (project.injury_lifted on the week's proj.csv, the test --injury-cap uses) in more than
+    TOP_INJ_CAP of the 20. Returns (lineups, lifted names in them) or None if the week has no proj.csv."""
+    from dfs import project
+    path = os.path.join(ROOT, 'weeks', w, 'proj.csv')
+    if not os.path.exists(path):
+        return None
+    pj = pd.read_csv(path)
+    lifted = set(pj.Id[project.injury_lifted(pj).values])
+    count, out = {}, []
+    for k in np.argsort(-np.asarray(proj, dtype=float), kind='stable'):
+        hit = [i for i in lps[k] if i in lifted]
+        if any(count.get(i, 0) >= TOP_INJ_CAP for i in hit):
+            continue
+        for i in hit:
+            count[i] = count.get(i, 0) + 1
+        out.append(lps[k])
+        if len(out) == TOP:
+            break
+    names = dict(zip(pj.Id, pj.Name))
+    return out, {names[i]: c for i, c in sorted(count.items(), key=lambda x: -x[1])}
 
 
 def md_table(df):
@@ -192,6 +217,11 @@ def main():
             order = np.argsort(-np.asarray(proj, dtype=float), kind='stable')[:TOP]
             rows.append(dict(week=w, set=name, scope='full', **grade(lps, fld, act, pr)))
             rows.append(dict(week=w, set=name, scope='top20', **grade([lps[k] for k in order], fld, act, pr)))
+            if name == 'median70_injcap':   # paper-only variant (Doug, Dec 14): the injury cap also on the top 20
+                x = top20_injcap(w, lps, proj)
+                if x:
+                    rows.append(dict(week=w, set='injcap_top20cap', scope='top20', **grade(x[0], fld, act, pr)))
+                    print(f'{w}: injcap_top20cap lifted players in the 20: ' + ', '.join(f'{n} {c}' for n, c in x[1].items()))
         print(f'{w}: field {len(fld):,}, prize table {table}, {len(sets_for(w))} sets'
               + (f', entered = {ent_file}' if ent else ''))
     d = pd.DataFrame(rows)
@@ -199,7 +229,9 @@ def main():
     md = ['# Paper results (running table, weeks 5 onward)', '',
           'Written by `python src/paper_results.py`; one row per week x set in `docs/paper_results.csv`. Every set '
           'graded as if entered on its own (exact money). top20 = each build\'s 20 highest-projected lineups ($1.00 a '
-          'week). Entered: flex shadow top 20 in weeks 11-12; median70_v2_low2 top 20 weeks 13-14 (Doug, Nov 30); median70_injcap top 20 from week 15 (Doug, Dec 14).', '']
+          'week). Entered: flex shadow top 20 in weeks 11-12; median70_v2_low2 top 20 weeks 13-14 (Doug, Nov 30); median70_injcap top 20 from week 15 (Doug, Dec 14). '
+          'injcap_top20cap (paper only, top 20 only) = median70_injcap\'s top 20 with each injury-promoted player in at '
+          'most 6 of the 20.', '']
     for scope, title in [('top20', 'Top 20 per build: net $ by week'), ('full', 'Full 150 per build: net $ by week')]:
         x = d[d.scope == scope]
         piv = x.pivot(index='set', columns='week', values='net')

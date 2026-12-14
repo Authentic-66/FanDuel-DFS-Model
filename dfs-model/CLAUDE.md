@@ -873,6 +873,10 @@ comparison (avg, top-10%, top-1%, best, cashed / won as if entered); free entry 
 via `[entry] build = "median70"` in each week 15-18 week.toml (weeks 13-14 keep the v2_low2 default). Reason: its top 20
 was +$6.83 over weeks 10-14, up in 4 of 5 (+$1.98 without week 12); v2 had the worst week 14 (1 cash in 20). Every build,
 v2_low2 included, still graded on paper. No other changes.**
+**Week 14 (Dec 14, docs/week14_review.md):** v2_low2 top 20 -$0.90 (1 cash), **running total -$11.70**. Vaki as DET
+RB1 = the model's choice (Gibbs NA routed; Pacheco projected 0, no 2026 games, in the warning), not Doug's. Paper-only
+`injcap_top20cap` (injury-promoted players in at most 6 of the top 20; paper_results.py): +$24.95 weeks 10-14, all
+week 12 (-$0.51 without it). Free entry 138.7 $0 not yet in docs/my_own_lineups.md.
 **Entry = 20 lineups ($1 a week): the 20 highest-projected lineups (by median) of `median70_v2_low2`** = median-70 v2 (QB + 1, bring-back
 optional) + at most 2 players (DST included) projected under 5% owned. `[optimizer.low_own]` (off; on by `optimize.py
 --low-own-cap`), `[entry]` build / n in defaults.toml (weeks 11-12 pin flex_shadow), `weekly.py` builds and checks it, entry path unchanged

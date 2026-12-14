@@ -7,6 +7,7 @@ Written by `python src/interventions.py` (run by paper_results.py). Gain = net $
 | week | caps (top 20) | hand edits | total |
 |---|---|---|---|
 | 2026-w13 | -0.16 | -0.08 | -0.24 |
+| 2026-w14 | 0.00 | 0.00 | 0.00 |
 | TOTAL | -0.16 | -0.08 | -0.24 |
 
 ## Detail
@@ -17,3 +18,6 @@ Written by `python src/interventions.py` (run by paper_results.py). Gain = net $
 | 2026-w13 | caps (full 150, paper) | 150 | 116.00 | 133.00 | 7.33 | 19.23 | -0.17 | 11.73 | -11.90 | 11.00 | 42.00 | 0.00 | 8.00 |  |
 | 2026-w13 | hand edits | 4 | 135.50 | 135.80 | 0.34 | 0.42 | 0.14 | 0.22 | -0.08 | 1.00 | 2.00 | 0.00 | 0.00 |  |
 | 2026-w13 | own lineups (not in the tally) | 1 | 127.90 |  | 0.10 |  |  |  |  |  |  |  |  | free / hand-built: docs/my_own_lineups.md |
+| 2026-w14 | caps (top 20) | 0 |  |  |  |  |  |  | 0.00 |  |  |  |  | no caps |
+| 2026-w14 | hand edits | 0 |  |  |  |  |  |  | 0.00 |  |  |  |  | none |
+| 2026-w14 | own lineups (not in the tally) | 1 | 138.70 |  | 0.00 |  |  |  |  |  |  |  |  | free / hand-built: docs/my_own_lineups.md |

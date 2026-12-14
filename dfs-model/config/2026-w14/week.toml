@@ -13,6 +13,7 @@ questionable = []   # hold out of lineups on news
 active = []         # FanDuel still shows O / IR / Q but he plays (back from IR): clears the tag
 
 [status.starting_qb]
+WAS = "Jayden Daniels"
 # TEAM = "Exact FanDuel name" when the starter is not last game's QB (new starter, QB back from injury)
 
 # Traded players carried from week 10 (first_week_factor dropped: no longer their first game).
@@ -93,4 +94,4 @@ extra_sets = ["model_cap45", "flex_shadow", "nodraw", "median70", "median70_plai
               "median70_v3", "median70_v2_low2"]
 
 [contest]
-field_size = 0                  # from the All Entries export after the slate
+field_size = 515200             # All Entries export
