@@ -7,9 +7,11 @@ cd "D:\FanDuel-DFS\dfs-model-starter\FanDuel-DFS Model\dfs-model"
 ```
 
 `<week>` = `2026-w13` to `2026-w18` (all set up in `config/<week>/week.toml`: trades carried, your calls empty). A new trade
-entry must be added to every later week's `week.toml` too. **Entry = 20 lineups ($1): the
-20 highest-projected lineups of `median70_v2_low2`** (median-70 v2 with at most 2 players projected under 5% owned; Doug, Nov
-30). Every other set is built and graded on paper. The commands and the entry file path are the same as in weeks 11-12.
+entry must be added to every later week's `week.toml` too. **Entry = 20 lineups ($1): weeks 15-18 the 20
+highest-projected lineups of `median70_injcap`** (folder `median70/`: median-70 with the 30% cap on injury-lifted players;
+Doug, Dec 14: its top 20 was +$6.83 over weeks 10-14, up in 4 of 5). Weeks 13-14 entered `median70_v2_low2` (median-70 v2
+with at most 2 players projected under 5% owned; Doug, Nov 30). Every set, `median70_v2_low2` included, is still built and
+graded on paper. The commands and the entry file path are the same as in weeks 11-12.
 
 ## 1. Friday update (after FanDuel's Friday injury tags)
 
@@ -53,8 +55,8 @@ entry must be added to every later week's `week.toml` too. **Entry = 20 lineups 
   Fix it in `week.toml` under `[status.starting_qb]` (e.g. `SEA = "Drew Lock"`, exact FanDuel name) and rerun with
   `--keep-list --no-fetch`. A team with no starting QB gets 0 stacks.
 - `--- rule check ---`: every set `0 problems`. "N under $59,500" is allowed (salary-floor fallback).
-- **If `median70_v2_low2` fails with "no stack team left"** (the cap left too few lineups): in `week.toml` add
-  `[optimizer.low_own]` with `max = 3` and rerun with `--keep-list --no-fetch` (it never happened in weeks 5-12).
+- **If `median70_v2_low2` (a paper set from week 15) fails with "no stack team left"** (the cap left too few lineups): in
+  `week.toml` add `[optimizer.low_own]` with `max = 3` and rerun with `--keep-list --no-fetch` (it never happened in weeks 5-12).
 - If the run stops with `INVALID` or `FAILED`, don't upload anything. The message says which step. Lines not yet
   posted for a game: rerun later, or add `--keep-lines` to keep the existing `lines.csv`.
 
@@ -72,7 +74,7 @@ entry must be added to every later week's `week.toml` too. **Entry = 20 lineups 
    with names are in `entry_20/readable.csv`, and player counts are in `entry_20/exposure.csv`.
 
 **Check in the Sunday output** (same as Friday, plus):
-- `=== ENTRY (upload this): ... ===`, `20 lineups from median70_v2_low2`, the stacks and the most-used players (one or two players in all 20 is normal for this build; the projections shown are
+- `=== ENTRY (upload this): ... ===`, `20 lineups from median70` (= median70_injcap; weeks 13-14: `median70_v2_low2`), the stacks and the most-used players (one or two players in all 20 is normal for the median-70 builds; the projections shown are
   medians). If
   it says `PREVIEW`, you ran `--stage friday`.
 - 4pm-game players FanDuel still tags Q stay out (inactives for late games come out after you upload). That's the
@@ -130,12 +132,12 @@ python src/weekly.py --week <week> --stage sunday --keep-list --no-fetch
 
    It updates `docs/paper_results.md` (net by week for every set, full and top 20, plus the entered row) and
    `docs/paper_results.csv`. The ENTERED row is your 20 as entered: won, net, cashed, best. It also **loads the week's
-   export for projected ownership** (which drives the entry's low-owned cap) and fills `field_size` in `week.toml`: look for
+   export for projected ownership** (which drives median70_v2_low2's low-owned cap) and fills `field_size` in `week.toml`: look for
    `<week>: results loaded for projected ownership`. Run it before the next Friday update. If it says the export is in the
    wrong folder, move it and rerun. If you replace an export: `python src/paper_results.py --rebuild <week>`.
    It then writes **`docs/interventions.md`**: your caps and hand edits vs without them, every week from 13, with a
    running total. Caps: the entry build is rebuilt once without your `[prefs.player_cap]` (about a minute; kept as
-   `weeks/<week>/paper/median70_v2_low2_nocaps.csv`). Hand edits: your kept entries vs the `entry_20` lineups they
+   `weeks/<week>/paper/<entry build>_nocaps.csv`: `median70_nocaps.csv` from week 15, `median70_v2_low2_nocaps.csv` weeks 13-14). Hand edits: your kept entries vs the `entry_20` lineups they
    replaced (cancelled lineups count too: fee saved minus what they would have won). Your own free entry is left out.
 3. Note the winnings and anything odd (inactives, late swaps) for the week-18 summary.
 
@@ -153,7 +155,7 @@ with the flex shadow on paper.
 | Automatic statuses + stack weights (rewritten each run) | `config/<week>/auto.toml` |
 | Lines | `data/<week>/lines.csv` |
 | Entry (upload) | `weeks/<week>/entry_20/upload.csv` |
-| Every set | `weeks/<week>/` (model) and `model_cap45/`, `flex_shadow/`, `nodraw/`, `median70*/` (entry build: `median70_v2_low2/`) |
+| Every set | `weeks/<week>/` (model) and `model_cap45/`, `flex_shadow/`, `nodraw/`, `median70*/` (entry build: `median70/` from week 15, `median70_v2_low2/` weeks 13-14) |
 | Run logs | `weeks/<week>/model_log.txt`, `build_log_*.txt` |
 | Paper table | `docs/paper_results.md`, `docs/paper_results.csv` |
 | Your interventions (caps, hand edits) | `docs/interventions.md`, `docs/interventions.csv` |

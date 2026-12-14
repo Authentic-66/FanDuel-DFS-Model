@@ -15,7 +15,7 @@ Steps (stops on any problem):
  5. model.py, then every set: model (main folder), model_cap45, flex_shadow, nodraw,
     median70 (30% injury cap), median70_plain, median70_v1 / v2 / v3, median70_v2_low2 (v2 + low-owned cap), and pool if [pool] lists exist.
  6. Rule check of every set (slots, salary, out / Q / red players, duplicates; repeats only in v3; low-owned cap).
- 7. ENTRY = the 20 highest-projected lineups of the [entry] build (weeks 13-18: median70_v2_low2) -> weeks/<week>/entry_20/upload.csv (+ readable.csv,
+ 7. ENTRY = the 20 highest-projected lineups of the [entry] build (weeks 13-14: median70_v2_low2; weeks 15-18: median70 = injcap, week.toml) -> weeks/<week>/entry_20/upload.csv (+ readable.csv,
     exposure.csv). Friday's is a preview. On Sunday an earlier Sunday entry is copied to entry_20_<HHMM>/ first.
 Guards (Doug, Dec 8; src/dfs/guards.py): a name in week.toml that is not on the slate stops the run (before model.py);
 starting-QB and (Sunday) stale-tag warnings print after model.py and again at the end with a summary of the entry.
@@ -45,12 +45,12 @@ SETS = [   # (folder, optimize.py args)
     ('model_cap45', ['--subdir', 'model_cap45', '--cap', '45']),
     ('flex_shadow', ['--flex-shadow']),
     ('nodraw', ['--no-draw']),
-    ('median70', ['--median70', '--injury-cap', '45']),
+    ('median70', ['--median70', '--injury-cap', '45']),   # = median70_injcap: entry weeks 15-18 (Doug, Dec 14)
     ('median70_plain', ['--median70', '--subdir', 'median70_plain']),
     ('median70_v1', ['--median70', '--variant', 'flex']),
     ('median70_v2', ['--median70', '--variant', 'stack']),
     ('median70_v3', ['--median70', '--variant', 'repeats']),
-    ('median70_v2_low2', ['--median70', '--variant', 'stack', '--low-own-cap']),   # entry, weeks 13-18 (Doug, Nov 30)
+    ('median70_v2_low2', ['--median70', '--variant', 'stack', '--low-own-cap']),   # entry weeks 13-14 (Doug, Nov 30); paper from week 15
 ]
 
 

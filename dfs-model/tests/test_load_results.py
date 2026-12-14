@@ -33,7 +33,9 @@ class LoadResultsTest(unittest.TestCase):
         for w in range(13, 19):
             c = config.load_config(config.current_week(f'2026-w{w}'))
             self.assertEqual(c['contest']['user'], 'gst1999')
-            self.assertEqual(c['entry']['build'], 'median70_v2_low2')
+            # entry: v2_low2 weeks 13-14 (Doug, Nov 30), median70 = injcap weeks 15-18 (Doug, Dec 14)
+            self.assertEqual(c['entry']['build'], 'median70_v2_low2' if w <= 14 else 'median70')
+            self.assertIn('median70_v2_low2', c['grading']['extra_sets'])   # still graded on paper
             self.assertLessEqual({'Keenan Allen', 'Josh Downs', 'Kirk Cousins'}, {t['player'] for t in c['status']['trade']})
 
 

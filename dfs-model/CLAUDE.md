@@ -869,6 +869,10 @@ comparison (avg, top-10%, top-1%, best, cashed / won as if entered); free entry 
 (docs/my_own_lineups.md if hand-built: ask Doug); promotion kill rule (weeks 9-10); Etienne / E. Johnson / Lloyd results.
 
 ## WEEKS 13-18 (Doug, Nov 30) — START HERE
+**ENTRY SWITCH (Doug, Dec 14): weeks 15-18 enter the top 20 of `median70_injcap` (folder `median70/`, 30% injury cap),
+via `[entry] build = "median70"` in each week 15-18 week.toml (weeks 13-14 keep the v2_low2 default). Reason: its top 20
+was +$6.83 over weeks 10-14, up in 4 of 5 (+$1.98 without week 12); v2 had the worst week 14 (1 cash in 20). Every build,
+v2_low2 included, still graded on paper. No other changes.**
 **Entry = 20 lineups ($1 a week): the 20 highest-projected lineups (by median) of `median70_v2_low2`** = median-70 v2 (QB + 1, bring-back
 optional) + at most 2 players (DST included) projected under 5% owned. `[optimizer.low_own]` (off; on by `optimize.py
 --low-own-cap`), `[entry]` build / n in defaults.toml (weeks 11-12 pin flex_shadow), `weekly.py` builds and checks it, entry path unchanged

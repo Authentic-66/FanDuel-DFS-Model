@@ -1,5 +1,5 @@
-# Week 15 settings (2026-w15). ENTRY (Doug, Nov 30; weeks 13-18) = the 20 highest-projected lineups of median-70 v2 with the
-# low-owned cap (at most 2 players projected under 5% owned), $1 -> weeks/2026-w15/entry_20/upload.csv, written by
+# Week 15 settings (2026-w15). ENTRY (Doug, Dec 14; weeks 15-18) = the 20 highest-projected lineups of median70_injcap
+# (folder median70/: median-70 with the 30% injury cap), $1 -> weeks/2026-w15/entry_20/upload.csv, written by
 #   python src/weekly.py --week 2026-w15 --stage friday|sunday        (docs/commands.md)
 # Every other set is built and graded on paper (src/paper_results.py). No other rule changes through week 18.
 # Statuses and stack weights are written automatically to config/2026-w15/auto.toml by weekly.py (FanDuel tags +
@@ -87,6 +87,9 @@ extra_receivers = []   # RBs who count as stack receivers for their QB (week 10:
 [stacks.rules]
 
 # No [pool] lists: the pool set needs Doug's full pool review, which stops from week 11 (news calls only).
+
+[entry]
+build = "median70"   # = median70_injcap (Doug, Dec 14; weeks 13-14 entered median70_v2_low2, still graded on paper)
 
 [grading]
 extra_sets = ["model_cap45", "flex_shadow", "nodraw", "median70", "median70_plain", "median70_v1", "median70_v2",
