@@ -876,7 +876,12 @@ v2_low2 included, still graded on paper. No other changes.**
 **Week 14 (Dec 14, docs/week14_review.md):** v2_low2 top 20 -$0.90 (1 cash), **running total -$11.70**. Vaki as DET
 RB1 = the model's choice (Gibbs NA routed; Pacheco projected 0, no 2026 games, in the warning), not Doug's. Paper-only
 `injcap_top20cap` (injury-promoted players in at most 6 of the top 20; paper_results.py): +$24.95 weeks 10-14, all
-week 12 (-$0.51 without it). Free entry 138.7 $0 not yet in docs/my_own_lineups.md.
+week 12 (-$0.51 without it). Free entry 138.7 $0 added to docs/my_own_lineups.md (Dec 14).
+**Dec 14 (Doug): `[model.role_guard] named_qb_fallback`** (off in defaults so weeks 4-14 re-run as entered; ON in weeks
+15-18 week.toml): a no-data QB named in `[status.starting_qb]` keeps his fallback projection (= the warning figure;
+Slovis wk13 would be 7.7, Josh Johnson wk11 7.4) instead of 0. proj.csv `NoDataProj` = every no-data player's
+pre-guard figure. Upload summary (guards.entry_summary) says when the fallback is used and lists active no-data
+players at 7+ as "projected 0, check before upload" (display only). tests: test_role_guard, test_guards; 166 OK.
 **Entry = 20 lineups ($1 a week): the 20 highest-projected lineups (by median) of `median70_v2_low2`** = median-70 v2 (QB + 1, bring-back
 optional) + at most 2 players (DST included) projected under 5% owned. `[optimizer.low_own]` (off; on by `optimize.py
 --low-own-cap`), `[entry]` build / n in defaults.toml (weeks 11-12 pin flex_shadow), `weekly.py` builds and checks it, entry path unchanged

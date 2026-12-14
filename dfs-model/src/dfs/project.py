@@ -122,7 +122,8 @@ def build(week, cfg, agg=None, st=None):
             proj[c] = proj.Key.map(feats[c]).where(proj.Team.values == proj.Key.map(feats.team).values)
         proj['GuardRescue'] = guard_rescue(proj, rg)[0]
         proj['RoleDrop'] = role_drop(proj, rg, sims)
-    proj['RoleGuard'] = role_guard(proj, sims, rg, cfg.get('overrides', {}))
+    proj['RoleGuard'] = role_guard(proj, sims, rg, cfg.get('overrides', {}),
+                                   named_qbs=set(cfg['status'].get('starting_qb', {}).values()))
     sims = adjust(proj, sims, lines, m)
     opp = m.get('opponent', {})
     if opp.get('enabled'):      # last: a multiplier on the finished draws, so the calibration and spread fits still hold
@@ -262,15 +263,25 @@ def role_drop(proj, rg, sims=None):
     return out
 
 
-def role_guard(proj, sims, rg, overrides):
+def role_guard(proj, sims, rg, overrides, named_qbs=()):
     """[model.role_guard]: zero the draws (in place) of skill players with no current-season stats (projected from
     FanDuel FPPG alone) and of RB / WR / TE averaging under min_volume targets + carries a game in their current-season
     games. Players in [overrides] are exempt (their read sets the mean). The draws were already taken, so no other
-    player's simulation changes. Returns the reason per row ('' = not guarded) and prints the lists."""
+    player's simulation changes. Returns the reason per row ('' = not guarded) and prints the lists.
+    named_qb_fallback (Doug, Dec 14; on from week 15): a no-data QB Doug names in [status.starting_qb] keeps his
+    fallback draws (mean = the figure the warning prints) instead of 0. Every no-data player's pre-guard mean goes in
+    proj['NoDataProj'] (report only: the upload summary's "projected 0, check before upload" list)."""
     why = np.full(len(proj), '', dtype=object)
     if not rg.get('enabled'):
         return why
+    proj['NoDataProj'] = np.where(proj.NoData.values, np.round(sims.mean(axis=1), 1), np.nan)
     exempt = proj.Name.isin(set(overrides)).values
+    if rg.get('named_qb_fallback'):
+        named = proj.NoData.values & (proj.Pos == 'QB').values & proj.Name.isin(set(named_qbs)).values & ~exempt
+        if named.any():
+            print('role guard: named starting QB with no 2026 data keeps his fallback projection: ' + ', '.join(
+                f'{proj.Name.iat[i]} ({proj.Team.iat[i]} QB, {sims[i].mean():.1f})' for i in np.flatnonzero(named)))
+        exempt = exempt | named
     nodata = proj.NoData.values & ~exempt
     low = ((proj.Pos.isin(rg.get('positions', ['RB', 'WR', 'TE']))).values & ~proj.NoData.values & ~exempt
            & (proj.RoleVol.fillna(0).values < rg.get('min_volume', 3.0)))

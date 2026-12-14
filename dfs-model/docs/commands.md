@@ -77,6 +77,12 @@ graded on paper. The commands and the entry file path are the same as in weeks 1
 - `=== ENTRY (upload this): ... ===`, `20 lineups from median70` (= median70_injcap; weeks 13-14: `median70_v2_low2`), the stacks and the most-used players (one or two players in all 20 is normal for the median-70 builds; the projections shown are
   medians). If
   it says `PREVIEW`, you ran `--stage friday`.
+- `named starting QB with no 2026 games, projected from his FanDuel average (not 0)`: from week 15 a QB you name
+  in `[status.starting_qb]` who has no 2026 games gets the figure the "no 2026 usage data" warning prints, instead of
+  0 (Doug, Dec 14). An `[overrides]` read still wins.
+- `projected 0, check before upload (no 2026 games)`: active players the model zeroed whose warning figure is 7+
+  (e.g. week 14 Pacheco 7.9, week 13 Slovis 7.7). Display only: if one really starts, name him (QB) or give an
+  `[overrides]` read and rerun with `--keep-list --no-fetch`.
 - 4pm-game players FanDuel still tags Q stay out (inactives for late games come out after you upload). That's the
   standing pull-questionables rule.
 

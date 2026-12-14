@@ -103,6 +103,24 @@ class SummaryTest(unittest.TestCase):
         self.assertIn('Brock Purdy 5 -> 5 / 1', lines[2])
         self.assertIn('Matthew Golden', lines[3])
 
+    def test_entry_summary_no_data(self):   # Doug, Dec 14: named no-data QB said; active no-data players 7+ listed
+        sel = pd.DataFrame({c: ['Kedon Slovis (1)'] if c == 'QB' else ['X (2)'] for c in
+                            ['QB', 'RB1', 'RB2', 'WR1', 'WR2', 'WR3', 'TE', 'FLEX', 'DEF']})
+        sel['Stack'] = ['ARI']
+        proj = pd.DataFrame(dict(Name=['Kedon Slovis', 'Isiah Pacheco', 'Jake Browning', 'Devin Neal', 'Q Guy', 'Real'],
+                                 Team=['ARI', 'DET', 'LAC', 'WAS', 'NO', 'KC'], Pos=['QB', 'RB', 'QB', 'RB', 'RB', 'WR'],
+                                 NoData=[True, True, True, True, True, False], Inj=[None, None, None, None, 'Q', None],
+                                 Proj=[7.7, 0.0, 0.0, 0.0, 0.0, 12.0], NoDataProj=[7.7, 7.9, 12.1, 6.2, 9.0, None]))
+        cfg = {'prefs': {}, 'status': {'starting_qb': {'ARI': 'Kedon Slovis'}}}
+        lines = guards.entry_summary(sel, cfg, None, proj)
+        named = [l for l in lines if l.startswith('named starting QB')]
+        self.assertEqual(named, ['named starting QB with no 2026 games, projected from his FanDuel average (not 0): '
+                                 'Kedon Slovis (ARI) 7.7'])
+        chk = [l for l in lines if l.startswith('projected 0, check before upload')]
+        self.assertEqual(chk, ['projected 0, check before upload (no 2026 games): Jake Browning (LAC QB, 12.1), '
+                               'Isiah Pacheco (DET RB, 7.9)'])   # under 7, Q and projected players left out
+        self.assertFalse(any('check before upload' in l for l in guards.entry_summary(sel, cfg, None, None)))
+
 
 if __name__ == '__main__':
     unittest.main()

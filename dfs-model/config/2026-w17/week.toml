@@ -88,6 +88,9 @@ extra_receivers = []   # RBs who count as stack receivers for their QB (week 10:
 
 # No [pool] lists: the pool set needs Doug's full pool review, which stops from week 11 (news calls only).
 
+[model.role_guard]
+named_qb_fallback = true   # Doug, Dec 14: a no-data QB you name in [status.starting_qb] gets the warning's figure, not 0
+
 [entry]
 build = "median70"   # = median70_injcap (Doug, Dec 14; weeks 13-14 entered median70_v2_low2, still graded on paper)
 

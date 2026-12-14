@@ -126,6 +126,9 @@ min_volume = 3.0
 positions = ["WR", "TE"]   # role floor positions (Doug, Oct 18: keep RBs out). RB left out: RB backups who inherit the job get real work
                            # (Bam Knight 17 touches, week 6); add "RB" to apply Doug's spec to every skill position
 report_min_proj = 3.0      # warnings list guarded players who would otherwise project at least this
+named_qb_fallback = false  # Doug, Dec 14: a no-data QB named in [status.starting_qb] keeps his fallback projection (the
+                           # warning's figure) instead of 0. ON in weeks 15-18 week.toml; off here so weeks 4-14 re-run
+                           # as entered (week 9 Shedeur Sanders was named and kept at 0 by Doug's call)
 # Recent-role switches (Doug, Nov 3; docs/role_guard_tests.md). Need data/cache/snap_counts_<season>.csv (fetch_stats.py).
 # Doug, Nov 3: promotion ON from week 9 (weeks 4-8 pin it off); snap_projection NO; role drop = flag only, no scaling.
 # Kill rule: each weekly review reports the players promotion lifted to 4+ (projected vs actual); if they under-score

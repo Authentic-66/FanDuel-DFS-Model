@@ -283,7 +283,7 @@ def main():
     print('most used:', ', '.join(f'{n} {c}' for n, c in names.head(12).items()))
     # guard 4: what is about to be uploaded, and the checks again
     full = os.path.join(week.out, build, 'exposure.csv')
-    for line in guards.entry_summary(sel, cfg, pd.read_csv(full) if os.path.exists(full) else None):
+    for line in guards.entry_summary(sel, cfg, pd.read_csv(full) if os.path.exists(full) else None, proj):
         print(line)
     if alerts:
         print(f'\n=== {len(alerts)} CHECK(S) BEFORE UPLOAD ===', *alerts, sep='\n  ')

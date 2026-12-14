@@ -111,9 +111,12 @@ def tag_warnings(fd_path, raw, proj, questionable, now=None, min_proj=10.0, max_
     return out
 
 
-def entry_summary(sel, cfg, full_exposure=None):
+NO_DATA_CHECK = 7.0   # Doug, Dec 14: list active no-data players whose warning figure is this or more (display only)
+
+
+def entry_summary(sel, cfg, full_exposure=None, proj=None):
     """Lines describing the entry about to be uploaded. sel = entry readable rows; full_exposure = the 150 build's
-    exposure.csv (Player, Lineups) for the capped players."""
+    exposure.csv (Player, Lineups) for the capped players; proj = the week's proj.csv (no-data players)."""
     cols = ['QB', 'RB1', 'RB2', 'WR1', 'WR2', 'WR3', 'TE', 'FLEX', 'DEF']
     name = lambda c: c.split(' (')[0]
     names = pd.Series([name(c) for c in sel[cols].values.ravel()]).value_counts()
@@ -130,6 +133,17 @@ def entry_summary(sel, cfg, full_exposure=None):
         lines.append('cleared ([status] active): ' + ', '.join(st['active']))
     if st.get('starting_qb'):
         lines.append('starting QB calls: ' + ', '.join(f'{t} {n}' for t, n in st['starting_qb'].items()))
+    if proj is not None and 'NoDataProj' in proj:
+        nd = proj[proj.NoData.fillna(False).astype(bool)]
+        named = nd[(nd.Pos == 'QB') & nd.Name.isin(set(st.get('starting_qb', {}).values())) & (nd.Proj > 0)]
+        if len(named):
+            lines.append('named starting QB with no 2026 games, projected from his FanDuel average (not 0): '
+                         + ', '.join(f'{r.Name} ({r.Team}) {r.Proj:.1f}' for r in named.itertuples()))
+        chk = nd[(nd.Proj == 0) & (nd.NoDataProj >= NO_DATA_CHECK) & (nd.Inj.fillna('') != 'Q')]
+        if len(chk):
+            lines.append('projected 0, check before upload (no 2026 games): ' + ', '.join(
+                f'{r.Name} ({r.Team} {r.Pos}, {r.NoDataProj:.1f})'
+                for r in chk.sort_values('NoDataProj', ascending=False).itertuples()))
     heavy = names[names > len(sel) / 2]
     if len(heavy):
         lines.append(f'in more than half of the {len(sel)}: ' + ', '.join(f'{n} {k}' for n, k in heavy.items()))
