@@ -1,0 +1,47 @@
+Name,Position,Team,Salary,Projection,Median,Ceiling,Inj,NoData,StartingQB,RoleGuard,NoDataProj,MVP_Salary
+Brock Purdy,QB,SF,12000,23.0,21.9,36.6,,False,True,,,18000
+Christian McCaffrey,RB,SF,12400,19.5,17.8,34.2,,False,False,,,18600
+George Kittle,TE,SF,8200,15.0,12.9,29.4,,False,False,,,12300
+Justin Herbert,QB,LAC,10800,14.9,13.5,25.9,,False,True,,,16200
+Omarion Hampton,RB,LAC,11200,12.6,10.5,25.1,,False,False,,,16800
+Ladd McConkey,WR,LAC,9400,9.4,7.7,19.0,,False,False,,,14100
+Cameron Dicker,K,LAC,6000,8.1,,,,False,,"kicker: FanDuel FPPG, not modelled",,9000
+Keenan Allen,WR,SF,7600,7.3,5.5,16.7,,False,False,,,11400
+San Francisco 49ers,D,SF,6800,7.3,7.0,12.0,,False,False,,,10200
+Kaelon Black,RB,SF,5200,7.3,5.3,15.3,,False,False,,,7800
+Quentin Johnston,WR,LAC,7200,7.2,5.8,15.5,,False,False,,,10800
+Eddy Pineiro,K,SF,6600,7.2,,,,False,,"kicker: FanDuel FPPG, not modelled",,9900
+Keaton Mitchell,RB,LAC,4600,5.7,4.5,12.3,,False,False,,,6900
+David Njoku,TE,LAC,3600,5.1,4.0,10.7,,False,False,,,5400
+Deebo Samuel Sr.,WR,SF,8800,4.4,2.4,12.2,Q,False,False,,,13200
+Mike Evans,WR,SF,10200,4.1,1.2,12.1,Q,False,False,,,15300
+Kyle Juszczyk,RB,SF,2000,4.0,2.4,10.7,,False,False,,,3000
+Jaleel McLaughlin,RB,LAC,1000,3.6,2.6,10.3,,False,False,,,1500
+Los Angeles Chargers,D,LAC,5800,3.4,3.0,8.0,,False,False,,,8700
+Tre' Harris,WR,LAC,6400,3.2,1.6,8.6,Q,False,False,,,9600
+Charlie Kolar,TE,LAC,2400,3.0,2.4,6.2,,False,False,,,3600
+Derius Davis,WR,LAC,3000,1.1,0.0,2.4,,False,False,,,4500
+Jordan James,RB,SF,1600,0.7,0.4,0.9,,False,False,,,2400
+Mac Jones,QB,SF,8000,0.0,0.0,0.0,,False,False,,,12000
+DJ Uiagalelei,QB,LAC,8000,0.0,0.0,0.0,,False,False,,,12000
+Demarcus Robinson,WR,SF,4800,0.0,0.0,0.0,,False,False,role < 3,,7200
+Jordan Watkins,WR,SF,3600,0.0,0.0,0.0,,False,False,role < 3,,5400
+Oronde Gadsden II,TE,LAC,3400,0.0,0.0,0.0,,False,False,role < 3,,5100
+Luke Farrell,TE,SF,2600,0.0,0.0,0.0,,False,False,role < 3,,3900
+KeAndre Lambert-Smith,WR,LAC,1800,0.0,0.0,0.0,,False,False,role < 3,,2700
+Brandin Cooks,WR,SF,1200,0.0,0.0,0.0,,False,False,role < 3,,1800
+Jacob Cowing,WR,SF,1200,0.0,0.0,0.0,,False,False,role < 3,,1800
+Luke Grimm,WR,LAC,1000,0.0,0.0,0.0,,True,False,no 2026 data,0.0,1500
+Amar Johnson,RB,LAC,1000,0.0,0.0,0.0,,False,False,,,1500
+Jake Browning,QB,LAC,1000,0.0,0.0,0.0,,True,False,no 2026 data,12.2,1500
+Ian Wheeler,RB,LAC,1000,0.0,0.0,0.0,,True,False,no 2026 data,0.0,1500
+Will Pauling,WR,SF,1000,0.0,0.0,0.0,,True,False,no 2026 data,0.0,1500
+Josiah Deguara,TE,SF,1000,0.0,0.0,0.0,,True,False,no 2026 data,2.5,1500
+KhaDarel Hodge,WR,SF,1000,0.0,0.0,0.0,,False,False,role < 3,,1500
+Wesley Grimes,WR,SF,1000,0.0,0.0,0.0,,True,False,no 2026 data,0.0,1500
+Patrick Herbert,TE,LAC,1000,0.0,0.0,0.0,,False,False,role < 3,,1500
+Brayden Willis,TE,SF,1000,0.0,0.0,0.0,,False,False,role < 3,,1500
+Khalil Dinkins,TE,SF,1000,0.0,0.0,0.0,,True,False,no 2026 data,0.0,1500
+Kurtis Rourke,QB,SF,1000,0.0,0.0,0.0,,True,False,no 2026 data,0.0,1500
+Sincere McCormick,RB,SF,1000,0.0,0.0,0.0,,True,False,no 2026 data,0.0,1500
+Tejhaun Palmer,WR,LAC,1000,0.0,0.0,0.0,,True,False,no 2026 data,0.0,1500
