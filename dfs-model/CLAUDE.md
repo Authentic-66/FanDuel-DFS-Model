@@ -893,7 +893,7 @@ Weeks 11-12 results loaded (`results_*.csv`, field_size), so projected ownership
 week's folder; `--rebuild <week>` reloads), so Doug needs no session. **Configs for weeks 13-18 all exist** (trades carried, calls
 empty; a new trade must be added to every later week's file).
 After week 18: v2 vs flex shadow on paper.
-**Week 15 TNF one-off (Dec 17, SF@LAC single game, MVP 1.5x pts / 1.5x salary + 4 FLEX, $60K assumed):** Doug's
+**Week 15 TNF one-off (Dec 17, SF@LAC single game, MVP 1.5x pts / 1.5x salary + 5 AnyFLEX, $60K, per contest rules; K and DST eligible):** Doug's
 hand-built entry, not a model entry; projections `weeks/2026-w15/tnf/` (`tnf_proj.py`, in-process, week configs untouched).
 After the game: add his entry to docs/my_own_lineups.md as a hand-built single-game entry (not in the running total).
 **Week 14 pickup DONE Dec 14 (docs/week14_review.md). Next session = week-15 export, Mon Dec 21 or later, same steps:** (1) `paper_results.py` loads it (check

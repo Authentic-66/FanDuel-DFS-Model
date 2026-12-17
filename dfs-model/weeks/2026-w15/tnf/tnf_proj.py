@@ -23,7 +23,7 @@ from dfs import config, data, project   # noqa: E402
 
 SRC = os.path.join(ROOT, 'data', '2026-w15', 'fd_players_tnf.csv')
 GAME_ID = '2026_15_SF_LAC'
-SLOTS_FLEX, CAP = 4, 60000      # FanDuel single-game NFL: MVP + 4 FLEX, $60,000 (not in the player list: confirm)
+SLOTS_FLEX, CAP = 5, 60000      # contest rules (Doug, Dec 17): MVP + 5 AnyFLEX, $60,000; MVP 1.5x points and salary
 MVP_PTS = 1.5
 
 
@@ -56,14 +56,16 @@ def tag_statuses(week, cfg, raw):
     return out, q
 
 
-def build_lineup(p):
-    """MVP (1.5x points, 1.5x salary) + 4 FLEX under the cap; both teams; QB + 1 of his WR / TE; no Q / out / 0."""
+def build_lineup(p, mvp=None):
+    """MVP (1.5x points, 1.5x salary) + 5 FLEX under the cap; both teams; QB + 1 of his WR / TE; no Q / out / 0."""
     pool = p[(p.Proj > 0) & (p.Inj == '')].reset_index(drop=True)
     prob = pulp.LpProblem('tnf', pulp.LpMaximize)
     m = [pulp.LpVariable(f'm{i}', cat='Binary') for i in pool.index]
     f = [pulp.LpVariable(f'f{i}', cat='Binary') for i in pool.index]
     prob += pulp.lpSum(MVP_PTS * pool.Proj[i] * m[i] + pool.Proj[i] * f[i] for i in pool.index)
     prob += pulp.lpSum(m) == 1
+    if mvp:                                                                     # force this MVP (comparison lineups)
+        prob += pulp.lpSum(m[i] for i in pool.index if pool.Name[i] == mvp) == 1
     prob += pulp.lpSum(f) == SLOTS_FLEX
     for i in pool.index:
         prob += m[i] + f[i] <= 1
@@ -115,6 +117,10 @@ def main():
         os.path.join(HERE, 'proj.csv'), index=False)
     lu = build_lineup(keep.rename(columns={'Pos': 'Pos'}))
     lu.to_csv(os.path.join(HERE, 'lineup.csv'), index=False)
+    alts = [build_lineup(keep, mvp).assign(Alt_MVP=mvp) for mvp in ('Christian McCaffrey', 'George Kittle')]
+    pd.concat(alts).to_csv(os.path.join(HERE, 'lineup_alt.csv'), index=False)
+    for a in alts:
+        print(a.to_string(index=False), f'\nsalary {a.Salary.sum()}, projected {a.Points.sum():.1f}')
     print(keep.head(25).to_string(index=False))
     print(lu.to_string(index=False), f'\nsalary {lu.Salary.sum()}, projected {lu.Points.sum():.1f}')
 
