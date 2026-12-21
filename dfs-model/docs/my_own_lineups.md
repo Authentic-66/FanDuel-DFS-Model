@@ -12,6 +12,9 @@ week's review (`docs/week<N>_review.md`); this tally starts with week 9. NBA kee
 | 12 (Nov 29) | Pooch Punt | free | Lawrence, Croskey-Merritt, Hall, Chase, Diggs, Harrison, Hockenson (TE), Smith-Njigba (FLEX), Seahawks DST | $59,800 | 115.8 | 105.9 | 313,412 of 486,869 | $0.00 | $0.00 |
 | 13 (Dec 6) | Pooch Punt | free | Love, Gibbs, A. Jones, Golden, Waddle, Burks, Kraft (TE), Monangai (FLEX, RB), Packers DST | $59,400 | 111.9 | 127.9 | 150,321 of 495,053 | $0.10 | +$0.10 |
 | 14 (Dec 13) | Pooch Punt | free | Goff, Hubbard, Monangai, St. Brown, Egbuka, Concepcion, LaPorta (TE), Coleman (FLEX, RB), Bears DST | $60,000 | 126.1 | 138.7 | 245,899 of 515,200 | $0.00 | $0.00 |
+| 15 (Dec 17, TNF) | SF@LAC single game ($0.05) | hand-built | Purdy (MVP 1.5x), McCaffrey, Kittle, Herbert, Dicker (K), Njoku | $59,000 | 114.4 | ~111.6 (nflverse, unofficial) | no export yet | ? | ? |
+| 15 (Dec 20) | Pooch Punt | own (22/22) | Love, Jacobs, K. Williams, Golden, Watson, Mumpfield, Fannin (TE), Bowers (FLEX, TE), Buccaneers DST | $59,900 | 118.3 | 133.0 | 149,986 of 465,138 | $0.10 | ? |
+| 15 (Dec 20) | Pooch Punt | own (1/22) | Burrow, Pollard, K. Williams, Golden, Higgins, Waddle, Likely (TE), O. Cooper Jr. (FLEX, WR), Buccaneers DST | $59,700 | 121.9 | 93.2 | 413,878 of 465,138 | $0.00 | ? |
 
 DeMario Douglas = NE WR, $5,400 (Doug confirmed Nov 8; Caleb Douglas MIA was the other D. Douglas).
 
@@ -30,3 +33,11 @@ Against the model's 20: docs/weeks11_12_summary.md section 3.
 Week 14 (Dec 13; docs/week14_review.md): 138.7 = Goff 25.8, Hubbard 41.5, Monangai 15.7, St. Brown 20.2, Egbuka 6.4,
 Concepcion 12.4, LaPorta 4.3, Coleman 10.4, Bears DST 2.0. Rank 245,899, $0 (cash line 143.2, field mean 135.8). Beat the
 model's 20 (average 121.4) by 17 points. With weeks 6-8: 8 entries, won $0.30, 3 cashed, average 123.0.
+
+Week 15 (docs/week15_review.md): **two own lineups in the Pooch Punt this week (ask Doug which was free and whether the
+other cost $0.05).** 22/22 = 133.0 (Love 27.3, Bowers 18.5, Fannin 17.9, Jacobs 17.0, Watson 14.6, Mumpfield 13.9,
+K. Williams 12.4, Golden 6.4, Bucs DST 5.0), $0.10; 1/22 = 93.2, $0. Cash line 124.64, field mean 122.1; the model's 20
+averaged 124.6. **TNF single-game (SF@LAC, $0.05, hand-built from `weeks/2026-w15/tnf/lineup.csv`):** no results export
+yet; nflverse scoring gives about 111.6 (Purdy 26.6 x 1.5, McCaffrey 27.7, Herbert 22.4, Kittle 11.8, Njoku 8.8, Dicker
+1.0). Fill in the rank and winnings from the TNF export. Single-game entries are tallied separately from the main-slate
+own lineups and are not in the running total.

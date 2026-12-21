@@ -8,11 +8,12 @@
 # ---- DOUG'S CALLS (news only, Doug Nov 16: a backup who becomes the starter, a player back from IR, a real role
 # change; no "no interest" reds) ----
 [status]
-out = []            # ruled out on news before FanDuel tags him (exact FanDuel name)
+out = ["Trevor Lawrence"]            # ruled out on news before FanDuel tags him (exact FanDuel name)
 questionable = []   # hold out of lineups on news
 active = []         # FanDuel still shows O / IR / Q but he plays (back from IR): clears the tag
 
 [status.starting_qb]
+JAC = "Quinn Ewers"
 # TEAM = "Exact FanDuel name" when the starter is not last game's QB (new starter, QB back from injury)
 
 # Traded players carried from week 10 (first_week_factor dropped: no longer their first game).
@@ -99,4 +100,4 @@ extra_sets = ["model_cap45", "flex_shadow", "nodraw", "median70", "median70_plai
               "median70_v3", "median70_v2_low2"]
 
 [contest]
-field_size = 0                  # from the All Entries export after the slate
+field_size = 465138             # All Entries export

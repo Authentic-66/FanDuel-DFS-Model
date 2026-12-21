@@ -1,0 +1,82 @@
+# WRITTEN BY src/weekly.py --stage sunday (2026-12-20 10:51); do not edit: it is
+# rewritten every run. Your own calls go in week.toml (they add to / override this file).
+[status]
+out = [
+  "Bucky Irving",  # FanDuel O
+  "Trevor Lawrence",  # FanDuel O
+  "Lamar Jackson",  # FanDuel IR, 4.8 targets + carries a game
+  "Davante Adams",  # FanDuel IR, 8.2 targets + carries a game
+  "Tyler Shough",  # FanDuel O
+  "Quinshon Judkins",  # FanDuel O
+  "Jaxson Dart",  # FanDuel IR, 11.0 targets + carries a game
+  "Tyler Huntley",  # FanDuel IR, 4.7 targets + carries a game
+  "Deshaun Watson",  # FanDuel IR, 6.3 targets + carries a game
+  "Michael Penix Jr.",  # FanDuel IR, 3.3 targets + carries a game
+  "Jeremiyah Love",  # FanDuel IR, 15.0 targets + carries a game
+  "Alec Pierce",  # FanDuel IR, 3.5 targets + carries a game
+  "Tucker Kraft",  # FanDuel IR, 5.5 targets + carries a game
+  "Kayshon Boutte",  # FanDuel NA = inactive
+  "Darren Waller",  # FanDuel D
+  "Darnell Mooney",  # FanDuel O
+  "Barion Brown",  # FanDuel O
+  "Drew Ogletree",  # FanDuel O
+  "CJ Donaldson",  # FanDuel IR, 4.0 targets + carries a game
+  "Chimere Dike",  # FanDuel IR, 3.1 targets + carries a game
+  "Wan'Dale Robinson",  # FanDuel IR, 6.1 targets + carries a game
+  "Tyler Goodson",  # FanDuel IR, 8.0 targets + carries a game
+  "Jeremy McNichols",  # FanDuel IR, 5.5 targets + carries a game
+  "Terrance Ferguson",  # FanDuel IR, 4.0 targets + carries a game
+  "Jayden Reed",  # FanDuel IR, 4.0 targets + carries a game
+  "Malik Washington",  # FanDuel IR, 6.4 targets + carries a game
+  "Kendrick Bourne",  # FanDuel IR, 5.4 targets + carries a game
+  "Adam Randall",  # FanDuel NA = inactive
+  "Jaylin Noel",  # FanDuel IR, 3.9 targets + carries a game
+  "Marlin Klein",  # FanDuel NA = inactive
+  "Michael Wilson",  # FanDuel IR, 10.1 targets + carries a game
+  "David Montgomery",  # FanDuel IR, 14.6 targets + carries a game
+  "De'Von Achane",  # FanDuel IR, 15.3 targets + carries a game
+  "Puka Nacua",  # FanDuel IR, 14.3 targets + carries a game
+  "Dan Villari",  # FanDuel O
+  "Tyjae Spears",  # FanDuel IR, 5.7 targets + carries a game
+  "Kenny Gainwell",  # FanDuel IR, 8.8 targets + carries a game
+  "Will Mallory",  # FanDuel IR, 4.5 targets + carries a game
+  "Terry McLaurin",  # FanDuel IR, 5.4 targets + carries a game
+  "Erick All Jr.",  # FanDuel IR, 3.0 targets + carries a game
+]
+questionable = [
+  "Carson Beck",
+  "Malik Willis",
+  "Antonio Williams",
+  "Ollie Gordon II",
+  "Samaje Perine",
+  "Jack Bech",
+  "Jake Ferguson",
+  "Skyy Moore",
+  "KaVontae Turpin",
+  "Jared Wayne",
+  "Teagan Quitoriano",
+]
+
+[stacks.weights]
+CIN = 28
+GB = 26
+LAR = 23
+CAR = 22
+DEN = 19
+TB = 18
+WAS = 17
+TEN = 16
+DAL = 16
+NYJ = 15
+HOU = 13
+IND = 13
+NYG = 11
+PIT = 10
+CLE = 6
+ATL = 6
+ARI = 6
+LV = 6
+BAL = 5
+NO = 5
+JAC = 4
+MIA = 1

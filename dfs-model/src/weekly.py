@@ -40,7 +40,14 @@ GAMES = 'https://github.com/nflverse/nfldata/raw/master/data/games.csv'
 IR_MIN_VOL = 3.0
 ENTRY_DIR = 'entry_20'   # build and size: [entry] in defaults.toml (weeks 11-12 pin flex_shadow)
 LOW_OWN_SETS = {'median70_v2_low2'}
-RB_PIECE_SETS = {'flex_shadow', 'median70_v1'}   # rb_stack_pieces builds: [optimizer] no_qb_own_rb = "rb_pieces" applies
+RB_PIECE_SETS = {'flex_shadow', 'median70_v1'}
+# Full build names for printed output (folder names stay as they are: median70/ = the injury-capped build).
+BUILD_LABELS = {'median70': 'median70_injcap (median-70, injury-promoted players capped at 45 of 150; folder median70/)',
+                'median70_plain': 'median70_plain (median-70, no injury cap)'}
+
+
+def build_label(build):
+    return BUILD_LABELS.get(build, build)   # rb_stack_pieces builds: [optimizer] no_qb_own_rb = "rb_pieces" applies
 SETS = [   # (folder, optimize.py args)
     ('model_cap45', ['--subdir', 'model_cap45', '--cap', '45']),
     ('flex_shadow', ['--flex-shadow']),
@@ -180,7 +187,7 @@ def entry(week, stage, build, n):
     names = pd.Series([c.split(' (')[0] for c in sel[cols].values.ravel()]).value_counts()
     names.rename_axis('Player').rename('Lineups').to_csv(os.path.join(dest, 'exposure.csv'))
     with open(mark, 'w') as f:
-        f.write(f'{stage} {dt.datetime.now():%Y-%m-%d %H:%M}\n')
+        f.write(f'{stage} {dt.datetime.now():%Y-%m-%d %H:%M}\nbuild: {build_label(build)}\n')
     return sel, names
 
 
@@ -279,7 +286,7 @@ def main():
     sel, names = entry(week, a.stage, build, cfg['entry']['n'])
     print(f'\n=== ENTRY ({"PREVIEW, do not upload" if a.stage == "friday" else "upload this"}): '
           f'{os.path.join(week.out, ENTRY_DIR, "upload.csv")} ===')
-    print(f'{len(sel)} lineups from {build}, projection {sel.Proj.min()}-{sel.Proj.max()} (avg {sel.Proj.mean():.1f})')
+    print(f'{len(sel)} lineups from {build_label(build)}, projection {sel.Proj.min()}-{sel.Proj.max()} (avg {sel.Proj.mean():.1f})')
     print('most used:', ', '.join(f'{n} {c}' for n, c in names.head(12).items()))
     # guard 4: what is about to be uploaded, and the checks again
     full = os.path.join(week.out, build, 'exposure.csv')

@@ -5,9 +5,11 @@ Doug's FanDuel NFL DFS model for the **Sunday main-slate "Pooch Punt"** GPP ($0.
 guaranteed overlay). Goal: maximize chance of top finishes, not average score. Built in a claude.ai chat Sept 30–Oct 4 2026
 (Phase 1); this repo is where Phase 2 happens. Doug also runs a Benter-style horse racing model (separate repo, Authentic-66)
 and thinks in those terms: fundamentals model + market/public overlay, calibration, backtesting.
-**Current state (Dec 14): weeks 13-18 plan: section 'WEEKS 13-18'. ENTRY from week 15 = median70_injcap top 20 ($1;
-`[entry] build = "median70"` in weeks 15-18 week.toml; weeks 13-14 entered median70_v2_low2). Week 14 graded
-(docs/week14_review.md): -$0.90, **running total -$11.70.** Doug runs Friday / Sunday himself (docs/commands.md); one set
+**Current state (Dec 21): weeks 13-18 plan: section 'WEEKS 13-18'. ENTRY from week 15 = median70_injcap top 20 ($1;
+`[entry] build = "median70"` in weeks 15-18 week.toml = folder median70/; weeks 13-14 entered median70_v2_low2; weekly.py
+now prints the full build name). Week 15 graded (docs/week15_review.md): -$0.01 (export $0.99; Doug said $1.08),
+**running total -$11.71.** Open: which of his 2 own week-15 lineups was free; TNF export (not in raw/); named-starter
+fallback for <3-game QBs = suggestion only (review s5). Doug runs Friday / Sunday himself (docs/commands.md); one set
 a week. Paper-only `injcap_top20cap` graded in paper_results.py. From week 15: named no-data starting QB keeps the
 warning's projection; upload summary lists active no-data players at 7+ ("projected 0, check before upload").**
 
@@ -901,7 +903,7 @@ results_*.csv, field_size) and writes docs/paper_results.md AND docs/interventio
 caps once, ~1 min); (2) reconcile his kept entries from the export (Won column per entry) against `entry_20/upload.csv`:
 as built / his hand edits / cancelled / his own free entry; report each group's cost, won, net and the week total; ONE set
 a week; from week 15 the entry is injcap (interventions' no-caps file = `paper/median70_nocaps.csv`); (3) report the interventions tally (caps + hand edits vs without, running total) and injcap vs
-injcap_top20cap vs v2_low2 (top-20 $ per week); (4) update the running total (-$11.70 after week 14) and `docs/my_own_lineups.md`; (5) commit
+injcap_top20cap vs v2_low2 (top-20 $ per week); (4) update the running total (-$11.71 after week 15) and `docs/my_own_lineups.md`; (5) commit
 when he says so. Note any Sunday guard CHECK lines he hit (weekly.py output). Expect big weekly swings: do not propose
 changes off one week.
 **Week 13 pickup (DONE Dec 8):** entries checked against entry_20 + entry_20b, second set graded separately; see the result below.
