@@ -8,8 +8,9 @@ and thinks in those terms: fundamentals model + market/public overlay, calibrati
 **Current state (Dec 21): weeks 13-18 plan: section 'WEEKS 13-18'. ENTRY from week 15 = median70_injcap top 20 ($1;
 `[entry] build = "median70"` in weeks 15-18 week.toml = folder median70/; weeks 13-14 entered median70_v2_low2; weekly.py
 now prints the full build name). Week 15 graded (docs/week15_review.md): -$0.01 (export $0.99; Doug said $1.08),
-**running total -$11.71.** Open: which of his 2 own week-15 lineups was free; TNF export (not in raw/); named-starter
-fallback for <3-game QBs = suggestion only (review s5). Doug runs Friday / Sunday himself (docs/commands.md); one set
+**running total -$11.71.** Doug (Dec 21): export is the record; entry stays median70_injcap weeks 16-18; Ewers-style
+named-starter default (<3-game QBs) held until after week 18. Open: which of his 2 own week-15 Pooch Punt lineups was free
+(he checks his account history CSV). TNF graded: 2 hand-built entries, $0.10 in, $0.10 won. Doug runs Friday / Sunday himself (docs/commands.md); one set
 a week. Paper-only `injcap_top20cap` graded in paper_results.py. From week 15: named no-data starting QB keeps the
 warning's projection; upload summary lists active no-data players at 7+ ("projected 0, check before upload").**
 

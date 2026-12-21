@@ -10,14 +10,16 @@ Doug's calls in week.toml: `[status] out = ["Trevor Lawrence"]` and `[status.sta
 | Group | Entries | Cost | Won | Net | Avg | Best |
 |---|---|---|---|---|---|---|
 | entry_20 as built (median70_injcap top 20; no caps, no hand edits, nothing cancelled) | 20 | $1.00 | $0.99 | **-$0.01** | 124.6 | 159.7 (rank 21,162) |
-| Doug's own lineup 22/22 (Love, Jacobs, K. Williams, Golden, Watson, Mumpfield, Fannin (TE), Bowers (FLEX TE), Bucs DST) | 1 | ? | $0.10 | | 133.0 | rank 149,986 |
-| Doug's own lineup 1/22 (Burrow, Pollard, K. Williams, Golden, Higgins, Waddle, Likely (TE), O. Cooper (FLEX WR), Bucs DST) | 1 | ? | $0.00 | | 93.2 | rank 413,878 |
+| Own entry 22/22, free/paid unconfirmed (Love, Jacobs, K. Williams, Golden, Watson, Mumpfield, Fannin (TE), Bowers (FLEX TE), Bucs DST) | 1 | ? | $0.10 | | 133.0 | rank 149,986 |
+| Own entry 1/22, free/paid unconfirmed (Burrow, Pollard, K. Williams, Golden, Higgins, Waddle, Likely (TE), O. Cooper (FLEX WR), Bucs DST) | 1 | ? | $0.00 | | 93.2 | rank 413,878 |
 
 9 of 20 cashed, 1 in the top 10%, 0 in the top 1%. **Running total -$11.70 -> -$11.71.** Own lineups are not in the
 total (docs/my_own_lineups.md). **Doug reported $1.08 on the 20. The export says $0.99 on the 20 and $1.09 on all 22
-entries.** The total uses the export, as in week 9. Interventions tally (docs/interventions.md): no caps, no hand
+entries.** **Doug (Dec 21): the export is the official record** (he can't see per-lineup winnings on FanDuel), as in week 9. Interventions tally (docs/interventions.md): no caps, no hand
 edits, gain $0.00; running tally still -$0.24.
-Open question for Doug: there were two own lineups this week. Which was the free entry, and was the other a paid $0.05?
+Doug's two own lineups: which one was the free entry is not confirmed yet (he will check his FanDuel account history
+CSV). Both are recorded as "own entries, free/paid unconfirmed".
+Doug (Dec 21): the entry build stays median70_injcap for weeks 16-18.
 
 ## 2. Build naming (confirmed)
 
@@ -78,10 +80,20 @@ check of 2021-2025 first and second starts (backup or rookie, fewer than 3 games
 current fallback vs the suggested default (bias, MAE), and a lineup test. This is a rule change, so Doug decides.
 Possibly after week 18, given the freeze.
 
-## 6. Thursday TNF single-game (SF@LAC, Dec 17): hand-built
+## 6. Thursday TNF single game (SF@LAC, Dec 17): hand-built, two entries
 
-**No TNF results export in `data/2026-w15/raw/`** (only the Sunday Pooch Punt file), so there is no rank or winnings
-yet. I scored the suggested Purdy-MVP lineup (`weeks/2026-w15/tnf/lineup.csv`) from nflverse week-15 stats, with
-FanDuel scoring and kickers at 3/4/5 + 1: Purdy 26.6 x 1.5 = 39.9, McCaffrey 27.7, Herbert 22.4, Kittle 11.8, Njoku
-8.8, Dicker 1.0 = **about 111.6** (projected 114.4). This is unofficial until the export confirms the lineup Doug
-entered and his score. Logged in docs/my_own_lineups.md, outside the running total.
+$4.5K Thu NFL Pooch Punt ($0.05, 107,784 seats), export `data/2026-w15/raw/137993-282025774.csv`. Field mean 99.2, cash
+line 109.97 (last paid rank 32,227), winner 133.37 (McCaffrey MVP, Purdy, Herbert, Evans, Chargers DST, Kolar).
+
+| Entry | Lineup | Score | Rank | Won |
+|---|---|---|---|---|
+| 1/2 | **Suggested Purdy-MVP build, as built**: Purdy (MVP), McCaffrey, Kittle, Herbert, Dicker (K), Njoku (projected 114.4) | 111.61 | 26,722 | $0.10 |
+| 2/2 | Doug's own: 49ers DST (MVP), McCaffrey, Purdy, Kittle, K. Allen, McConkey | 84.68 | 88,841 | $0.00 |
+
+Cost $0.10, won $0.10, net $0.00. Doug's second entry was not in the model's suggestions. Logged in
+docs/my_own_lineups.md, outside the running total. (The TNF export sits beside the main one in raw/. paper_results.py
+reads the largest CSV there, so it still grades the main slate.)
+
+## 7. Ewers default: decision
+
+Doug (Dec 21): agreed in principle; **hold until after week 18** (history check and lineup test first, then decide).
