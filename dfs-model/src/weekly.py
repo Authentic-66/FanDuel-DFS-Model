@@ -16,7 +16,10 @@ Steps (stops on any problem):
     median70 (30% injury cap), median70_plain, median70_v1 / v2 / v3, median70_v2_low2 (v2 + low-owned cap), and pool if [pool] lists exist.
  6. Rule check of every set (slots, salary, out / Q / red players, duplicates; repeats only in v3; low-owned cap).
  7. ENTRY = the 20 highest-projected lineups of the [entry] build (weeks 13-14: median70_v2_low2; weeks 15-18: median70 = injcap, week.toml) -> weeks/<week>/entry_20/upload.csv (+ readable.csv,
-    exposure.csv). Friday's is a preview. On Sunday an earlier Sunday entry is copied to entry_20_<HHMM>/ first.
+    exposure.csv). Friday's is a preview. 
+Reruns (Doug, Dec 28; src/dfs/runs.py): before a Sunday rerun writes anything, the previous run (entry, sets,
+projections, inputs) moves to weeks/<week>/run_<HHMM>/ (its start time). entry_20/stage.txt records which run was uploaded:
+the first one, unless `python src/weekly.py --week <week> --uploaded <HHMM>|latest`. paper_results.py grades that run.
 The entry build runs first. A paper set never stops the run (Doug, Dec 28): one the slate can't fill stops short, one that
 fails is reported, its files are removed and the run carries on. Problems in the entry build still stop it.
 Guards (Doug, Dec 8; src/dfs/guards.py): a name in week.toml that is not on the slate stops the run (before model.py);
@@ -35,7 +38,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
-from dfs import config, data, guards, optimize as opt
+from dfs import config, data, guards, optimize as opt, runs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GAMES = 'https://github.com/nflverse/nfldata/raw/master/data/games.csv'
@@ -225,11 +228,6 @@ def entry(week, stage, build, n):
     rd = pd.read_csv(os.path.join(src, 'readable.csv'))
     top = rd.Proj.sort_values(ascending=False, kind='stable').index[:n]
     dest = os.path.join(week.out, ENTRY_DIR)
-    mark = os.path.join(dest, 'stage.txt')
-    if stage == 'sunday' and os.path.exists(mark) and open(mark).read().startswith('sunday'):
-        keep = dest + '_' + dt.datetime.fromtimestamp(os.path.getmtime(mark)).strftime('%H%M')
-        shutil.copytree(dest, keep, dirs_exist_ok=True)
-        print(f'earlier Sunday entry kept in {keep} (in case it was already uploaded)')
     os.makedirs(dest, exist_ok=True)
     opt.write_upload(os.path.join(dest, 'upload.csv'), [rows[i] for i in top], header)
     sel = rd.loc[top].reset_index(drop=True)
@@ -238,20 +236,25 @@ def entry(week, stage, build, n):
     cols = ['QB', 'RB1', 'RB2', 'WR1', 'WR2', 'WR3', 'TE', 'FLEX', 'DEF']
     names = pd.Series([c.split(' (')[0] for c in sel[cols].values.ravel()]).value_counts()
     names.rename_axis('Player').rename('Lineups').to_csv(os.path.join(dest, 'exposure.csv'))
-    with open(mark, 'w') as f:
-        f.write(f'{stage} {dt.datetime.now():%Y-%m-%d %H:%M}\nbuild: {build_label(build)}\n')
-    return sel, names
+    return sel, names, runs.finish(week, stage, build_label(build))
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--week', required=True)
-    ap.add_argument('--stage', required=True, choices=['friday', 'sunday'])
+    ap.add_argument('--stage', choices=['friday', 'sunday'])
+    ap.add_argument('--uploaded', default='', metavar='HHMM|latest',
+                    help='only record which Sunday run you uploaded (default: the first), then stop')
     ap.add_argument('--keep-list', action='store_true', help='rerun on the current fd_players.csv (late news rerun)')
     ap.add_argument('--keep-lines', action='store_true', help='keep data/<week>/lines.csv as it is')
     ap.add_argument('--no-fetch', action='store_true', help='skip the nflverse stats refresh')
     a = ap.parse_args()
     week = config.current_week(a.week)
+    if a.uploaded:
+        print(f'{week.name}: run {runs.set_uploaded(week, a.uploaded)} recorded as uploaded (graded by paper_results.py)')
+        return
+    if not a.stage:
+        ap.error('--stage friday|sunday is required')
     if not os.path.exists(os.path.join(week.config_dir, 'week.toml')):
         raise SystemExit(f'no config/{week.name}/week.toml: the week has not been set up')
     print(f'=== {week.name} {a.stage.upper()} ({dt.datetime.now():%a %b %d %H:%M}) ===')
@@ -264,16 +267,21 @@ def main():
         if os.path.exists(week.fd_players):
             print('\n--- player list changes vs the previous fd_players.csv ---')
             print(run(['diff_players.py', week.fd_players, new]))
-        shutil.copyfile(new, week.fd_players)
-        print(f'fd_players.csv <- {os.path.basename(new)}')
     # guard 1: every name Doug typed in week.toml is on the slate (week 13: "Sam Laporta" cap silently ignored)
-    raw = pd.read_csv(week.fd_players, dtype=str, keep_default_na=False)
+    raw = pd.read_csv(week.fd_players if a.keep_list else new, dtype=str, keep_default_na=False)
     errors, name_warn = guards.unknown_names(config._read_toml(os.path.join(week.config_dir, 'week.toml')), raw.Nickname)
     for line in name_warn:
         print('WARNING (record only):', line)
     if errors:
         print(*errors, sep='\n')
         raise SystemExit('week.toml has names that are not on the slate (above): fix the spelling and rerun')
+    # nothing is written above this line: a finished Sunday run moves out of the way first
+    this_run, kept = runs.begin(week, a.stage, [f for f, _ in SETS] + ['pool'])
+    if kept:
+        print(f'previous Sunday run moved to {kept}')
+    if not a.keep_list:
+        shutil.copyfile(new, week.fd_players)
+        print(f'fd_players.csv <- {os.path.basename(new)}')
     # 2. stats
     if not a.no_fetch:
         run(['fetch_stats.py', '--week', week.name])
@@ -296,6 +304,7 @@ def main():
             '\n[stacks.weights]\n' + ''.join(f'{t} = {v}\n' for t, v in w.items()))
     with open(os.path.join(week.config_dir, 'auto.toml'), 'w', encoding='utf-8') as f:
         f.write(text)
+    runs.save_inputs(week)
     cfg = config.load_config(week)
     print(f'statuses: {len(out)} out (O / D / NA / IR 3+), {len(q)} questionable (held out): {", ".join(q) or "none"}')
     print('stack weights: ' + ', '.join(f'{t} {v}' for t, v in w.items()))
@@ -332,7 +341,7 @@ def main():
     if build in probs:
         raise SystemExit('INVALID: do not upload; fix and rerun')
     # 7. entry
-    sel, names = entry(week, a.stage, build, cfg['entry']['n'])
+    sel, names, st = entry(week, a.stage, build, cfg['entry']['n'])
     print(f'\n=== ENTRY ({"PREVIEW, do not upload" if a.stage == "friday" else "upload this"}): '
           f'{os.path.join(week.out, ENTRY_DIR, "upload.csv")} ===')
     print(f'{len(sel)} lineups from {build_label(build)}, projection {sel.Proj.min()}-{sel.Proj.max()} (avg {sel.Proj.mean():.1f})')
@@ -347,6 +356,10 @@ def main():
         print(f'\n=== {len(alerts)} CHECK(S) BEFORE UPLOAD ===', *alerts, sep='\n  ')
     else:
         print('\nno starting-QB or tag checks raised')
+    if a.stage == 'sunday':
+        print(f"\nthis is run {this_run}; recorded as uploaded: run {st['uploaded']}" + (
+            '' if st['uploaded'] == this_run else f'. If you upload THIS run (or its edit-entries file), record it: '
+            f'python src/weekly.py --week {week.name} --uploaded latest'))
 
 
 if __name__ == '__main__':

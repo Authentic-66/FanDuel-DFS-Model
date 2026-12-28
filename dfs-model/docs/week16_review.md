@@ -80,15 +80,15 @@ cleared (they had been held out), and DeVito became the Patriots' starter.
 | Sun Pooch Punt (one free, six at $0.05) | 7 | $0.30 | $0.45 | +$0.15 |
 | Sun $35K Hail Mary ($0.25) | 5 | $1.25 | $0.50 | -$0.75 |
 | Sun night JAC@DAL $9K Hail Mary ($0.25, single game) | 2 | $0.50 | $0.50 | $0.00 |
-| Fri Dec 25 Pooch Punt In A Pear Tree ($0.05) | 1 | $0.05 | $0.00 | -$0.05 |
-| **Week 16** | **15** | **$2.10** | **$1.45** | **-$0.65** |
+| Fri Dec 25 Pooch Punt In A Pear Tree (free) | 1 | $0.00 | $0.00 | $0.00 |
+| **Week 16** | **15** | **$2.05** | **$1.45** | **-$0.60** |
 
 - Five of the seven Pooch Punt lineups were also in the Hail Mary. The other two (148.54 and 78.84) were not. The 148.54
   was the best of the seven and would have won $1.00 there (about rank 2,600; cash line 120.64).
 - The exports also hold three entries outside the two Sunday contests: Sunday night's two and Friday's one. Friday's
-  export is in `data/2026-w15/raw/` (138331); it is logged under week 16. The $0.05 for Friday is assumed paid.
-- **NFL own-entries total, weeks 6-16: 28 entries, cost $2.25, won $2.05, net -$0.20** (weeks 9-16: 25 entries, net
-  -$0.40). One of week 15's two is counted as free and one as paid.
+  export is in `data/2026-w15/raw/` (138331); it is logged under week 16. Doug (Dec 28): Friday's was free.
+- **NFL own-entries total, weeks 6-16: 28 entries, cost $2.20, won $2.05, net -$0.15** (weeks 9-16: 25 entries, net
+  -$0.35). One of week 15's two is counted as free and one as paid (unconfirmed: Doug isn't sure which).
 
 ## 5. Code fixes (Doug's requests; bug fixes under the freeze)
 
@@ -104,5 +104,7 @@ cleared (they had been held out), and DeVito became the Patriots' starter.
    the same inputs: no-draw stops at 149 of 150, the run finishes and writes the entry, the four named teams get the one
    line, and the model, flex shadow and injcap builds are identical to the 10:57 ones.
 
-**Not changed, for Doug:** a Sunday rerun after the upload still overwrites the paper sets of the uploaded run (only
-`entry_20` is copied aside). That is why section 2 needed a rebuild.
+**Added later on Dec 28 (Doug's yes):** a Sunday rerun no longer overwrites the uploaded run. It first moves the previous
+run (entry, paper sets, projections, inputs) to `weeks/<week>/run_<HHMM>/`; `entry_20/stage.txt` records which run was
+uploaded (the first, unless `weekly.py --uploaded <HHMM>|latest`), and `paper_results.py` grades that run. `src/dfs/runs.py`,
+`tests/test_runs.py`, docs/commands.md section 2.

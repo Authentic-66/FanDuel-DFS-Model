@@ -14,6 +14,7 @@ class Week:
     """All file locations for one slate, keyed by its folder name (e.g. 2026-w04)."""
     name: str
     root: str = ROOT
+    run: str = ''   # an archived Sunday run ('run_1127', dfs/runs.py): outputs and inputs are read from its folder
 
     @property
     def season(self):
@@ -24,17 +25,21 @@ class Week:
         return int(re.match(r'(\d{4})-w(\d+)$', self.name).group(2))
 
     @property
+    def _inputs(self):   # '' = the live files (also for a run archived from before run_inputs/ existed)
+        p = os.path.join(self.out, 'run_inputs')
+        return p if self.run and os.path.isdir(p) else ''
+    @property
     def data(self): return os.path.join(self.root, 'data', self.name)
     @property
     def cache(self): return os.path.join(self.root, 'data', 'cache')
     @property
-    def out(self): return os.path.join(self.root, 'weeks', self.name)
+    def out(self): return os.path.join(self.root, 'weeks', self.name, *([self.run] if self.run else []))
     @property
-    def config_dir(self): return os.path.join(self.root, 'config', self.name)
+    def config_dir(self): return self._inputs or os.path.join(self.root, 'config', self.name)
     @property
-    def fd_players(self): return os.path.join(self.data, 'fd_players.csv')
+    def fd_players(self): return os.path.join(self._inputs or self.data, 'fd_players.csv')
     @property
-    def lines(self): return os.path.join(self.data, 'lines.csv')
+    def lines(self): return os.path.join(self._inputs or self.data, 'lines.csv')
     @property
     def results_players(self): return os.path.join(self.data, 'results_players.csv')
     @property
@@ -52,8 +57,8 @@ class Week:
         return os.path.join(self.out, filename)
 
 
-def current_week(name=None):
-    return Week(name or os.environ.get('DFS_WEEK', DEFAULT_WEEK))
+def current_week(name=None, run=''):
+    return Week(name or os.environ.get('DFS_WEEK', DEFAULT_WEEK), run=run)
 
 
 def deep_merge(base, override):

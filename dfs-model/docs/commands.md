@@ -118,7 +118,9 @@ python src/weekly.py --week <week> --stage sunday --keep-list --no-fetch
 ```
 
 - **Not uploaded yet:** upload the new `entry_20/upload.csv`.
-- **Already uploaded:** the rerun saved the earlier entry in `entry_20_<HHMM>/`. On the contest's edit-entries page,
+  **Then record it:** `python src/weekly.py --week <week> --uploaded latest` (see "Which run was uploaded" below).
+- **Already uploaded, and you are leaving it:** do nothing. The first run is the one recorded.
+- **Already uploaded, and you want to change it:** on the contest's edit-entries page,
   download the edit-entries file (header starts `entry_id,contest_id,...`), save it in `data/<week>/`, then run:
 
   ```
@@ -126,7 +128,16 @@ python src/weekly.py --week <week> --stage sunday --keep-list --no-fetch
   ```
 
   Upload `weeks/<week>/entry_20/edit_entries.csv` on the edit-entries page. It prints how many entries changed. Any
-  entry that wasn't one of the uploaded 20 (a free entry) is left as it was.
+  entry that wasn't one of the uploaded 20 (a free entry) is left as it was. After uploading it, record it with
+  `--uploaded latest` as above.
+
+**Which run was uploaded (Dec 28).** A Sunday rerun never overwrites the earlier run: before writing anything it moves
+that run's entry and paper sets to `weeks/<week>/run_<HHMM>/` (its start time). `entry_20/` always holds the newest run.
+`entry_20/stage.txt` has an `uploaded:` line: **the first Sunday run, unless you say otherwise**. Say so with
+`python src/weekly.py --week <week> --uploaded latest` (the newest run) or `--uploaded 1127` (that start time); the end of
+every Sunday run prints which one is recorded. Monday's `paper_results.py` grades the entry and every paper set from
+that run, and warns if your entries in the export fit another run better.
+If a rerun says it could not move the previous run, close its files in Excel and rerun; nothing was changed.
 
 ## 3. After the slate (Monday or Tuesday)
 

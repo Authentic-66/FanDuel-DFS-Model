@@ -45,9 +45,16 @@ week, cfg, args = config.cli(__doc__, [(('--subdir',), dict(default='', help='wr
                                                                  help='with --median70: [optimizer.low_own] on')),
                                        (('--no-player-caps',), dict(action='store_true',
                                                                     help="ignore week.toml [prefs.player_cap] (needs --subdir)")),
+                                       (('--run',), dict(default='', help='build from an archived Sunday run, e.g. run_1127 '
+                                                                          '(its projections and inputs); needs --subdir')),
                                        (('--exclude',), dict(default='',
                                                              help='"Name, Name": left out of this run only, like a red '
                                                                   '(combine_entry exposure rule, Doug Nov 6); needs --subdir'))])
+if args.run:
+    if not args.subdir:
+        raise SystemExit('--run: give a --subdir so the archived run is not overwritten')
+    week = config.current_week(week.name, args.run)
+    cfg = config.load_config(week)
 if args.no_player_caps:
     if not args.subdir:
         raise SystemExit('--no-player-caps: give a --subdir so the graded folder is not overwritten')

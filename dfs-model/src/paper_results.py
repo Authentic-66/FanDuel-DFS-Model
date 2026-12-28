@@ -8,7 +8,8 @@ weeks 5-8 use week 9's, as in docs/week9_review.md s7).
 
 Sets: weeks/<week>/<folder>/upload.csv + readable.csv (Proj ranks the top 20; median builds rank by median), plus
 weeks/<week>/paper/<set>.csv (sets rebuilt on paper later: 9 Ids + Proj). The entered set is graded as it was
-entered (149 to week 10, entry_20 from week 11).
+entered (149 to week 10, entry_20 from week 11). After a Sunday rerun, entry and sets are read from the UPLOADED run
+(entry_20/stage.txt, dfs/runs.py; run_<HHMM>/ if it was archived), and your entries in the export are checked against it.
 Writes docs/paper_results.csv (one row per week x set x full/top20) and docs/paper_results.md (summary tables).
 Also loads each new week for the ownership model (Doug, Nov 30): a week with an export but no results_players.csv is
 converted (src/convert_results.py; user = [contest] user in defaults.toml) and its field_size filled in week.toml.
@@ -25,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 from convert_results import convert
-from dfs import config
+from dfs import config, runs
 
 ROOT = config.ROOT
 SETS = [('model', ''), ('model_cap45', 'model_cap45'), ('flex_shadow', 'flex_shadow'), ('nodraw', 'nodraw'),
@@ -42,7 +43,7 @@ def top20_injcap(w, lps, proj):
     injury-promoted player (project.injury_lifted on the week's proj.csv, the test --injury-cap uses) in more than
     TOP_INJ_CAP of the 20. Returns (lineups, lifted names in them) or None if the week has no proj.csv."""
     from dfs import project
-    path = os.path.join(ROOT, 'weeks', w, 'proj.csv')
+    path = os.path.join(base(w), 'proj.csv')
     if not os.path.exists(path):
         return None
     pj = pd.read_csv(path)
@@ -59,6 +60,27 @@ def top20_injcap(w, lps, proj):
             break
     names = dict(zip(pj.Id, pj.Name))
     return out, {names[i]: c for i, c in sorted(count.items(), key=lambda x: -x[1])}
+
+
+def base(w):
+    """weeks/<w>/, or the uploaded run's folder in it (dfs/runs.py)."""
+    return config.Week(w, ROOT, run=runs.uploaded_run(config.Week(w, ROOT))).out
+
+
+def check_uploaded(w):
+    """Warning line if the export's entries fit another run of the week better than the one recorded, else None."""
+    week = config.Week(w, ROOT)
+    if not runs.archived(week) or not os.path.exists(week.results_entries):
+        return None
+    kept = [re.findall(r'\((\d+-\d+)\)', s) for s in pd.read_csv(week.results_entries).Lineup.dropna()]
+    fit, rec = runs.best_match(week, kept), runs.uploaded_run(week)
+    top = max(fit, key=fit.get)
+    if fit[top] <= fit.get(rec, 0):
+        return None
+    label = lambda f: f[4:] if f else runs.read_stage(week).get('run', 'latest')
+    return (f'WARNING {w}: run {label(rec)} is recorded as uploaded ({fit.get(rec, 0)} of its lineups are in the export) but '
+            f'run {label(top)} fits better ({fit[top]}): python src/weekly.py --week {w} --uploaded {label(top)}, then '
+            'run this again')
 
 
 def md_table(df):
@@ -167,7 +189,7 @@ def grade(lineups, fld, act, pr):
 
 
 def read_set(w, folder):
-    d = os.path.join(ROOT, 'weeks', w, folder)
+    d = os.path.join(base(w), folder)
     up, rd = os.path.join(d, 'upload.csv'), os.path.join(d, 'readable.csv')
     if not (os.path.exists(up) and os.path.exists(rd)):
         return None
@@ -185,7 +207,7 @@ def sets_for(w):
         x = read_set(w, folder)
         if x:
             out[name] = x
-    for p in sorted(glob.glob(os.path.join(ROOT, 'weeks', w, 'paper', '*.csv'))):
+    for p in sorted(glob.glob(os.path.join(base(w), 'paper', '*.csv'))):
         name = os.path.splitext(os.path.basename(p))[0]
         if name not in out:
             d = pd.read_csv(p, dtype=str)
@@ -195,7 +217,7 @@ def sets_for(w):
 
 def entered(w):
     for f in ['entry_20/upload.csv', 'entered_upload_149.csv']:
-        p = os.path.join(ROOT, 'weeks', w, f)
+        p = os.path.join(base(w), f)
         if os.path.exists(p):
             return [r[:9] for r in list(csv.reader(open(p)))[1:] if r], f
     return None, None
@@ -210,6 +232,8 @@ def main():
         load_results(w, reload=(w == a.rebuild))
         fld, act = field(w, rebuild=(w == a.rebuild))
         pr, table = prizes(w)
+        if check_uploaded(w):
+            print(check_uploaded(w))
         ent, ent_file = entered(w)
         if ent:
             rows.append(dict(week=w, set='ENTERED', scope=ent_file, **grade(ent, fld, act, pr)))
@@ -223,7 +247,8 @@ def main():
                     rows.append(dict(week=w, set='injcap_top20cap', scope='top20', **grade(x[0], fld, act, pr)))
                     print(f'{w}: injcap_top20cap lifted players in the 20: ' + ', '.join(f'{n} {c}' for n, c in x[1].items()))
         print(f'{w}: field {len(fld):,}, prize table {table}, {len(sets_for(w))} sets'
-              + (f', entered = {ent_file}' if ent else ''))
+              + (f', entered = {ent_file}' if ent else '')
+              + (f' (uploaded run: {os.path.basename(base(w))})' if base(w) != config.Week(w, ROOT).out else ''))
     d = pd.DataFrame(rows)
     d.to_csv(os.path.join(ROOT, 'docs', 'paper_results.csv'), index=False)
     md = ['# Paper results (running table, weeks 5 onward)', '',

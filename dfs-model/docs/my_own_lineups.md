@@ -30,7 +30,7 @@ week's review (`docs/week<N>_review.md`); this tally starts with week 9. NBA kee
 | 16 (Dec 27) | $35K Sun Hail Mary ($0.25) | 5/5 | same lineup as Pooch Punt 1/27 (Ward) | $59,500 | 106.1 | 97.70 | 106,535 of 140,758 | $0.00 | -$0.25 |
 | 16 (Dec 27, SNF) | $9K Sun Hail Mary, JAC@DAL single game ($0.25) | 1/2 | Pickens (MVP 1.5x), Tuten, Aubrey (K), C. Little (K), P. Washington, Lamb | | | 87.05 | 10,862 of 43,113 | $0.50 | +$0.25 |
 | 16 (Dec 27, SNF) | $9K Sun Hail Mary, JAC@DAL single game ($0.25) | 2/2 | Tuten (MVP 1.5x), Lawrence, Pickens, P. Washington, Aubrey (K), Jaguars DST | | | 73.09 | 27,036 of 43,113 | $0.00 | -$0.25 |
-| 16 (Fri Dec 25) | $15K Fri Pooch Punt In A Pear Tree ($0.05) | 1/1 | Love, Coleman, K. Williams, Golden, Burden, Kupp, Loveland (TE), Watson (FLEX, WR), Seahawks DST | | | 71.16 | 253,107 of 259,740 | $0.00 | -$0.05 |
+| 16 (Fri Dec 25) | $15K Fri Pooch Punt In A Pear Tree ($0.05) | 1/1, free | Love, Coleman, K. Williams, Golden, Burden, Kupp, Loveland (TE), Watson (FLEX, WR), Seahawks DST | | | 71.16 | 253,107 of 259,740 | $0.00 | $0.00 |
 
 \* Week 16's seven Pooch Punt entries: one was free (which one isn't in the export), six cost $0.05: cost $0.30, won $0.45, net +$0.15.
 
@@ -63,9 +63,9 @@ winner 133.37 with McCaffrey MVP). 2/2 = 49ers DST MVP + McCaffrey, Purdy, Kittl
 suggestion): 84.68, rank 88,841, $0. TNF total: cost $0.10, won $0.10, net $0.00. Single-game entries are tallied
 separately from the main-slate own lineups and are not in the running total.
 
-Week 16 (docs/week16_review.md): 15 entries, cost $2.10, won $1.45, net -$0.65. Matched by name in all four exports. The
+Week 16 (docs/week16_review.md): 15 entries, cost $2.05, won $1.45, net -$0.60. Matched by name in all four exports. The
 seven Pooch Punt lineups averaged 111.1 (field 110.4, cash line 110.74), 4 cashed; the model's 20 averaged 124.0. Five of
-the seven were also in the $0.25 Hail Mary (cash line 120.64, 1 cashed). Friday's $0.05 is assumed paid; its export is in
+the seven were also in the $0.25 Hail Mary (cash line 120.64, 1 cashed). Friday's entry was free (Doug, Dec 28); its export is in
 `data/2026-w15/raw/138331-282146502.csv`.
 
 ## NFL own-entries total (through week 16)
@@ -74,13 +74,13 @@ the seven were also in the $0.25 Hail Mary (cash line 120.64, 1 cashed). Friday'
 |---|---|---|---|---|
 | Weeks 6-8 (free; from the week reviews) | 3 | $0.00 | $0.20 | +$0.20 |
 | Weeks 9-14 (free) | 6 | $0.00 | $0.20 | +$0.20 |
-| Week 15 Pooch Punt (one counted as free, one as $0.05; Doug to confirm) | 2 | $0.05 | $0.10 | +$0.05 |
+| Week 15 Pooch Punt (one free, one paid $0.05: which is which **unconfirmed**; Doug isn't sure, Dec 28) | 2 | $0.05 | $0.10 | +$0.05 |
 | Week 15 TNF single game | 2 | $0.10 | $0.10 | $0.00 |
 | Week 16 Sunday Pooch Punt | 7 | $0.30 | $0.45 | +$0.15 |
 | Week 16 Sunday Hail Mary | 5 | $1.25 | $0.50 | -$0.75 |
 | Week 16 SNF single game | 2 | $0.50 | $0.50 | $0.00 |
-| Week 16 Friday (Dec 25) | 1 | $0.05 | $0.00 | -$0.05 |
-| **Total** | **28** | **$2.25** | **$2.05** | **-$0.20** |
+| Week 16 Friday (Dec 25), free | 1 | $0.00 | $0.00 | $0.00 |
+| **Total** | **28** | **$2.20** | **$2.05** | **-$0.15** |
 
 NFL only. The NBA repo keeps its own file; the two are never added together. The $0.25 Hail Mary entries of weeks 5 and 7 were
 counted in the model's running total at the time and are not here.

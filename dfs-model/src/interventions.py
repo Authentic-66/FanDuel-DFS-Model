@@ -11,7 +11,7 @@ Per week, against the as-built entry (weeks/<week>/entry_20/upload.csv = top 20 
    shared players); an entry_20 lineup with no edit and not kept = cancelled (saves the fee, loses what it would
    have won); anything else not in an entry folder = his own lineup (the free entry: docs/my_own_lineups.md).
 Every lineup is graded exactly as in paper_results.py (ranked against the whole export, ties split, week's prize
-table). Gain = with his intervention minus without. Writes docs/interventions.csv and docs/interventions.md."""
+table). After a Sunday rerun, entry, build and caps are the uploaded run's (dfs/runs.py). Gain = with his intervention minus without. Writes docs/interventions.csv and docs/interventions.md."""
 import csv
 import glob
 import os
@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 import paper_results as P
-from dfs import config
+from dfs import config, runs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIRST = '2026-w13'
@@ -52,7 +52,8 @@ def nocaps(week, cfg):
             del args[k:k + 2]
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run([sys.executable, os.path.join(HERE, 'optimize.py'), '--week', week.name] + args +
-                               ['--no-player-caps', '--subdir', tmp], cwd=HERE, capture_output=True, text=True)
+                               ['--no-player-caps', '--subdir', tmp] +
+                               (['--run', week.run] if week.run else []), cwd=HERE, capture_output=True, text=True)
             if r.returncode:
                 raise SystemExit(f'{week.name}: uncapped rebuild failed\n{r.stdout[-2000:]}{r.stderr[-2000:]}')
             up, proj = rows(os.path.join(tmp, 'upload.csv')), pd.read_csv(os.path.join(tmp, 'readable.csv')).Proj
@@ -91,7 +92,8 @@ def classify(mine, entry, others):
 
 
 def week_rows(w):
-    week = config.current_week(w)
+    main_week = config.current_week(w)
+    week = config.current_week(w, runs.uploaded_run(main_week))
     cfg = config.load_config(week)
     ep = os.path.join(week.out, 'entry_20', 'upload.csv')
     if not os.path.exists(ep):
@@ -118,7 +120,9 @@ def week_rows(w):
         add('caps (full 150, paper)', len(build), g(build), g(lps))
     else:
         out.append(dict(week=w, item='caps (top 20)', lineups=0, gain=0.0, note='no caps'))
-    others = [x for f in glob.glob(os.path.join(week.out, 'entry_*', 'upload.csv')) if f != ep for x in rows(f)]
+    folders = [f for pat in (('entry_*',), ('run_*', 'entry_20'))
+               for f in glob.glob(os.path.join(main_week.out, *pat, 'upload.csv'))]
+    others = [x for f in folders if os.path.normpath(f) != os.path.normpath(ep) for x in rows(f)]
     edits, cancelled, own = classify(kept(week, cfg['contest']['user']), entry, others)
     if edits:
         add('hand edits', len(edits), g([b for _, b in edits]), g([a for a, _ in edits]))

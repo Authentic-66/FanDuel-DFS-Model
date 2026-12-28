@@ -8,13 +8,14 @@ and thinks in those terms: fundamentals model + market/public overlay, calibrati
 **Current state (Dec 28): weeks 13-18 plan: section 'WEEKS 13-18'. ENTRY = median70_injcap top 20 ($1; `[entry] build =
 "median70"` in weeks 15-18 week.toml = folder median70/). Week 16 graded (docs/week16_review.md): $2.05 won, +$1.05,
 **running total -$10.66** (export is the record). Entry stays median70_injcap for weeks 17-18; Ewers-style named-starter
-default (<3-game QBs) held until after week 18. Doug's own entries: docs/my_own_lineups.md, NFL total 28 entries, -$0.20
-(match his name in EVERY export in raw/, also the previous week's raw/: Friday's Dec 25 export was in w15). Open: which of
-his 2 own week-15 Pooch Punt lineups was free. Doug runs Friday / Sunday himself (docs/commands.md); one set a week.
+default (<3-game QBs) held until after week 18. Doug's own entries: docs/my_own_lineups.md, NFL total 28 entries, -$0.15
+(match his name in EVERY export in raw/, also the previous week's raw/: Friday's Dec 25 export was in w15). Week 15's two own Pooch
+Punt lineups stay one free / one paid, unconfirmed (Doug isn't sure; don't change totals). Doug runs Friday / Sunday himself (docs/commands.md); one set a week.
 Dec 28 fixes: weekly.py builds the entry set first; a paper set that can't fill 150 stops short, one that fails is reported
 (never stops the run); teams in `[status.starting_qb]` get one "starting QB calls" line, no starter checks.
-**A Sunday rerun after his upload overwrites the paper sets** (only entry_20 is copied aside): check file times against
-entry_20 before grading. Week 16's six overwritten sets were rebuilt for 8:04 (review section 2; the 10:57 sets are in
+**Sunday reruns (src/dfs/runs.py):** a rerun first moves the previous run to weeks/<week>/run_<HHMM>/ (start time);
+entry_20/stage.txt `uploaded:` = the first Sunday run unless Doug says otherwise (`weekly.py --week <w> --uploaded
+<HHMM>|latest`); paper_results.py + interventions.py grade that run and warn if the export fits another run better. Week 16's six overwritten sets were rebuilt for 8:04 (review section 2; the 10:57 sets are in
 weeks/2026-w16/rerun_1057/).**
 
 ## Contest scoring (FanDuel, verified from contest rules screenshot)

@@ -4,16 +4,15 @@ rebuilt ones (Nov 16; adapted from weeks/2026-w10/edit_entries_build.py).
     python src/edit_entries.py --week 2026-w11 --template data/2026-w11/<FanDuel edit-entries file>.csv
 
 --template: the file from the contest's edit-entries page (header starts entry_id,contest_id,...).
---uploaded: the folder holding what was uploaded (default: the newest weeks/<week>/entry_20_<HHMM>/, which
-weekly.py --stage sunday saves before it rebuilds). New lineups: weeks/<week>/entry_20/upload.csv.
+--uploaded: the folder holding what was uploaded (default: the run entry_20/stage.txt records as uploaded, archived in
+weeks/<week>/run_<HHMM>/entry_20/ by the rerun). New lineups: weeks/<week>/entry_20/upload.csv.
 Entries whose lineup is not one of the uploaded ones (e.g. a free entry) are left untouched.
 Writes weeks/<week>/entry_20/edit_entries.csv (upload it on the edit-entries page) and checks it."""
 import argparse
 import csv
-import glob
 import os
 
-from dfs import config, data, optimize as opt
+from dfs import config, data, optimize as opt, runs
 
 SLOTS = ['QB', 'RB', 'RB', 'WR', 'WR', 'WR', 'TE', 'FLEX', 'DEF']
 
@@ -26,9 +25,11 @@ def main():
     a = ap.parse_args()
     week = config.current_week(a.week)
     cfg = config.load_config(week)
-    up_dir = a.uploaded or max(glob.glob(os.path.join(week.out, 'entry_20_*')), key=os.path.getmtime, default='')
-    if not up_dir:
-        raise SystemExit('no entry_20_<HHMM>/ folder: give --uploaded <folder with the uploaded upload.csv>')
+    run = runs.uploaded_run(week)
+    if not a.uploaded and not run:
+        raise SystemExit('the run in entry_20/ is the one recorded as uploaded: rerun weekly.py first, or give --uploaded '
+                         '<folder with the uploaded upload.csv>')
+    up_dir = a.uploaded or os.path.join(week.out, run, 'entry_20')
     _, old = opt.read_upload(os.path.join(up_dir, 'upload.csv'))
     _, new = opt.read_upload(os.path.join(week.out, 'entry_20', 'upload.csv'))
     rows = list(csv.reader(open(a.template, newline='', encoding='utf-8-sig')))
@@ -76,7 +77,8 @@ def main():
             err.append(f'{rows[i][0]}: held-out player {bad}')
     if err:
         raise SystemExit('INVALID, do not upload:\n' + '\n'.join(err))
-    print(f'{changed} of {len(plan)} entries change. Upload {out} on the contest\'s edit-entries page.')
+    print(f'{changed} of {len(plan)} entries change. Upload {out} on the contest\'s edit-entries page,\n'
+          f'then record it: python src/weekly.py --week {week.name} --uploaded latest')
 
 
 if __name__ == '__main__':
