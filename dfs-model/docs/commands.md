@@ -54,9 +54,12 @@ graded on paper. The commands and the entry file path are the same as in weeks 1
 - The model warnings (after `--- model.py ---`), especially **a team with no starting QB** or the wrong starter.
   Fix it in `week.toml` under `[status.starting_qb]` (e.g. `SEA = "Drew Lock"`, exact FanDuel name) and rerun with
   `--keep-list --no-fetch`. A team with no starting QB gets 0 stacks.
+- `starting QB calls: ...`: the teams you named in `[status.starting_qb]`. They get no starter checks (Dec 28).
 - `--- rule check ---`: every set `0 problems`. "N under $59,500" is allowed (salary-floor fallback).
-- **If `median70_v2_low2` (a paper set from week 15) fails with "no stack team left"** (the cap left too few lineups): in
-  `week.toml` add `[optimizer.low_own]` with `max = 3` and rerun with `--keep-list --no-fetch` (it never happened in weeks 5-12).
+- `STOPPED SHORT: 149 of 150 lineups (no stack team left ...)`: the slate can't fill that set under the caps (small
+  slates; week 16's no-draw). Nothing to do: it is kept and graded with the lineups it has. `NOT BUILT, paper set only`
+  or `PROBLEM in <set> (paper set, not entered)`: also fine to upload; tell Claude on Monday. The entry build runs first
+  and only its own problems stop the run (Dec 28).
 - If the run stops with `INVALID` or `FAILED`, don't upload anything. The message says which step. Lines not yet
   posted for a game: rerun later, or add `--keep-lines` to keep the existing `lines.csv`.
 
@@ -91,7 +94,7 @@ graded on paper. The commands and the entry file path are the same as in weeks 1
   (week 13: `"Sam Laporta"` = LaPorta; that cap was silently ignored). Fix the spelling and rerun. Names in
   `[shadow]` / `[pool]` only warn.
 - `CHECK:` lines after model.py, repeated at the end under `=== N CHECK(S) BEFORE UPLOAD ===`:
-  - a team whose starting QB isn't its highest-salaried QB still on the list, or isn't last week's starter (week 13:
+  - (teams not named in `[status.starting_qb]`) a team whose starting QB isn't its highest-salaried QB still on the list, or isn't last week's starter (week 13:
     Mac Jones $6,700 over Purdy $8,300). If the other QB starts: `[status.starting_qb] TEAM = "Name"`.
   - a team with no starting QB (0 stacks).
   - Sunday only: the list saved before 10:30, no `NA` tags on it (inactives not posted yet), or 3+ players projected

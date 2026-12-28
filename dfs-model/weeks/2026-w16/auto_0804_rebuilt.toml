@@ -1,0 +1,62 @@
+[status]
+out = [
+  "Bijan Robinson",  # FanDuel NA = inactive
+  "Bucky Irving",  # FanDuel NA = inactive
+  "Lamar Jackson",  # FanDuel IR, 4.8 targets + carries a game
+  "Drake London",  # FanDuel NA = inactive
+  "Tyler Shough",  # FanDuel NA = inactive
+  "Carnell Tate",  # FanDuel O
+  "Mike Evans",  # FanDuel O
+  "Mason Rudolph",  # FanDuel NA = inactive
+  "Kedon Slovis",  # FanDuel NA = inactive
+  "Deebo Samuel Sr.",  # FanDuel O
+  "Tyler Huntley",  # FanDuel IR, 4.7 targets + carries a game
+  "Deshaun Watson",  # FanDuel IR, 6.3 targets + carries a game
+  "Michael Penix Jr.",  # FanDuel IR, 3.3 targets + carries a game
+  "Drake Maye",  # FanDuel O
+  "Tre' Harris",  # FanDuel NA = inactive
+  "TreVeyon Henderson",  # FanDuel IR, 9.8 targets + carries a game
+  "Pat Freiermuth",  # FanDuel NA = inactive
+  "Rashod Bateman",  # FanDuel IR, 3.5 targets + carries a game
+  "Michael Mayer",  # FanDuel O
+  "Darren Waller",  # FanDuel NA = inactive
+  "Barion Brown",  # FanDuel NA = inactive
+  "Jalen Reagor",  # FanDuel NA = inactive
+  "CJ Donaldson",  # FanDuel IR, 4.0 targets + carries a game
+  "Chimere Dike",  # FanDuel IR, 3.1 targets + carries a game
+  "Wan'Dale Robinson",  # FanDuel IR, 6.1 targets + carries a game
+  "Tyquan Thornton",  # FanDuel IR, 3.8 targets + carries a game
+  "A.J. Brown",  # FanDuel IR, 6.5 targets + carries a game
+  "Brenen Thompson",  # FanDuel IR, 3.0 targets + carries a game
+  "Malik Washington",  # FanDuel IR, 6.4 targets + carries a game
+  "Kendrick Bourne",  # FanDuel IR, 5.4 targets + carries a game
+  "Michael Wilson",  # FanDuel IR, 10.1 targets + carries a game
+  "De'Von Achane",  # FanDuel IR, 15.3 targets + carries a game
+  "Tyjae Spears",  # FanDuel IR, 5.7 targets + carries a game
+  "Kenny Gainwell",  # FanDuel IR, 8.8 targets + carries a game
+]
+questionable = [
+  "Rhamondre Stevenson",
+  "Tommy DeVito",
+  "Jalen Coker",
+  "David Njoku",
+  "Kimani Vidal",
+]
+
+[stacks.weights]
+LV = 23
+NO = 20
+SF = 18
+TEN = 17
+LAC = 15
+BAL = 14
+CAR = 13
+KC = 13
+TB = 12
+NYJ = 11
+CLE = 8
+PIT = 8
+MIA = 6
+ARI = 6
+NE = 6
+ATL = 5

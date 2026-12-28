@@ -5,14 +5,17 @@ Doug's FanDuel NFL DFS model for the **Sunday main-slate "Pooch Punt"** GPP ($0.
 guaranteed overlay). Goal: maximize chance of top finishes, not average score. Built in a claude.ai chat Sept 30–Oct 4 2026
 (Phase 1); this repo is where Phase 2 happens. Doug also runs a Benter-style horse racing model (separate repo, Authentic-66)
 and thinks in those terms: fundamentals model + market/public overlay, calibration, backtesting.
-**Current state (Dec 21): weeks 13-18 plan: section 'WEEKS 13-18'. ENTRY from week 15 = median70_injcap top 20 ($1;
-`[entry] build = "median70"` in weeks 15-18 week.toml = folder median70/; weeks 13-14 entered median70_v2_low2; weekly.py
-now prints the full build name). Week 15 graded (docs/week15_review.md): -$0.01 (export $0.99; Doug said $1.08),
-**running total -$11.71.** Doug (Dec 21): export is the record; entry stays median70_injcap weeks 16-18; Ewers-style
-named-starter default (<3-game QBs) held until after week 18. Open: which of his 2 own week-15 Pooch Punt lineups was free
-(he checks his account history CSV). TNF graded: 2 hand-built entries, $0.10 in, $0.10 won. Doug runs Friday / Sunday himself (docs/commands.md); one set
-a week. Paper-only `injcap_top20cap` graded in paper_results.py. From week 15: named no-data starting QB keeps the
-warning's projection; upload summary lists active no-data players at 7+ ("projected 0, check before upload").**
+**Current state (Dec 28): weeks 13-18 plan: section 'WEEKS 13-18'. ENTRY = median70_injcap top 20 ($1; `[entry] build =
+"median70"` in weeks 15-18 week.toml = folder median70/). Week 16 graded (docs/week16_review.md): $2.05 won, +$1.05,
+**running total -$10.66** (export is the record). Entry stays median70_injcap for weeks 17-18; Ewers-style named-starter
+default (<3-game QBs) held until after week 18. Doug's own entries: docs/my_own_lineups.md, NFL total 28 entries, -$0.20
+(match his name in EVERY export in raw/, also the previous week's raw/: Friday's Dec 25 export was in w15). Open: which of
+his 2 own week-15 Pooch Punt lineups was free. Doug runs Friday / Sunday himself (docs/commands.md); one set a week.
+Dec 28 fixes: weekly.py builds the entry set first; a paper set that can't fill 150 stops short, one that fails is reported
+(never stops the run); teams in `[status.starting_qb]` get one "starting QB calls" line, no starter checks.
+**A Sunday rerun after his upload overwrites the paper sets** (only entry_20 is copied aside): check file times against
+entry_20 before grading. Week 16's six overwritten sets were rebuilt for 8:04 (review section 2; the 10:57 sets are in
+weeks/2026-w16/rerun_1057/).**
 
 ## Contest scoring (FanDuel, verified from contest rules screenshot)
 - Pass yd 0.04, pass TD 4, INT -1; rush/rec yd 0.1; rush/rec/return TD 6; reception 0.5 (half PPR); fumble lost -2; 2-pt 2.
@@ -890,7 +893,7 @@ players at 7+ as "projected 0, check before upload" (display only). tests: test_
 optional) + at most 2 players (DST included) projected under 5% owned. `[optimizer.low_own]` (off; on by `optimize.py
 --low-own-cap`), `[entry]` build / n in defaults.toml (weeks 11-12 pin flex_shadow), `weekly.py` builds and checks it, entry path unchanged
 (`weeks/<week>/entry_20/upload.csv`). Plain median70_v2 and every other set still built and graded on paper
-(`paper_results.py`). No other rule changes through week 18 (bug fixes only). If the capped build stalls: week.toml `[optimizer.low_own] max = 3`.
+(`paper_results.py`). No other rule changes through week 18 (bug fixes only). If a paper build stalls it stops short by itself (Dec 28).
 Weeks 11-12 results loaded (`results_*.csv`, field_size), so projected ownership trains on weeks 4-12. **Automated (Nov 30):
 `paper_results.py` loads each new week's export itself** (convert_results.convert, field_size filled, stops if the export is in the wrong
 week's folder; `--rebuild <week>` reloads), so Doug needs no session. **Configs for weeks 13-18 all exist** (trades carried, calls
@@ -899,12 +902,12 @@ After week 18: v2 vs flex shadow on paper.
 **Week 15 TNF one-off (Dec 17, SF@LAC single game, MVP 1.5x pts / 1.5x salary + 5 AnyFLEX, $60K, per contest rules; K and DST eligible):** Doug's
 hand-built entry, not a model entry; projections `weeks/2026-w15/tnf/` (`tnf_proj.py`, in-process, week configs untouched).
 After the game: add his entry to docs/my_own_lineups.md as a hand-built single-game entry (not in the running total).
-**Week 14 pickup DONE Dec 14 (docs/week14_review.md). Next session = week-15 export, Mon Dec 21 or later, same steps:** (1) `paper_results.py` loads it (check
+**Week 16 pickup DONE Dec 28 (docs/week16_review.md). Next session = week-17 export, Mon Jan 4 or later, same steps:** (1) `paper_results.py` loads it (check
 results_*.csv, field_size) and writes docs/paper_results.md AND docs/interventions.md (rebuilds the entry build without his
 caps once, ~1 min); (2) reconcile his kept entries from the export (Won column per entry) against `entry_20/upload.csv`:
 as built / his hand edits / cancelled / his own free entry; report each group's cost, won, net and the week total; ONE set
 a week; from week 15 the entry is injcap (interventions' no-caps file = `paper/median70_nocaps.csv`); (3) report the interventions tally (caps + hand edits vs without, running total) and injcap vs
-injcap_top20cap vs v2_low2 (top-20 $ per week); (4) update the running total (-$11.71 after week 15) and `docs/my_own_lineups.md`; (5) commit
+injcap_top20cap vs v2_low2 (top-20 $ per week); (4) update the running total (-$10.66 after week 16) and `docs/my_own_lineups.md`; (5) commit
 when he says so. Note any Sunday guard CHECK lines he hit (weekly.py output). Expect big weekly swings: do not propose
 changes off one week.
 **Week 13 pickup (DONE Dec 8):** entries checked against entry_20 + entry_20b, second set graded separately; see the result below.

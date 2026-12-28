@@ -1,0 +1,49 @@
+median-70 shadow: objective = median sim score, cap 105, overlap 7; -> median70
+median-70 v3 (repeats); -> median70_v3
+stack allocation: PIT cannot be stacked again; 6 lineup(s) reallocated
+stack allocation: NE cannot be stacked again; 5 lineup(s) reallocated
+salary floor $59,500: 0 lineup(s) used cap relief (up to 107), 2 solve(s) without the floor
+v3 repeats: 105 distinct, top 45 twice
+Empty DataFrame
+Columns: [Player, Lineups, Review]
+Index: []
+Stack
+LV     38
+NO     34
+BAL    18
+TEN    17
+SF     12
+CAR    10
+LAC    10
+CLE     6
+TB      5
+           Player  Lineups
+     Brock Bowers      137
+     Tony Pollard      101
+      Chris Olave      100
+    Ashton Jeanty       99
+Tetairoa McMillan       76
+      Sean Tucker       60
+      Zay Flowers       59
+    New York Jets       56
+
+Stacks vs field (CHALK = QB projected >= 10% owned; Leverage < 1 = we are chalkier than the field):
+Team  Our_share_pct  Field_QB_own                              Top_receivers  Receiver_own Chalk  Leverage
+  SF            9.2         19.55         George Kittle 13%, Keenan Allen 4%          16.4 CHALK      0.47
+ CAR            6.7         10.37    Tetairoa McMillan 25%, Tommy Tremble 3%          27.5 CHALK      0.65
+  LV           11.8          9.82           Brock Bowers 31%, Tre Tucker 10%          41.1            1.20
+  KC            6.7          8.95            Travis Kelce 6%, Rashee Rice 5%          11.4            0.75
+ TEN            8.7          7.63         Elic Ayomanor 7%, Calvin Ridley 4%          11.0            1.14
+  NO           10.3          7.59          Chris Olave 26%, Devaughn Vele 7%          33.0            1.36
+ BAL            7.2          6.82           Zay Flowers 25%, Ja'Kobi Lane 4%          29.0            1.06
+ LAC            7.7          6.28      Ladd McConkey 9%, Quentin Johnston 6%          15.3            1.23
+ NYJ            5.6          4.17     Garrett Wilson 13%, Omar Cooper Jr. 7%          20.1            1.34
+  TB            6.2          4.12          Emeka Egbuka 7%, Ted Hurst III 4%          11.2            1.50
+ CLE            4.1          3.92 KC Concepcion Jr. 6%, Harold Fannin Jr. 5%          11.2            1.05
+ MIA            3.1          2.88     Caleb Douglas 6%, Kevin Coleman Jr. 2%           8.5            1.08
+ ATL            2.6          1.92         Jahan Dotson 4%, Kyle Pitts Sr. 2%           6.1            1.35
+ ARI            3.1          1.07         Trey McBride 11%, Reggie Virgil 7%          18.2            2.90
+ PIT            4.1           NaN           DK Metcalf 6%, Germie Bernard 4%           9.9             NaN
+  NE            3.1           NaN        Mack Hollins 5%, DeMario Douglas 4%           9.0             NaN
+
+Mean lineup projected ownership: 151%

@@ -4,7 +4,8 @@
    (FanDuel: LaPorta) was silently ignored as a player_cap in week 13. Calls that change lineups -> error; record-only
    lists ([shadow], [pool]) -> warning.
 2. qb_warnings: a team's model starter that is not its highest-salaried QB still on the list (not O / D / IR / NA),
-   or not last week's starter (week 13: Mac Jones $6,700 flagged over Purdy $8,300).
+   or not last week's starter (week 13: Mac Jones $6,700 flagged over Purdy $8,300). Teams Doug named in
+   [status.starting_qb] skip both (Doug, Dec 28): one line, "starting QB calls: ..." (qb_calls), instead.
 3. tag_warnings (Sunday): the FanDuel list downloaded before 10:30 (local time), no NA tags yet (official inactives
    not posted), or 3+ players projected 10+ still Q.
 4. entry_summary: what is about to be uploaded (QBs, stacks, capped players, Doug's calls), printed last.
@@ -67,8 +68,15 @@ def unknown_names(wk, slate):
     return errors, warnings
 
 
-def qb_warnings(proj, raw, prev_proj=None):
-    """proj.csv (StartingQB), FanDuel list (raw, str), last week's proj.csv or None -> warning lines."""
+def qb_calls(status):
+    """One line with Doug's [status.starting_qb] calls, or None if he named nobody."""
+    named = status.get('starting_qb') or {}
+    return 'starting QB calls: ' + ', '.join(f'{t} {n}' for t, n in named.items()) if named else None
+
+
+def qb_warnings(proj, raw, prev_proj=None, named=()):
+    """proj.csv (StartingQB), FanDuel list (raw, str), last week's proj.csv or None -> warning lines. named = teams in
+    [status.starting_qb]: Doug made the call, so no higher-paid-QB / last-week check (no starter at all is still said)."""
     out = []
     qbs = raw[raw.Position == 'QB'].copy()
     qbs['Salary'] = qbs.Salary.astype(int)
@@ -83,6 +91,8 @@ def qb_warnings(proj, raw, prev_proj=None):
         top = on[on.Team == team].sort_values('Salary', ascending=False)
         if s.empty:
             out.append(f'{team}: no starting QB flagged (0 stacks) - set [status.starting_qb] if someone starts')
+            continue
+        if team in named:
             continue
         name, sal = s.Name.iloc[0], int(s.Salary.iloc[0])
         if len(top) and int(top.Salary.iloc[0]) > sal:
@@ -131,8 +141,8 @@ def entry_summary(sel, cfg, full_exposure=None, proj=None):
     st = cfg['status']
     if st.get('active'):
         lines.append('cleared ([status] active): ' + ', '.join(st['active']))
-    if st.get('starting_qb'):
-        lines.append('starting QB calls: ' + ', '.join(f'{t} {n}' for t, n in st['starting_qb'].items()))
+    if qb_calls(st):
+        lines.append(qb_calls(st))
     if proj is not None and 'NoDataProj' in proj:
         nd = proj[proj.NoData.fillna(False).astype(bool)]
         named = nd[(nd.Pos == 'QB') & nd.Name.isin(set(st.get('starting_qb', {}).values())) & (nd.Proj > 0)]

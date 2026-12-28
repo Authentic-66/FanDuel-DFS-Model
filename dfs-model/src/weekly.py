@@ -17,6 +17,8 @@ Steps (stops on any problem):
  6. Rule check of every set (slots, salary, out / Q / red players, duplicates; repeats only in v3; low-owned cap).
  7. ENTRY = the 20 highest-projected lineups of the [entry] build (weeks 13-14: median70_v2_low2; weeks 15-18: median70 = injcap, week.toml) -> weeks/<week>/entry_20/upload.csv (+ readable.csv,
     exposure.csv). Friday's is a preview. On Sunday an earlier Sunday entry is copied to entry_20_<HHMM>/ first.
+The entry build runs first. A paper set never stops the run (Doug, Dec 28): one the slate can't fill stops short, one that
+fails is reported, its files are removed and the run carries on. Problems in the entry build still stop it.
 Guards (Doug, Dec 8; src/dfs/guards.py): a name in week.toml that is not on the slate stops the run (before model.py);
 starting-QB and (Sunday) stale-tag warnings print after model.py and again at the end with a summary of the entry.
 Late news after uploading: edit week.toml (see docs/commands.md), rerun --stage sunday --keep-list, then
@@ -71,6 +73,56 @@ def run(args, log=None):
         print(r.stdout[-3000:], r.stderr[-3000:])
         raise SystemExit(f'FAILED: {" ".join(args)}')
     return r.stdout
+
+
+def clear_set(week, folder):
+    """Remove a failed set's files, so an earlier run's lineups are not graded as this run's."""
+    for f in ('upload.csv', 'readable.csv', 'exposure.csv', 'stacks.csv', 'projections.csv'):
+        p = os.path.join(week.out, folder, f)
+        if os.path.exists(p):
+            os.remove(p)
+
+
+def build_sets(week, jobs, build, n_entry):
+    """Run every set: the entry build first and alone (any failure, or fewer than n_entry lineups, stops the run), then
+    the paper sets, which never stop it. -> (folders built, note lines for sets that stopped short or failed)."""
+    log = lambda folder: os.path.join(week.out, f'build_log_{folder or "model"}.txt')
+    built, notes = [], []
+
+    def one(job):
+        folder, args = job
+        try:
+            return folder, run(['optimize.py', '--week', week.name] + args, log(folder)), None
+        except (Exception, SystemExit) as e:
+            if folder == build:
+                raise
+            return folder, '', e
+
+    def report(folder, txt, err):
+        name = folder or 'model (main folder)'
+        if err is not None:
+            clear_set(week, folder)
+            notes.append(f'{name}: NOT BUILT, paper set only, the run continues ({err}; log: {log(folder)})')
+            print('  WARNING', notes[-1])
+            return
+        built.append(folder)
+        print(f'  built {name}')
+        for line in txt.splitlines():
+            if line.startswith('STOPPED SHORT'):
+                notes.append(f'{name}: {line}')
+                print('    ' + line)
+
+    first = [j for j in jobs if j[0] == build]
+    if not first:
+        raise SystemExit(f'[entry] build = "{build}" is not one of the sets')
+    report(*one(first[0]))
+    got = len(opt.read_upload(os.path.join(week.out, build, 'upload.csv'))[1])
+    if got < n_entry:
+        raise SystemExit(f'entry build {build_label(build)}: only {got} lineups, {n_entry} needed; nothing to upload')
+    with ThreadPoolExecutor(3) as ex:
+        for r in ex.map(one, [j for j in jobs if j[0] != build]):
+            report(*r)
+    return built, notes
 
 
 def toml_list(name, items, notes):
@@ -257,7 +309,10 @@ def main():
     # guards 2-3: starting QBs, stale Sunday tags
     proj = pd.read_csv(week.proj)
     prev = os.path.join(week.root, 'weeks', f'{week.name[:-2]}{week.number - 1:02d}', 'proj.csv')
-    alerts = guards.qb_warnings(proj, raw, pd.read_csv(prev) if os.path.exists(prev) else None)
+    if guards.qb_calls(cfg['status']):
+        print(guards.qb_calls(cfg['status']))
+    alerts = guards.qb_warnings(proj, raw, pd.read_csv(prev) if os.path.exists(prev) else None,
+                                cfg['status'].get('starting_qb', {}))
     if a.stage == 'sunday':
         alerts += guards.tag_warnings(week.fd_players if a.keep_list else new, raw, proj, cfg['status']['questionable'])
     for line in alerts:
@@ -265,24 +320,18 @@ def main():
     jobs = [('', [])] + SETS + ([('pool', ['--pool'])] if any(cfg.get('pool', {}).get(p) for p in
                                                              ('QB', 'RB', 'WR', 'TE', 'DST')) else [])
     print(f'\n--- building {len(jobs)} sets (a few minutes) ---')
-
-    def one(job):
-        folder, args = job
-        log = os.path.join(week.out, f'build_log_{folder or "model"}.txt')
-        run(['optimize.py', '--week', week.name] + args, log)
-        return folder
-    with ThreadPoolExecutor(3) as ex:
-        for folder in ex.map(one, jobs):
-            print(f'  built {folder or "model (main folder)"}')
+    build = cfg['entry']['build']
+    built, set_notes = build_sets(week, jobs, build, cfg['entry']['n'])
     # 6. checks
     print('\n--- rule check ---')
-    probs = check_sets(week, cfg, [j[0] for j in jobs])
-    if probs:
-        for f, b in probs.items():
-            print(f'PROBLEM in {f or "model"}:', *b, sep='\n  ')
+    probs = check_sets(week, cfg, built)
+    for f, b in probs.items():
+        print(f'PROBLEM in {f or "model"}{"" if f == build else " (paper set, not entered)"}:', *b, sep='\n  ')
+        if f != build:
+            set_notes.append(f'{f or "model"}: rule problems, see PROBLEM above')
+    if build in probs:
         raise SystemExit('INVALID: do not upload; fix and rerun')
     # 7. entry
-    build = cfg['entry']['build']
     sel, names = entry(week, a.stage, build, cfg['entry']['n'])
     print(f'\n=== ENTRY ({"PREVIEW, do not upload" if a.stage == "friday" else "upload this"}): '
           f'{os.path.join(week.out, ENTRY_DIR, "upload.csv")} ===')
@@ -292,6 +341,8 @@ def main():
     full = os.path.join(week.out, build, 'exposure.csv')
     for line in guards.entry_summary(sel, cfg, pd.read_csv(full) if os.path.exists(full) else None, proj):
         print(line)
+    if set_notes:
+        print('\nsets short / not built / with problems:', *set_notes, sep='\n  ')
     if alerts:
         print(f'\n=== {len(alerts)} CHECK(S) BEFORE UPLOAD ===', *alerts, sep='\n  ')
     else:

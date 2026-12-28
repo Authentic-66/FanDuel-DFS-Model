@@ -1,0 +1,2 @@
+sunday 2026-12-27 08:04
+build: median70_injcap (median-70, injury-promoted players capped at 45 of 150; folder median70/)

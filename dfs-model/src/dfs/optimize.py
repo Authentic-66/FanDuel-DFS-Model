@@ -229,6 +229,7 @@ def solve_lineup(df, obj, team, rule, cap, use, forced, prior_lineups, roster, o
     return picked()
 
 
+SHORT = {}   # {'built', 'wanted', 'reason'} when the last build_lineups() stopped short of n_lineups
 FLOOR_LOG = {'relief': 0, 'no_floor': 0}   # lineups that needed cap relief / were built without the floor (last run)
 
 
@@ -273,7 +274,11 @@ def build_lineups(df, sims, cfg, pool_mode=None):
     """Returns (lineups as lists of df index, exposure counts).
     pool_mode (Doug's pool mode, dfs/pool.py): dict(members = df indices in the pool, max_filler = players allowed from
     outside it per lineup, cap = exposure cap for pool players at the standing cap, mult = objective multiplier per row).
-    None = the normal model, unchanged."""
+    None = the normal model, unchanged.
+    A set the slate can't fill (no stack team left, or no feasible lineup) stops short: the lineups built so far are
+    returned, SHORT says why and a STOPPED SHORT line is printed (week 16: no-draw, slot 150 of an 8-game slate). It
+    still raises with no lineup at all, and in pool mode (pool.build adds its own advice)."""
+    SHORT.clear()
     opt, prefs, stacks = cfg['optimizer'], cfg['prefs'], cfg['stacks']
     if opt.get('rb_stack_pieces'):  # [optimizer] rb_stack_pieces: every pool RB counts as a stack piece, as if named in
         rbs = set(df.Name[df.Pos == 'RB']) - set(df.Name[df.Pos != 'RB'])     # [stacks] extra_receivers
@@ -338,6 +343,13 @@ def build_lineups(df, sims, cfg, pool_mode=None):
     te_flex_used = 0
     FLOOR_LOG.update(relief=0, no_floor=0)
     lineups, draw, tries = [], 0, 0
+
+    def stop_short(why):
+        if pool_mode is not None or not lineups:
+            raise RuntimeError(f'{why}; stacks built so far: {stacks_built(df, lineups)}')
+        SHORT.update(built=len(lineups), wanted=n, reason=why)
+        print(f'STOPPED SHORT: {len(lineups)} of {n} lineups ({why}; caps are not raised without Doug\'s OK)')
+
     w = opt['mean_weight']
     while len(lineups) < n:
         draw += 1
@@ -362,14 +374,14 @@ def build_lineups(df, sims, cfg, pool_mode=None):
                           te_ok)
         if lp is None:
             if tries > 20 * opt['drop_force_after']:   # e.g. a [optimizer.leverage] max_lineup_own nothing can meet
-                raise RuntimeError(f'no feasible lineup for slot {slot + 1} after {tries} tries; stacks built so far: '
-                                   f'{stacks_built(df, lineups)}')
+                stop_short(f'no feasible lineup for slot {slot + 1} after {tries} tries')
+                break
             if queue is not None and not F:   # nothing forced, so this team can't be stacked any more (caps/overlap):
                 short = queue.count(team)     # hand its remaining lineups to the other teams, again by weight
                 live.pop(team)
                 if not live:
-                    raise RuntimeError(f'no stack team left for slot {slot + 1}; stacks built so far: '
-                                       f'{stacks_built(df, lineups)}')
+                    stop_short(f'no stack team left for slot {slot + 1}')
+                    break
                 queue = [t for t in queue if t != team] + [t for t, k in allocate_stacks(live, short).items()
                                                            for _ in range(k)]
                 print(f'stack allocation: {team} cannot be stacked again; {short} lineup(s) reallocated')
@@ -425,7 +437,7 @@ def read_upload(path):
 
 def outputs(df, sims, lineups, use, cfg):
     """(upload rows, readable DataFrame, exposure DataFrame)."""
-    roster, prefs, n = cfg['roster'], cfg['prefs'], cfg['optimizer']['n_lineups']
+    roster, prefs, n = cfg['roster'], cfg['prefs'], len(lineups)   # n_lineups, or fewer if the build stopped short
     labels = ['QB', 'RB1', 'RB2', 'WR1', 'WR2', 'WR3', 'TE', 'FLEX', 'DEF']
     upload, readable = [], []
     for k, lp in enumerate(lineups):

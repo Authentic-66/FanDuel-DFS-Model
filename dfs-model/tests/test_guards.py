@@ -64,6 +64,21 @@ class QbTest(unittest.TestCase):
         self.assertEqual(len(w), 1)
         self.assertTrue(w[0].startswith('DET: no starting QB'))
 
+    def test_named_starters_print_one_line_not_checks(self):   # Doug, Dec 28 (week 16: PIT, ATL, ARI, MIA named)
+        p, prev = proj({'Mac Jones', 'Hendon Hooker'}), proj({'Brock Purdy', 'Jared Goff'})
+        self.assertEqual(len(guards.qb_warnings(p, RAW, prev)), 4)            # both checks for both teams
+        named = {'SF': 'Mac Jones'}
+        w = guards.qb_warnings(p, RAW, prev, named)
+        self.assertEqual(len(w), 2)                                          # DET, not named, keeps both
+        self.assertTrue(all(x.startswith('DET: ') for x in w))
+        self.assertEqual(guards.qb_calls({'starting_qb': named}), 'starting QB calls: SF Mac Jones')
+        self.assertIsNone(guards.qb_calls({'starting_qb': {}}))
+
+    def test_named_team_with_no_starter_is_still_said(self):
+        w = guards.qb_warnings(proj({'Jared Goff'}), RAW, None, {'SF': 'Mac Jones'})
+        self.assertEqual(len(w), 1)
+        self.assertTrue(w[0].startswith('SF: no starting QB'))
+
 
 class TagTest(unittest.TestCase):
     def setUp(self):

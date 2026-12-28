@@ -138,7 +138,7 @@ else:
         for lp in lineups:
             for i in lp:
                 use[i] = use.get(i, 0) + 1
-        print(f'v3 repeats: {keep} distinct, top {rep} twice')
+        print(f'v3 repeats: {len(top)} distinct, top {len(top[:rep])} twice')
     upload, readable, exposure = opt.outputs(df, sims, lineups, use, cfg)
 opt.write_upload(out('upload.csv'), upload, cfg['roster']['slots'])
 readable.to_csv(out('readable.csv'), index=False)

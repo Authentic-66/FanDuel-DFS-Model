@@ -1,0 +1,23 @@
+no-draw shadow: objective = projection only (mean_weight 1); -> nodraw
+stack allocation: PIT cannot be stacked again; 6 lineup(s) reallocated
+stack allocation: SF cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: BAL cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: LV cannot be stacked again; 2 lineup(s) reallocated
+stack allocation: NO cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: TEN cannot be stacked again; 2 lineup(s) reallocated
+stack allocation: LAC cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: CAR cannot be stacked again; 2 lineup(s) reallocated
+stack allocation: TB cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: KC cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: NYJ cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: CLE cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: NE cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: ATL cannot be stacked again; 1 lineup(s) reallocated
+stack allocation: MIA cannot be stacked again; 1 lineup(s) reallocated
+Traceback (most recent call last):
+  File "D:\FanDuel-DFS\dfs-model-starter\FanDuel-DFS Model\dfs-model\src\optimize.py", line 130, in <module>
+    lineups, use = opt.build_lineups(df, sims, cfg)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\FanDuel-DFS\dfs-model-starter\FanDuel-DFS Model\dfs-model\src\dfs\optimize.py", line 371, in build_lineups
+    raise RuntimeError(f'no stack team left for slot {slot + 1}; stacks built so far: '
+RuntimeError: no stack team left for slot 150; stacks built so far: {'LV': 18, 'NO': 16, 'SF': 14, 'TEN': 14, 'LAC': 12, 'BAL': 11, 'CAR': 11, 'KC': 11, 'TB': 9, 'NYJ': 9, 'CLE': 6, 'ATL': 5, 'NE': 5, 'ARI': 4, 'MIA': 4}

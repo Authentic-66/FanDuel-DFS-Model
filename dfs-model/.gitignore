@@ -4,3 +4,4 @@ data/cache/
 # full FanDuel contest result exports (~200 MB csv, ~40 MB xlsx) live in data/<week>/raw/, untracked
 data/*/raw/
 *.xlsx
+weeks/**/sims.npy
