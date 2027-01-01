@@ -92,7 +92,8 @@ weeks/2026-w16/rerun_1057/).**
   (role-guard test, never the QB), pool players' cap raised 25 -> 40 when 25 is infeasible; writes `weeks/<week>/pool/`
   (model files untouched); `analyze_results.py` grades it vs the model and the entries (`pool/grade.csv`).
 - `dfs/guards.py` — weekly.py Sunday guards (Dec 8): unknown week.toml names (error), starting-QB / stale-tag checks,
-  entry summary. `interventions.py` — Doug's caps / hand edits vs without them (docs/interventions.md).
+  entry summary. `dfs/runs.py` — Sunday reruns (Dec 28): previous run to `run_<HHMM>/`, uploaded run in stage.txt;
+  `optimize.py --run run_<HHMM> --subdir <folder>` rebuilds from an archived run. `interventions.py` — Doug's caps / hand edits vs without them (docs/interventions.md).
 - `fetch_stats.py` — nflverse stats for the week's season and the prior one.
 - `diff_players.py <old> <new>` — two FanDuel player lists for the same slate: players added / removed, injury-tag and
   salary changes (week-8 checklist: re-download Friday and Sunday morning and diff against the previous file).
@@ -903,14 +904,21 @@ After week 18: v2 vs flex shadow on paper.
 **Week 15 TNF one-off (Dec 17, SF@LAC single game, MVP 1.5x pts / 1.5x salary + 5 AnyFLEX, $60K, per contest rules; K and DST eligible):** Doug's
 hand-built entry, not a model entry; projections `weeks/2026-w15/tnf/` (`tnf_proj.py`, in-process, week configs untouched).
 After the game: add his entry to docs/my_own_lineups.md as a hand-built single-game entry (not in the running total).
-**Week 16 pickup DONE Dec 28 (docs/week16_review.md). Next session = week-17 export, Mon Jan 4 or later, same steps:** (1) `paper_results.py` loads it (check
+**Week 16 pickup DONE Dec 28 (docs/week16_review.md). Next session = week-17 export, Mon Jan 4 or later, same steps:** (0) `entry_20/stage.txt`: check
+which run is recorded as uploaded, and act on any `WARNING ... fits better` line (ask Doug, then `weekly.py --uploaded`); if
+the uploaded run was archived, read `run_<HHMM>/` for `entry_20/` below; (1) `paper_results.py` loads it (check
 results_*.csv, field_size) and writes docs/paper_results.md AND docs/interventions.md (rebuilds the entry build without his
 caps once, ~1 min); (2) reconcile his kept entries from the export (Won column per entry) against `entry_20/upload.csv`:
 as built / his hand edits / cancelled / his own free entry; report each group's cost, won, net and the week total; ONE set
 a week; from week 15 the entry is injcap (interventions' no-caps file = `paper/median70_nocaps.csv`); (3) report the interventions tally (caps + hand edits vs without, running total) and injcap vs
 injcap_top20cap vs v2_low2 (top-20 $ per week); (4) update the running total (-$10.66 after week 16) and `docs/my_own_lineups.md`; (5) commit
 when he says so. Note any Sunday guard CHECK lines he hit (weekly.py output). Expect big weekly swings: do not propose
-changes off one week.
+changes off one week. Match Doug's name in every export (Pooch Punt, Hail Mary, single-game, holiday slates) and log the
+non-model ones in docs/my_own_lineups.md; ask only which were free if he hasn't said. NFL and NBA are never added together.
+**After week 18 (Doug's queue):** season summary and whether to continue; v2 vs flex shadow on paper; the thin-sample
+named-QB default (history check + lineup test first, docs/week15_review.md section 5).
+**Watch, no change (freeze):** injury-lifted players capped at 45 of 150 still fill the top 20 (Vaki wk14, Tucker wk15 15/20,
+Pollard wk16 20/20); injcap_top20cap grades that on paper. Mendoza + Bowers forced Tre Tucker into 18 of 20 (QB + 2 rule).
 **Week 13 pickup (DONE Dec 8):** entries checked against entry_20 + entry_20b, second set graded separately; see the result below.
 **Week 13 SECOND ENTRY SET (Doug, Sun Dec 6 11:36, $1 more):** `weeks/2026-w13/entry_20b/upload.csv` = flex shadow's top 20 by Proj, Goff <= 10 (not binding: 5), no duplicate of entry_20 (none skipped); checks 0 problems. Grade it on Monday SEPARATELY as "second entry set" (own line in the running total). Doug confirmed (11:45) the uploaded first 20 = the 11:31 `entry_20/upload.csv` (row 1 Purdy / Irving / Jacobs, 133.7 = best lineup of all sets). Note: entry_20/readable.csv + stage.txt are from 11:22 but upload.csv is the 11:31 run (= low2 top 20 now; readable write likely blocked by Excel).
 **Week 13 result (Dec 8, docs/week13_review.md):** 41 entries = 16 entry_20 as built + 4 Doug hand edits (-$0.08 vs the
